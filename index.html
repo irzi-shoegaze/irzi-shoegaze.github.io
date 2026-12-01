@@ -50,13 +50,30 @@ li{padding:8px 0;border-bottom:1px dashed var(--line)}
 .profile h1 a:hover{text-decoration:underline 2px}
 .peek h2{margin:0 0 8px}
 .peek p{margin:0}
-.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.thumbs li{padding:0;border:0}
-.thumbs a{display:block;text-align:center;font-size:13px}
-.thumbs .cover{aspect-ratio:2/3;margin-bottom:4px}
-.thumbs .cover img{object-fit:cover}
-.thumbs .whole .cover img{object-fit:contain}
-.thumbs a:hover .cover{border-color:var(--link)}
+/* category previews: five in a row, then three and two centred, then two per row on the smallest phones. All the same size */
+.thumbs{--per:5;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+@media (max-width:639px){.thumbs{--per:3}}
+@media (max-width:359px){.thumbs{--per:2}}
+.thumbs li{flex:none;width:calc((100% - 12px * (var(--per) - 1)) / var(--per));padding:0;border:0}
+/* --a goes to 1 on hover, keyboard focus or press. Everything in the collage follows it */
+.thumbs a{--a:0;display:block;text-align:center;font-size:13px;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.thumbs a:hover{--a:1}}
+.thumbs a:is(:focus-visible,:active,.tap){--a:1}
+/* collage: like a contact sheet, one square picture above two smaller squares, which makes a 2:3 frame.
+   A fourth picture turns the bottom row into three. The hairlines are the --line background showing through the gaps */
+.collage{position:relative;display:grid;grid-template:minmax(0,2fr) minmax(0,1fr)/repeat(6,minmax(0,1fr));gap:1px;aspect-ratio:2/3;margin-bottom:4px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--line)}
+.tile{grid-column:span 3;position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:var(--bg);color:var(--dim);font-size:13px;line-height:1}
+.tile:first-child{grid-column:1/-1;font-size:20px}
+.collage:has(.tile:nth-child(4)) .tile:not(:first-child){grid-column:span 2}
+/* the symbol sits under each picture and shows if the picture is missing */
+.tile::before{content:"[" attr(data-mark) "]";position:absolute;inset:0;display:grid;place-items:center}
+/* each piece drifts its own way: the large one up, the small ones outwards. The extra 8% zoom covers the drift, so no edge shows.
+   --z crops in closer, and object-position and transform-origin choose what stays in view */
+.tile img{--m:var(--a);--x:0%;--y:0%;position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform:translate(calc(var(--x) * var(--m)),calc(var(--y) * var(--m))) scale(calc(var(--z,1) * (1 + .08 * var(--m))));transition:transform .5s var(--ease)}
+.tile:first-child img{--y:-3%}
+.tile:nth-child(2) img{--x:-3%;transition-delay:40ms}
+.tile:nth-child(n+3) img{--x:3%;transition-delay:80ms}
+.collage::after{content:"";position:absolute;inset:0;border:2px solid var(--link);border-radius:7px;box-shadow:inset 0 0 0 1px var(--bg);opacity:var(--a);transition:opacity .2s;pointer-events:none}
 .peek .links{display:flex;flex-wrap:wrap;gap:0 24px}
 .peek .links li{border:0}
 .peek .links a{width:auto;min-width:24px;justify-content:center}
@@ -78,7 +95,7 @@ li{padding:8px 0;border-bottom:1px dashed var(--line)}
 .cover img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--bg)}
 /* .fit: same frame, but the whole picture shows, for covers whose title or product would be cut off */
 .cover img.fit{object-fit:contain}
-.shot .cover img,.thumbs .shot img{background:#fff}
+.shot .cover img,.shot .tile img{background:#fff}
 /* white product photos are dimmed on the dark skies */
 :root[data-theme="dark"] .shot img,:root[data-theme="sunset"] .shot img{filter:brightness(.88)}
 /* hover with a mouse, or tap (the script adds .tap), sets --a to 1. Everything below follows it */
@@ -272,6 +289,8 @@ body.reading .home{display:none}
 @media (prefers-reduced-motion:reduce){
 .view>*,.post>h1,.dh-bgrid-card,.cards>li,.projects>li,dl>*{animation:none!important}
 .sky canvas,.dh-seg button,.bui-tabs button,.dh-seg::before,.dh-seg[data-ready]::before,.dh-dock svg,.bui-line,.cards .cover img,.cards .cover::before,.cards .cover::after,.projects li::before,.projects li::after,:is(.dh-dock span,.dh-seg button,#bloom)::before,:is(.dh-dock span,.dh-seg button,#bloom)::after{transition:none}
+.tile img,.collage::after{transition:none}
+.tile img{--m:0}
 /* colour, frame, line and brackets still respond; nothing moves */
 .cards .cover img,.cards .cover::before,.cards .cover::after,.projects li::after,.projects li:hover::after,.projects li:active::after,.projects li:focus-within::after{transform:none}
 /* nothing is left to pause */
@@ -322,12 +341,34 @@ body.reading .home{display:none}
 </section>
 <section class="peek dh-bgrid-card dh-bgrid-card--full" aria-labelledby="p-recs">
 <h2 id="p-recs">Recommendations</h2>
+<!-- Collages: the first .tile is the large picture, then two or three small ones. data-mark is the symbol shown if a picture is missing.
+     Pictures fill their square. object-position moves the crop and --z zooms in. alt stays empty because the link name says what it opens. -->
 <ul class="thumbs">
-<li class="whole"><a href="#music"><span class="cover"><span class="ph" aria-hidden="true"><b>◎</b></span><img src="images/music-sophia-stel.jpg" alt="Sophia Stel album cover" width="600" height="600" loading="lazy"></span>Music</a></li>
-<li><a href="#films"><span class="cover"><span class="ph" aria-hidden="true"><b>▶</b></span><img src="images/film-hamnet.jpg" alt="Hamnet poster" width="259" height="384" loading="lazy"></span>Films</a></li>
-<li><a href="#books"><span class="cover"><span class="ph" aria-hidden="true"><b>¶</b></span><img src="images/book-educated.jpg" alt="Educated book cover" width="329" height="500" loading="lazy"></span>Books</a></li>
-<li class="whole shot"><a href="#stuff"><span class="cover"><span class="ph" aria-hidden="true"><b>▣</b></span><img src="images/stuff-switch-oled.jpg" alt="Nintendo Switch OLED" width="600" height="549" loading="lazy"></span>Stuff</a></li>
-<li><a href="#shows"><span class="cover"><span class="ph" aria-hidden="true"><b>▤</b></span><img src="images/show-breaking-bad.jpg" alt="Breaking Bad poster" width="400" height="576" loading="lazy"></span>Shows</a></li>
+<li><a href="#music"><span class="collage" aria-hidden="true">
+<span class="tile" data-mark="◎"><img src="images/music-sophia-stel.jpg" alt="" width="600" height="600" loading="lazy"></span>
+<span class="tile" data-mark="◎"><img style="--z:1.32;transform-origin:50% 100%" src="images/music-plus-3.jpg" alt="" width="600" height="600" loading="lazy"></span>
+<span class="tile" data-mark="◎"><img src="images/music-bygdetrapen.jpg" alt="" width="600" height="600" loading="lazy"></span>
+</span>Music</a></li>
+<li><a href="#films"><span class="collage" aria-hidden="true">
+<span class="tile" data-mark="▶"><img style="object-position:50% 25%" src="images/film-hamnet.jpg" alt="" width="259" height="384" loading="lazy"></span>
+<span class="tile" data-mark="▶"><img style="object-position:50% 12%" src="images/film-la-haine.jpg" alt="" width="220" height="297" loading="lazy"></span>
+<span class="tile" data-mark="▶"><img style="object-position:50% 45%" src="images/film-the-platform.jpg" alt="" width="255" height="365" loading="lazy"></span>
+</span>Films</a></li>
+<li><a href="#books"><span class="collage" aria-hidden="true">
+<span class="tile" data-mark="¶"><img style="object-position:50% 30%" src="images/book-educated.jpg" alt="" width="329" height="500" loading="lazy"></span>
+<span class="tile" data-mark="¶"><img style="object-position:50% 10%" src="images/book-little-prince.jpg" alt="" width="383" height="475" loading="lazy"></span>
+<span class="tile" data-mark="¶"><img style="--z:1.1;object-position:50% 8%" src="images/book-nice-guy.jpg" alt="" width="317" height="475" loading="lazy"></span>
+</span>Books</a></li>
+<li class="shot"><a href="#stuff"><span class="collage" aria-hidden="true">
+<span class="tile" data-mark="▣"><img style="object-position:50% 15%" src="images/stuff-seiko-5.jpg" alt="" width="600" height="816" loading="lazy"></span>
+<span class="tile" data-mark="▣"><img src="images/stuff-switch-oled.jpg" alt="" width="600" height="549" loading="lazy"></span>
+<span class="tile" data-mark="♫"><img style="--z:1.55;transform-origin:78% 50%" src="images/stuff-iem.jpg" alt="" width="600" height="600" loading="lazy"></span>
+</span>Stuff</a></li>
+<li><a href="#shows"><span class="collage" aria-hidden="true">
+<span class="tile" data-mark="▤"><img style="object-position:50% 20%" src="images/show-breaking-bad.jpg" alt="" width="400" height="576" loading="lazy"></span>
+<span class="tile" data-mark="▤"><img style="object-position:50% 50%" src="images/show-game-of-thrones.jpg" alt="" width="400" height="591" loading="lazy"></span>
+<span class="tile" data-mark="▤"><img style="object-position:50% 100%" src="images/show-drugs-online.jpg" alt="" width="400" height="500" loading="lazy"></span>
+</span>Shows</a></li>
 </ul>
 <a class="go" href="#recs">Open all recommendations</a>
 </section>
@@ -815,8 +856,18 @@ tabList.addEventListener('click',function(e){var t=e.target.closest('[role="tab"
 tabList.addEventListener('keydown',function(e){var t=step(e,tabs);if(t)openTab(t)});
 selectTab(tabs[0]);
 new ResizeObserver(underline).observe(tabList);
+/* home previews: the collage responds as soon as a finger touches it. Scrolling away cancels it */
+(function(){
+var list=document.querySelector('.thumbs'),held=null;
+function release(){if(held)held.classList.remove('tap');held=null}
+list.addEventListener('pointerdown',function(e){
+if(e.pointerType==='mouse')return;
+release();held=e.target.closest('a');
+if(held)held.classList.add('tap')});
+['pointerup','pointercancel'].forEach(function(n){window.addEventListener(n,release)});
+})();
 /* drop missing images so the placeholder underneath shows */
-Array.prototype.forEach.call(document.querySelectorAll('.pfp img,.cover img'),function(im){var gone=function(){im.remove()};im.addEventListener('error',gone);if(im.complete&&!im.naturalWidth)gone()});
+Array.prototype.forEach.call(document.querySelectorAll('.pfp img,.cover img,.tile img'),function(im){var gone=function(){im.remove()};im.addEventListener('error',gone);if(im.complete&&!im.naturalWidth)gone()});
 /* hash routing: #id opens the .view or .post that is or contains it, anything else is home */
 var views=document.querySelectorAll('.view,.post'),navLinks=document.querySelectorAll('nav a:not(.brand)');
 function route(moved){
