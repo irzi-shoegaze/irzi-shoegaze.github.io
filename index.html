@@ -174,16 +174,27 @@ footer p{text-wrap:balance;max-width:none}
 .garland .f3{color:var(--f3)}
 .garland .f4{color:var(--f4)}
 .garland .f5{color:var(--f5)}
-:root{--sky:280px}
-@media (min-width:768px){:root{--sky:360px}}
+:root{--sky:400px}
+@media (min-width:768px){:root{--sky:420px}}
+/* dither colours from the top of the sky to the horizon, then how dense it is at each end */
+:root{--sky-top:#3d9bd3;--sky-low:#9ccde6;--sky-dense:.8 .1}
+:root[data-theme="sunset"]{--sky-top:#5b4796;--sky-low:#f0789c;--sky-dense:.62 .72}
+:root[data-theme="dark"]{--sky-top:#1c4f8c;--sky-low:#2a7f9a;--sky-dense:.72 .14}
 /* the sky ends where the page text starts, so body text never sits on the pattern */
 .sky{position:absolute;inset-block:0 auto;inset-inline:0;height:var(--sky);z-index:-1;overflow:hidden;pointer-events:none}
-.sky-frame{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent);mask-image:linear-gradient(to bottom,#000 45%,transparent)}
-/* Dither field takes its ink from color: blue by day, pink at sunset, light blue at night */
-.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;color:var(--f4);opacity:0;transition:opacity 700ms}
+.sky-frame{position:absolute;inset:0}
+/* fades the sky into the page. A gradient on top costs far less than a mask on moving canvases */
+.sky-frame::after{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(to bottom,transparent,var(--bg))}
+/* two layers: the dithered gradient, then the ASCII scene */
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 700ms}
 .sky canvas[data-ready]{opacity:1}
+/* the script sets data-hot while the mouse is over something in the scene that responds */
+[data-hot] body,[data-hot] nav{cursor:pointer}
+#skyact{display:inline-grid;place-items:center;min-width:44px;min-height:30px;padding:0;font-size:13px;white-space:pre}
+#skyact[hidden]{display:none}
+@media (pointer:coarse){#skyact{min-height:44px}}
 .top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:16px;right:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
-/* pause button: stops the sky and the garland */
+/* pause button: stops the sky, its scene and the garland */
 #motion{display:inline-grid;place-items:center;min-width:44px;min-height:30px;padding:0}
 #motion[hidden]{display:none}
 #motion svg{width:16px;height:16px;fill:currentColor}
@@ -232,8 +243,9 @@ body.reading .home{display:none}
 .dh-seg button:active{color:var(--link)}
 .dh-seg button:focus-visible{outline-offset:1px}
 
-/* dock: main nav. Changed from the original: names always show, and only the icon swells */
-.dh-dock{display:flex;padding:6px 5px 10px;border-radius:18px;background:color-mix(in srgb,var(--raised) 90%,transparent);box-shadow:inset 0 0 0 1px var(--line),0 6px 10px -5px rgb(0 0 0 / .25);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+/* dock: main nav. Changed from the original: names always show, only the icon swells, and there is no
+   background blur, which would be worked out again on every frame of the moving sky */
+.dh-dock{display:flex;padding:6px 5px 10px;border-radius:18px;background:color-mix(in srgb,var(--raised) 94%,transparent);box-shadow:inset 0 0 0 1px var(--line),0 6px 10px -5px rgb(0 0 0 / .25)}
 .dh-dock a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:68px;min-height:52px;border-radius:12px;color:var(--ink);font-size:12px;line-height:18px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .dh-dock a:hover{color:var(--link);background:var(--well);text-decoration:none}
 .dh-dock a:focus-visible{outline-offset:-2px}
@@ -302,8 +314,8 @@ body.reading .home{display:none}
 </style>
 </head>
 <body id="top">
-<div class="sky" aria-hidden="true"><div class="sky-frame"><canvas></canvas></div></div>
-<div class="top"><span id="clock" aria-hidden="true">--:--:--</span><button id="motion" type="button" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button><div class="dh-seg" id="theme" role="radiogroup" aria-label="Sky theme"><button type="button" role="radio" aria-checked="true" data-sky="light">day</button><button type="button" role="radio" aria-checked="false" data-sky="sunset">sunset</button><button type="button" role="radio" aria-checked="false" data-sky="dark">night</button></div></div>
+<div class="sky" aria-hidden="true"><div class="sky-frame"><canvas id="dither"></canvas><canvas id="scene"></canvas></div></div>
+<div class="top"><span id="clock" aria-hidden="true">--:--:--</span><button id="skyact" type="button" aria-label="Release birds" title="Release birds" hidden><span aria-hidden="true">\v/</span></button><button id="motion" type="button" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button><div class="dh-seg" id="theme" role="radiogroup" aria-label="Sky theme"><button type="button" role="radio" aria-checked="true" data-sky="light">day</button><button type="button" role="radio" aria-checked="false" data-sky="sunset">sunset</button><button type="button" role="radio" aria-checked="false" data-sky="dark">night</button></div></div>
 <nav aria-label="Main">
 <a class="brand" href="#top"><span class="pfp" aria-hidden="true"><span>i</span><img src="images/pfp.jpg" alt="" width="28" height="28"></span>irzi</a>
 <!-- Icons: Reicon (https://reicon.dev), MIT licence, all in its Filled style -->
@@ -716,7 +728,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 /* Dither field from designs.here (https://designs.here/licence/). Changed from the original:
-   squares stay 4 CSS pixels on any screen, and it redraws when the sky theme changes.
+   squares stay 4 CSS pixels on any screen, it redraws when the sky theme changes, and the
+   drifting clouds of tone are now a gradient of two dithered colours with a little drift left in.
    Returns that redraw function. Without WebGL the page keeps its plain background. */
 function mountSky(canvas){
 var gl=canvas.getContext('webgl',{antialias:false});
@@ -725,7 +738,9 @@ var FRAGMENT=`precision highp float;
 uniform vec2 u_size;
 uniform float u_time;
 uniform float u_cell;
-uniform vec3 u_colour;
+uniform vec3 u_top;
+uniform vec3 u_low;
+uniform vec2 u_dense;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float noise(vec2 p){
   vec2 i=floor(p);
@@ -739,8 +754,11 @@ void main(){
   vec2 cell=floor(gl_FragCoord.xy/u_cell);
   vec2 centre=cell*u_cell/u_size.y;
   float tone=noise(centre*1.4+vec2(u_time*0.06,0.0))*0.6+noise(centre*3.0-vec2(0.0,u_time*0.05))*0.4;
-  float ink=step(bayer4(cell),smoothstep(0.3,0.74,tone))*0.62;
-  gl_FragColor=vec4(u_colour*ink,ink);
+  float down=clamp((1.0-centre.y)/0.78,0.0,1.0);
+  float dense=mix(u_dense.x,u_dense.y,down)+(tone-0.5)*0.5;
+  float ink=step(bayer4(cell),dense)*0.62;
+  vec3 colour=mix(u_top,u_low,step(bayer4(cell+vec2(2.0,1.0)),down*1.1-0.05));
+  gl_FragColor=vec4(colour*ink,ink);
 }`;
 function compile(type,source){var part=gl.createShader(type);gl.shaderSource(part,source);gl.compileShader(part);return part}
 var program=gl.createProgram();
@@ -755,23 +773,31 @@ var corner=gl.getAttribLocation(program,'corner');
 gl.enableVertexAttribArray(corner);
 gl.vertexAttribPointer(corner,2,gl.FLOAT,false,0,0);
 function at(name){return gl.getUniformLocation(program,name)}
-var size=at('u_size'),time=at('u_time'),cell=at('u_cell'),tone=at('u_colour');
-var calm=matchMedia('(prefers-reduced-motion: reduce)'),ratio=1,frame=0,seen=true,elapsed=8,last=0;
+var size=at('u_size'),time=at('u_time'),cell=at('u_cell'),top=at('u_top'),low=at('u_low'),dense=at('u_dense');
+function rgb(hex){return[1,3,5].map(function(i){return parseInt(hex.substr(i,2),16)/255})}
+var calm=matchMedia('(prefers-reduced-motion: reduce)'),ratio=1,frame=0,seen=true,elapsed=8,last=0,forced=true;
 function still(){return calm.matches||document.documentElement.hasAttribute('data-paused')}
 /* counts only moving time, so the sky freezes where it is and carries on from there */
 function draw(now){
 frame=0;
+/* it drifts so slowly that about 15 frames a second is enough */
+if(!forced&&last&&!still()&&now-last<60){if(seen)next();return}
+forced=false;
 if(last&&!still())elapsed+=Math.min(now-last,100)/1000;
 last=still()?0:now;
-var parts=getComputedStyle(canvas).color.match(/[\d.]+/g).slice(0,3);
-gl.uniform3fv(tone,parts.map(function(part){return part/255}));
+var css=getComputedStyle(canvas);
+gl.uniform3fv(top,rgb(css.getPropertyValue('--sky-top').trim()));
+gl.uniform3fv(low,rgb(css.getPropertyValue('--sky-low').trim()));
+gl.uniform2fv(dense,css.getPropertyValue('--sky-dense').trim().split(' ').map(Number));
 gl.uniform2f(size,canvas.width,canvas.height);
 gl.uniform1f(cell,Math.max(1,Math.round(4*ratio)));
 gl.uniform1f(time,elapsed);
 gl.drawArrays(gl.TRIANGLES,0,3);
 canvas.setAttribute('data-ready','');
-if(seen&&!still())start()}
-function start(){if(!frame)frame=requestAnimationFrame(draw)}
+if(seen&&!still())next()}
+function next(){if(!frame)frame=requestAnimationFrame(draw)}
+/* a theme, size or pause change draws straight away */
+function start(){forced=true;next()}
 new ResizeObserver(function(){
 ratio=Math.min(window.devicePixelRatio||1,2);
 canvas.width=Math.round(canvas.clientWidth*ratio);
@@ -782,8 +808,304 @@ new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)s
 calm.addEventListener('change',start);
 document.addEventListener('motionchange',start);
 return start}
+/* The ASCII scene: sun, moon, stars, clouds, birds, lanterns and hills on one grid of characters.
+   Each frame fills three lists (character, its colour, and a colour behind it), then draws the cells that changed.
+   x is in columns and y in rows. A column is narrower than a row, so distances multiply x by k.
+   Returns a function that switches the scene to a sky theme. */
+function mountScene(canvas){
+var g=canvas.getContext('2d'),root=document.documentElement,button=document.getElementById('skyact');
+if(!g)return function(){};
+var LOOK={
+light:{act:'Release birds',mark:'\\v/',cloud:'#fbfdf8',ink:['#a3cae2','#6ba6cc','#4386b4'],body:['#fbe08a','#f1bd4c','#f7cf68'],spot:'#c4871a',ray:'#d9971f',bird:'#1f4257',far:['#dbe9d0','#9dbf86'],near:['#cfe2bd','#5d8a3c'],fall:'#12568a',ring:'#d9971f'},
+sunset:{act:'Release lanterns',mark:'(o)',cloud:'#38203f',ink:['#80558c','#d56f9f','#ffb88a'],body:['#ffd28a','#f9775f','#fda873'],spot:'#b8473f',ray:'#ffb86b',bird:'#ffe3c7',far:['#2a1c33','#6d4a72'],near:['#0d1d13','#4c7a3c'],fall:'#f8a9c8',ring:'#ffc48a'},
+dark:{act:'Send a shooting star',mark:'-=*',cloud:'#12262f',ink:['#294755','#3d6879','#628fa2'],body:['#f1f3d8','#dfe3b9'],spot:'#a3aa80',ray:'#24363a',bird:'#93b9c8',far:['#0b1c22','#25485a'],near:['#081710','#37613a'],fall:'#ead38e',ring:'#f1f3d8',star:['#5688a3','#a6d0e2','#fbfbe6']}};
+var calm=matchMedia('(prefers-reduced-motion: reduce)'),SIZE=10;
+var W=0,H=0,cw=7,k=.6,ratio=1,small=false,roof=5,ground=26;
+var ch=[],ink=[],back=[],shown=[],stamps={},font='',pw=6,ph=10,look=null,name='',time=0,last=0,raf=0,seen=true,rise=1,drift=0;
+var clouds=[],birds=[],stars=[],lanterns=[],meteors=[],rings=[],mouse=null,touched=0,flare=0,turn=0,nextMeteor=5,pressed=0;
+function still(){return calm.matches||root.hasAttribute('data-paused')}
+function rnd(n){var v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+function put(x,y,c,colour,fill){
+x=Math.round(x);y=Math.round(y);
+if(x<0||y<0||x>=W||y>=H)return;
+var i=y*W+x;ch[i]=c;ink[i]=colour;if(fill)back[i]=fill}
+function word(x,y,s,colour){x=Math.round(x-(s.length-1)/2);for(var i=0;i<s.length;i++)if(s.charAt(i)!==' ')put(x+i,y,s.charAt(i),colour)}
+/* how far the sun or moon is through its own part of the day. A sky picked at another hour gets a fixed spot */
+function progress(){
+var d=new Date(),m=d.getHours()*60+d.getMinutes(),p=name==='light'?(m-360)/600:name==='sunset'?(m-960)/150:((m+330)%1440)/690;
+return p>=0&&p<=1?p:name==='sunset'?.3:.25}
+/* the moon's age tonight, 0 new to .5 full, counted from a known new moon. Clicking the moon adds eighths */
+function phase(){
+var p=((Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853+turn/8)%1;
+return Math.min(.92,Math.max(.08,p))}
+function body(){
+var p=progress(),R=name==='sunset'?(small?5:8):name==='light'?(small?3.4:5):(small?3.8:5.6),room=Math.max(0,ground-roof-2*R-4),y;
+if(name==='sunset')y=ground-R*1.15+p*R*1.5;
+else y=roof+R+1.5+(1-Math.sin(Math.PI*p))*room*.7;
+/* a new sky's sun or moon comes up from behind the hills */
+var ease=1-Math.pow(1-rise,3);
+return{x:W*(.14+.72*p)-drift*.5,y:y+(1-ease)*(ground+R+2-y),R:R}}
+/* a cloud is a row of round puffs with a flat base. Returns how deep a point is inside it, or 0 */
+function inside(c,x,y){
+var dx=x-c.x-drift*c.near,dy=y-c.y,best=0;
+if(dy>0||dy<-c.h*2.2||Math.abs(dx)>c.w*.75)return 0;
+for(var i=0;i<c.puffs.length;i++){
+var p=c.puffs[i],a=(dx-p[0])*k,b=dy+p[2];
+best=Math.max(best,1-Math.sqrt(a*a+b*b)/p[1])}
+return best>0?Math.max(0,best+.05*Math.sin(dx*.8+time*.7+c.seed)):0}
+function makeCloud(i,n){
+var s=i*7.3+2,w=(small?18:24)+rnd(s)*(small?6:16),h=(small?2.2:2.9)+rnd(s+1)*(small?.6:1.3),c={w:w,h:h,seed:s,puffs:[],push:0,falls:0};
+if(name==='sunset'){c.w*=1.4;c.h*=.7}
+/* each puff is [x, radius, height above the base]: a low row along the base, then two or three lobes on top */
+for(var j=0;j<6;j++)c.puffs.push([(j/5*2-1)*c.w*.42,c.h*(j%5?.85:.6),c.h*.12]);
+var peak=rnd(s+9)<.5?-1:1;
+c.puffs.push([peak*c.w*.1,c.h*1.05,c.h*.95],[-peak*c.w*.17,c.h*.8,c.h*.75]);
+if(rnd(s+6)>.35)c.puffs.push([peak*c.w*.29,c.h*.62,c.h*.6]);
+c.x=(i+.25+.5*rnd(s+2))*W/n;
+c.y=roof+c.h*(small?1.2:2)+rnd(s+3)*Math.max(1,ground-roof-c.h*2-(small?5:9));
+/* start clear of the sun or moon. Clouds may still drift across it later */
+var o=body(),gap=c.w*.6+o.R/k+4;
+if(Math.abs(c.x-o.x)<gap)c.x=o.x+(c.x<o.x?-gap:gap);
+c.near=.3+.9*i/n;c.speed=(.35+.55*rnd(s+4))*(i%2?1:.7);
+return c}
+function makeBird(x,y,guest,dir){return{x:x,y:y,home:y,beat:rnd(x+y*3)*6,speed:(name==='dark'?3.4:2.6)*(dir||1),fx:0,fy:0,guest:guest}}
+function populate(){
+var n=Math.max(2,Math.round(W/(name==='dark'?58:name==='sunset'?46:36))),i;
+clouds=[];birds=[];stars=[];lanterns=[];meteors=[];rings=[];flare=0;
+for(i=0;i<n;i++)clouds.push(makeCloud(i,n));
+/* a V of birds at sunset, a loose flock by day, a few bats at night */
+var flock=small?(name==='dark'?2:3):name==='sunset'?7:name==='light'?5:3,fx=W*(name==='sunset'?.72:.58),fy=roof+(small?5:6);
+for(i=0;i<flock;i++){
+var arm=Math.ceil(i/2)*(i%2?1:-1);
+birds.push(name==='sunset'?makeBird(fx-Math.abs(arm)*5,fy+arm*1.6,false):makeBird(fx+i*8,fy+(i*2%5)*1.8,false))}
+if(name==='dark')for(i=0;i<W*ground/52;i++)stars.push({x:Math.floor(rnd(i+.5)*W),y:Math.floor(rnd(i+90.2)*ground),size:rnd(i+40.7),beat:rnd(i+7.1)*6.3});
+nextMeteor=time+4}
+function step(dt){
+time+=dt;rise=Math.min(1,rise+dt/1.4);
+drift+=((mouse&&!touched?(mouse.x/W-.5)*-5:0)-drift)*Math.min(1,dt*2.5);
+if(touched&&time>touched){touched=0;mouse=null}
+clouds.forEach(function(c){
+c.x+=(c.speed+c.push)*dt;c.push*=Math.exp(-1.4*dt);
+var edge=c.w+6;if(c.x>W+edge)c.x=-edge;if(c.x<-edge)c.x=W+edge});
+birds.forEach(function(b){
+if(mouse&&!touched&&near(b,mouse,9))scare(b,mouse,10*dt*8);
+b.x+=(b.speed+b.fx)*dt;b.y+=((b.home-b.y)*.5+b.fy+Math.sin(time*1.3+b.beat)*.5)*dt;
+b.fx*=Math.exp(-.9*dt);b.fy*=Math.exp(-1.2*dt);
+b.y=Math.max(1,Math.min(ground-2,b.y));
+if(!b.guest){if(b.x>W+8)b.x=-8;if(b.x<-8)b.x=W+8}});
+birds=birds.filter(function(b){return!b.guest||(b.x>-9&&b.x<W+9)});
+lanterns.forEach(function(l){l.y-=l.speed*dt;l.x+=Math.sin(time*.9+l.beat)*.7*dt});
+lanterns=lanterns.filter(function(l){return l.y>-4});
+meteors.forEach(function(m){m.x+=m.dir*46*dt;m.y+=11*dt;m.age+=dt});
+meteors=meteors.filter(function(m){return m.age<1.1});
+rings.forEach(function(r){r.r+=22*dt});
+rings=rings.filter(function(r){return r.r<r.max});
+if(name==='dark'&&time>nextMeteor){meteor(W*(.2+.6*rnd(time)),roof);nextMeteor=time+9+rnd(time+1)*6}}
+function near(a,b,d){var x=(a.x-b.x)*k,y=a.y-b.y;return x*x+y*y<d*d*k*k}
+function scare(b,from,force){
+var a=Math.atan2(b.y-from.y,(b.x-from.x)*k);
+b.fx=Math.max(-26,Math.min(26,b.fx+Math.cos(a)*force*1.6));b.fy=Math.max(-9,Math.min(9,b.fy+Math.sin(a)*force*.6))}
+function meteor(x,y){if(meteors.length<6)meteors.push({x:x,y:y,dir:x>W/2?-1:1,age:0})}
+function paint(){
+var i,x,y,o=body(),L=look;
+ch.fill(' ');ink.fill('');back.fill('');
+stars.forEach(function(s){
+var lit=mouse&&near(s,mouse,15),v=still()?.6:.5+.5*Math.sin(time*(.8+s.size)+s.beat);
+put(s.x,s.y,lit?'*':s.size>.9?(v>.5?'*':'+'):s.size>.62?(v>.3?'+':'.'):'.',L.star[lit||s.size>.9?2:v*s.size>.35?1:0])});
+/* stars near the pointer join into a constellation */
+if(mouse&&stars.length){
+var group=stars.filter(function(s){return near(s,mouse,15)}).slice(0,14);
+group.forEach(function(a,n){
+var to=null,best=13;
+group.forEach(function(b,j){var d=Math.hypot((a.x-b.x)*k,a.y-b.y)/k;if(j>n&&d<best){best=d;to=b}});
+if(!to)return;
+var parts=Math.max(Math.abs(to.x-a.x),Math.abs(to.y-a.y)*2);
+for(var q=1;q<parts;q++){var cx=Math.round(a.x+(to.x-a.x)*q/parts),cy=Math.round(a.y+(to.y-a.y)*q/parts);if(ch[cy*W+cx]===' ')put(cx,cy,'.',L.star[1])}})}
+rings.forEach(function(r){
+for(y=0;y<ground;y++)for(x=0;x<W;x++){
+var d=Math.abs(Math.hypot((x-r.x)*k,y-r.y)-r.r);
+if(d<.8&&(x*7+y*13)%3===0)put(x,y,r.r<r.max*.5?'*':r.r<r.max*.8?'+':'.',L.ring)}});
+paintBody(o);
+meteors.forEach(function(m){
+for(var q=12;q>=0;q--)put(m.x-m.dir*q*1.5,m.y-q*.36,q?q<4?'=':q<8?'-':'.':'*',L.star[q<3?2:q<8?1:0])});
+clouds.forEach(paintCloud);
+paintHills(o);
+lanterns.forEach(function(l){
+var glow=still()||Math.sin(time*7+l.beat)>-.5;
+[-1,0,1].forEach(function(dx){put(l.x+dx,l.y-1,dx?dx<0?'/':'\\':'=','#ffcf8f','#8c3f22');put(l.x+dx,l.y,dx?'|':glow?'#':'+',dx?'#ffb35c':'#fff0c2','#c4602b')});
+put(l.x,l.y+1,"'",'#ffb35c')});
+birds.forEach(function(b){
+/* wings beat faster when a bird is startled */
+var f=still()?Math.floor(b.beat)%4:Math.floor(time*(Math.abs(b.fx)>4?11:4.5)+b.beat)%4;
+word(b.x,b.y,name==='dark'?(f===0?'^o^':f===2?'vov':'-o-'):f===0?'\\v/':f===2?'/^\\':'-v-',L.bird)});
+draw()}
+function paintBody(o){
+var L=look,R=o.R,p=phase();
+/* twelve rays, long and short by turns, turning slowly. They grow for a moment after a click.
+   The setting sun only shows them after a click */
+if(name==='light'||name==='sunset'&&time<flare)for(var m=0;m<12;m++){
+var a=m*Math.PI/6+time*.06,ca=Math.cos(a),sa=Math.sin(a),slope=Math.abs(sa/(ca||1e-6));
+var len=((small?2.6:4.2)+(time<flare?3.5:0))*(m%2?.55:1)+.5*Math.sin(time*1.6+m);
+for(var q=R+1.4;q<R+1.4+len;q+=.4)put(o.x+ca*q/k,o.y+sa*q,slope<.45?'-':slope>2.2?'|':ca*sa>0?'\\':'/',L.ray)}
+for(var y=Math.floor(o.y-R);y<=o.y+R;y++)for(var x=Math.floor(o.x-R/k);x<=o.x+R/k;x++){
+if(y>=ground+2)continue;
+var dx=(x-o.x)*k,dy=y-o.y,d=Math.hypot(dx,dy),n=rnd(x*3.1+y*17.7);
+if(d<=R){
+if(name==='dark'){
+/* the curved edge between the lit and dark sides gives the phase */
+var ux=dx/R,uy=dy/R,edge=Math.cos(2*Math.PI*p)*Math.sqrt(Math.max(0,1-uy*uy)),lit=p<.5?ux>edge:ux<-edge;
+if(!lit){put(x,y,d>R-.9?'.':n>.86?'.':' ',L.ink[2],L.ray);continue}
+var pit=Math.hypot(ux+.32,uy+.3)<.24||Math.hypot(ux-.36,uy-.05)<.2||Math.hypot(ux+.08,uy-.5)<.26;
+put(x,y,pit?(n>.4?'o':':'):d>R-.8?'+':n>.8?'.':' ',L.spot,pit?L.body[1]:L.body[0]);continue}
+/* the sun is lighter at the top. Its surface shimmers slowly */
+var v=dy/R,s=d/R+.1*Math.sin(x*.5+y*.9+time*1.4);
+put(x,y,s>.9?'%':s>.76?'o':s>.58?'+':s>.36?'.':' ',L.spot,v<-.35?L.body[0]:v<.3?L.body[2]||L.body[0]:L.body[1])}}}
+function paintCloud(c){
+var L=look,left=Math.floor(c.x+drift*c.near-c.w*.75),top=Math.floor(c.y-c.h*2.2),base=Math.round(c.y);
+/* rain, petals or stardust under a cloud that was clicked */
+if(time<c.falls)for(var fy=base+1;fy<ground+1;fy++)for(var fx=Math.floor(left+c.w*.33);fx<left+c.w*1.18;fx++){
+var speed=name==='light'?15:4,sway=name==='light'?0:Math.round(Math.sin(fy*.5+time+fx)),q=rnd(fx*3.7+Math.floor(fy-time*speed)*9.1);
+if(q<(name==='light'?.2:.15))put(fx+sway,fy,name==='light'?(q<.06?"'":'|'):name==='sunset'?(q<.08?'*':'o'):(q<.05?'*':q<.1?'+':'.'),L.fall)}
+for(var y=top;y<=base;y++)for(var x=left;x<left+c.w*1.5+1;x++){
+var d=inside(c,x,y);
+if(d<=0)continue;
+var s=1-(base-y)/(c.h*1.5)-d*.35+(rnd(x*5.3+y*11.9)-.5)*.16;
+var glyph=d<.1?(y===base?'~':':'):s<.34?' ':s<.5?'.':s<.64?':':s<.8?'+':'o';
+put(x,y,glyph,L.ink[d<.1?0:s<.5?0:s<.8?1:2],L.cloud)}}
+/* two ridges. Small trees stand on the near one */
+function ridge(x,n){return(n?1.4*Math.sin(x*.043+1)+Math.sin(x*.11+2):2.8+2.2*Math.sin(x*.031)+1.3*Math.sin(x*.076+4))*(small?.5:1)}
+function paintHills(){
+var L=look;
+[0,1].forEach(function(n){
+var tone=n?L.near:L.far;
+for(var x=0;x<W;x++){
+var sx=x+Math.round(drift*(n?1.6:.8)),top=Math.round(ground+(n?2.2:1)-ridge(sx,n));
+for(var y=top;y<H;y++){var q=rnd(sx*2.3+y*7.9);put(x,y,y===top?(n?'^':'.'):q>.82?(n?'*':':'):q>.6?'.':' ',tone[1],tone[0])}
+if(n&&sx%6===0&&rnd(sx*1.7)>.45){put(x,top-1,'|',tone[1]);put(x,top-2,'^',tone[1],tone[0]);put(x-1,top-1,'/',tone[1],tone[0]);put(x+1,top-1,'\\',tone[1],tone[0])}}})}
+function draw(){
+/* only the cells that changed since the last frame are drawn again. Cells are whole screen pixels, so no seams show */
+for(var i=0;i<ch.length;i++){
+var key=(ch[i]===' '?'':ch[i]+ink[i])+'/'+back[i];
+if(key===shown[i])continue;
+shown[i]=key;
+var x=i%W*pw,y=Math.floor(i/W)*ph;
+if(back[i]){g.fillStyle=back[i];g.fillRect(x,y,pw,ph)}else g.clearRect(x,y,pw,ph);
+if(ch[i]!==' ')g.drawImage(stamp(ch[i],ink[i]),x,y)}
+canvas.setAttribute('data-ready','')}
+/* each character is drawn once onto a canvas the size of a cell, then copied. Tall ones like | are cut
+   to the cell, so they leave nothing behind in the cells around them */
+function stamp(c,colour){
+var key=c+colour,s=stamps[key];
+if(!s){
+s=stamps[key]=document.createElement('canvas');s.width=pw;s.height=ph;
+var t=s.getContext('2d');
+t.font=font;t.textAlign='center';t.textBaseline='middle';t.fillStyle=colour;
+t.fillText(c,pw/2,ph/2)}
+return s}
+/* about 24 frames a second, and a single frame when nothing is moving */
+function frame(now){
+raf=0;
+var quiet=still();
+if(quiet){last=0;rise=1;paint()}
+else{
+if(!last)last=now-42;
+if(now-last>=40){step(Math.min((now-last)/1000,.1));last=now;paint()}
+if(seen)request()}}
+function request(){if(!raf&&W&&look)raf=requestAnimationFrame(frame)}
+/* what the pointer is on: the sun or moon, a bird, a cloud, or nothing */
+function hit(x,y){
+var o=body(),i;
+if(y<ground&&Math.hypot((x-o.x)*k,y-o.y)<o.R+.6)return{kind:'body',at:o};
+for(i=0;i<birds.length;i++)if(Math.abs(birds[i].x-x)<3&&Math.abs(birds[i].y-y)<1.5)return{kind:'bird',at:birds[i]};
+/* clouds are drawn per whole cell, so they are checked per whole cell too */
+for(i=clouds.length-1;i>=0;i--)if(inside(clouds[i],Math.floor(x),Math.floor(y))>0)return{kind:'cloud',at:clouds[i]};
+return null}
+function act(x,y){
+var h=hit(x,y);
+if(!h)release(x,y);
+else if(h.kind==='body'){
+if(name==='dark')turn++;
+/* without motion the rays just switch between short and long */
+flare=still()&&time<flare?0:time+2.5;
+if(!still())rings.push({x:h.at.x,y:h.at.y,r:h.at.R,max:small?26:44})}
+else if(h.kind==='cloud')h.at.falls=time<h.at.falls?0:time+5;
+else if(still())h.at.home=h.at.y=Math.max(2,h.at.y-2);
+else birds.forEach(function(b){if(near(b,{x:x,y:y},34))scare(b,{x:x,y:y},16)});
+request()}
+/* a small surprise for each sky, from a click on empty sky or from the button */
+function release(x,y){
+var i;
+y=Math.max(roof,Math.min(ground-3,y));
+if(name==='light'){
+var dir=x>W/2?-1:1;
+for(i=0;i<4&&birds.length<26;i++){
+var b=makeBird(x+(i-1.5)*(still()?7:2.5),y+(i%2)*1.5,true,dir*1.8);
+b.home=Math.max(2,y-5+i*2);b.beat=i*1.3;
+if(!still()){b.fy=-3;b.fx=(i-1.5)*3}
+birds.push(b)}}
+else if(name==='sunset')for(i=0;i<3&&lanterns.length<15;i++)lanterns.push({x:x+(i-1)*6,y:y+(i%2)*2.5,speed:1.5+i*.35,beat:i*2+x});
+else if(still())stars.push({x:Math.round(x),y:Math.round(y),size:1,beat:0});
+else meteor(x,y)}
+function cell(e){
+var r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/cw,y=(e.clientY-r.top)/SIZE;
+return y<0||y>=ground+2||x<0||x>=W||!e.target.closest||e.target.closest('a,button,.dh-seg,.dh-dock,#clock,main')?null:{x:x,y:y}}
+window.addEventListener('pointermove',function(e){
+if(e.pointerType!=='mouse'||!look)return;
+var at=cell(e),was=mouse;
+touched=0;mouse=at;
+/* moving the mouse makes wind, which pushes nearby clouds */
+if(at&&was&&!still())clouds.forEach(function(c){
+if(Math.abs(c.x-at.x)<c.w*.8&&Math.abs(c.y-c.h-at.y)<c.h+3)c.push=Math.max(-12,Math.min(12,c.push+(at.x-was.x)*.35))});
+root.toggleAttribute('data-hot',!!(at&&hit(at.x,at.y)));
+if(still()&&name==='dark'&&(at||was))request()},{passive:true});
+document.documentElement.addEventListener('pointerleave',function(){mouse=null;root.removeAttribute('data-hot');if(still())request()});
+/* a click or tap counts only if the pointer stayed put, so scrolling never sets anything off */
+var down=null;
+window.addEventListener('pointerdown',function(e){down=e.isPrimary&&e.button===0&&cell(e)?{x:e.clientX,y:e.clientY}:null});
+window.addEventListener('pointercancel',function(){down=null});
+window.addEventListener('pointerup',function(e){
+var at=down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<10?cell(e):null;
+down=null;
+if(!at||!look)return;
+if(e.pointerType!=='mouse'){mouse=at;touched=time+2.5}
+act(at.x,at.y)});
+/* the button does what a click on empty sky does, for keyboards and screen readers */
+button.hidden=false;
+button.addEventListener('click',function(){
+pressed++;
+release(W*(.12+.7*rnd(pressed*3.3)),roof+(ground-roof)*(.25+.5*rnd(pressed*5.1)));
+request()});
+new ResizeObserver(function(){
+var w=canvas.clientWidth,h=canvas.clientHeight,before=W;
+if(!w||!h)return;
+ratio=Math.min(window.devicePixelRatio||1,2);
+canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+/* pw and ph are a cell in screen pixels. cw and SIZE are the same cell in CSS pixels */
+ph=Math.round(10*ratio);
+font='700 '+ph+'px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
+g.font=font;stamps={};
+pw=Math.ceil(g.measureText('M').width);
+cw=pw/ratio;SIZE=ph/ratio;k=pw/ph;
+W=Math.ceil(w/cw);H=Math.ceil(h/SIZE);shown=[];
+small=w<640;
+/* clear of the controls above and the dock below */
+roof=small?11:6;ground=Math.floor((h-(small?150:96))/SIZE)-(small?1:0);
+ch=new Array(W*H);ink=new Array(W*H);back=new Array(W*H);
+if(look&&W!==before)populate();
+/* draw at once, because resizing a canvas clears it */
+if(look)paint();
+request()}).observe(canvas);
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){last=0;request()}}).observe(canvas);
+calm.addEventListener('change',request);
+document.addEventListener('motionchange',request);
+return function(next){
+if(next===name)return;
+name=next;look=LOOK[name];rise=0;
+button.setAttribute('aria-label',look.act);button.title=look.act;button.firstElementChild.textContent=look.mark;
+if(W)populate();
+request()}}
 (function(){
-var root=document.documentElement,drawSky=mountSky(document.querySelector('.sky canvas'));
+var root=document.documentElement,drawSky=mountSky(document.getElementById('dither')),setScene=mountScene(document.getElementById('scene'));
 var seg=document.getElementById('theme'),skies=Array.prototype.slice.call(seg.querySelectorAll('button')),clock=document.getElementById('clock'),manual=false;
 /* auto theme by the visitor's local time: day 06:00-15:59, sunset 16:00-18:29, night 18:30-05:59 */
 function byTime(){var d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=360&&m<960?'light':m>=960&&m<1110?'sunset':'dark'}
@@ -798,7 +1120,7 @@ seg.setAttribute('data-ready','')}
 function show(){
 root.setAttribute('data-theme',cur);
 skies.forEach(function(b){var on=b.getAttribute('data-sky')===cur;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
-place(true);drawSky()}
+place(true);drawSky();setScene(cur)}
 function pick(b){manual=true;cur=b.getAttribute('data-sky');show()}
 /* arrow keys, Home and End for radios and tabs: returns the button to move to */
 function step(e,list){
