@@ -190,17 +190,7 @@ footer p{text-wrap:balance;max-width:none}
 .sky canvas[data-ready]{opacity:1}
 /* the script sets data-hot while the mouse is over something in the scene that responds */
 [data-hot] body,[data-hot] nav{cursor:pointer}
-#skyact{display:inline-grid;place-items:center;min-width:44px;min-height:30px;padding:0;font-size:13px;white-space:pre}
-#skyact[hidden]{display:none}
-@media (pointer:coarse){#skyact{min-height:44px}}
 .top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:16px;right:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
-/* pause button: stops the sky, its scene and the garland */
-#motion{display:inline-grid;place-items:center;min-width:44px;min-height:30px;padding:0}
-#motion[hidden]{display:none}
-#motion svg{width:16px;height:16px;fill:currentColor}
-#motion .play,[data-paused] #motion .pause{display:none}
-[data-paused] #motion .play{display:block}
-@media (pointer:coarse){#motion{min-height:44px}}
 #clock{font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 10px}
 nav .brand{display:none}
 body.reading nav .brand{display:inline-flex}
@@ -255,16 +245,14 @@ body.reading .home{display:none}
 .dh-dock a[aria-current="page"]{font-weight:600;color:var(--link)}
 /* [brackets]: the site's mark for the current page, and for what you point at or press.
    The second content value keeps them out of the spoken name */
-.dh-dock span,#bloom{position:relative}
+.dh-dock span{position:relative}
 .dh-dock span{--gap:-1ch}
-.dh-seg button,#bloom{--gap:1px}
-:is(.dh-dock span,.dh-seg button,#bloom)::before,:is(.dh-dock span,.dh-seg button,#bloom)::after{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:var(--link);opacity:0;pointer-events:none;transition:opacity .15s,transform .2s var(--ease)}
-:is(.dh-dock span,.dh-seg button,#bloom)::before{content:"[";content:"[" / "";left:var(--gap);transform:translateX(4px)}
-:is(.dh-dock span,.dh-seg button,#bloom)::after{content:"]";content:"]" / "";right:var(--gap);transform:translateX(-4px)}
-:is(.dh-dock a[aria-current="page"] span,.dh-dock a:active span,.dh-seg button:active,#bloom:active)::before,:is(.dh-dock a[aria-current="page"] span,.dh-dock a:active span,.dh-seg button:active,#bloom:active)::after{opacity:1;transform:none}
-@media (hover:hover){:is(.dh-dock a:hover span,.dh-seg button:hover,#bloom:hover)::before,:is(.dh-dock a:hover span,.dh-seg button:hover,#bloom:hover)::after{opacity:1;transform:none}}
-#bloom{display:block;min-height:44px;margin:0 auto 16px;padding:2px 16px}
-#bloom[hidden]{display:none}
+.dh-seg button{--gap:1px}
+:is(.dh-dock span,.dh-seg button)::before,:is(.dh-dock span,.dh-seg button)::after{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:var(--link);opacity:0;pointer-events:none;transition:opacity .15s,transform .2s var(--ease)}
+:is(.dh-dock span,.dh-seg button)::before{content:"[";content:"[" / "";left:var(--gap);transform:translateX(4px)}
+:is(.dh-dock span,.dh-seg button)::after{content:"]";content:"]" / "";right:var(--gap);transform:translateX(-4px)}
+:is(.dh-dock a[aria-current="page"] span,.dh-dock a:active span,.dh-seg button:active)::before,:is(.dh-dock a[aria-current="page"] span,.dh-dock a:active span,.dh-seg button:active)::after{opacity:1;transform:none}
+@media (hover:hover){:is(.dh-dock a:hover span,.dh-seg button:hover)::before,:is(.dh-dock a:hover span,.dh-seg button:hover)::after{opacity:1;transform:none}}
 @media (max-width:639px){.dh-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px;width:100%}.dh-dock a{min-width:0}nav{padding-top:calc(var(--sky) - 150px)}.view,.post{scroll-margin-top:160px}}
 
 /* bento grid: home previews. Short text takes two of six columns; --full takes all six, for pictures and the link row */
@@ -303,19 +291,17 @@ body.reading .home{display:none}
 
 @media (prefers-reduced-motion:reduce){
 .view>*,.post>h1,.dh-bgrid-card,.cards>li,.projects>li,dl>*{animation:none!important}
-.sky canvas,.dh-seg button,.bui-tabs button,.dh-seg::before,.dh-seg[data-ready]::before,.dh-dock svg,.bui-line,.cards .cover img,.cards .cover::before,.cards .cover::after,.projects li::before,.projects li::after,:is(.dh-dock span,.dh-seg button,#bloom)::before,:is(.dh-dock span,.dh-seg button,#bloom)::after{transition:none}
+.sky canvas,.dh-seg button,.bui-tabs button,.dh-seg::before,.dh-seg[data-ready]::before,.dh-dock svg,.bui-line,.cards .cover img,.cards .cover::before,.cards .cover::after,.projects li::before,.projects li::after,:is(.dh-dock span,.dh-seg button)::before,:is(.dh-dock span,.dh-seg button)::after{transition:none}
 .tile img,.collage::after{transition:none}
 .tile img{--m:0}
 /* colour, frame, line and brackets still respond; nothing moves */
 .cards .cover img,.cards .cover::before,.cards .cover::after,.projects li::after,.projects li:hover::after,.projects li:active::after,.projects li:focus-within::after{transform:none}
-/* nothing is left to pause */
-#motion{display:none}
 }
 </style>
 </head>
 <body id="top">
 <div class="sky" aria-hidden="true"><div class="sky-frame"><canvas id="dither"></canvas><canvas id="scene"></canvas></div></div>
-<div class="top"><span id="clock" aria-hidden="true">--:--:--</span><button id="skyact" type="button" aria-label="Release birds" title="Release birds" hidden><span aria-hidden="true">\v/</span></button><button id="motion" type="button" aria-label="Pause animations" title="Pause animations" hidden><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button><div class="dh-seg" id="theme" role="radiogroup" aria-label="Sky theme"><button type="button" role="radio" aria-checked="true" data-sky="light">day</button><button type="button" role="radio" aria-checked="false" data-sky="sunset">sunset</button><button type="button" role="radio" aria-checked="false" data-sky="dark">night</button></div></div>
+<div class="top"><span id="clock" aria-hidden="true">--:--:--</span><div class="dh-seg" id="theme" role="radiogroup" aria-label="Sky theme"><button type="button" role="radio" aria-checked="true" data-sky="light">day</button><button type="button" role="radio" aria-checked="false" data-sky="sunset">sunset</button><button type="button" role="radio" aria-checked="false" data-sky="dark">night</button></div></div>
 <nav aria-label="Main">
 <a class="brand" href="#top"><span class="pfp" aria-hidden="true"><span>i</span><img src="images/pfp.jpg" alt="" width="28" height="28"></span>irzi</a>
 <!-- Icons: Reicon (https://reicon.dev), MIT licence, all in its Filled style -->
@@ -700,7 +686,7 @@ HOW TO EDIT
                                                                                                                                      <i class=g3>o</i> <i class=g3>o</i>
 
 
-</pre></div></div><button id="bloom" type="button" hidden>Bloom a flower</button></div>
+</pre></div></div></div>
 <p>© 2026 Irzi. The sky, dock, theme switch, home grid and status dots are from <a href="https://designs.here">designs.here</a>. The tabs are adapted from <a href="https://github.com/BoardUI/boardui">BoardUI</a> (MIT). Icons by <a href="https://reicon.dev">Reicon</a> <span class="nb">(MIT).</span></p>
 </footer>
 <script>
@@ -776,7 +762,7 @@ function at(name){return gl.getUniformLocation(program,name)}
 var size=at('u_size'),time=at('u_time'),cell=at('u_cell'),top=at('u_top'),low=at('u_low'),dense=at('u_dense');
 function rgb(hex){return[1,3,5].map(function(i){return parseInt(hex.substr(i,2),16)/255})}
 var calm=matchMedia('(prefers-reduced-motion: reduce)'),ratio=1,frame=0,seen=true,elapsed=8,last=0,forced=true;
-function still(){return calm.matches||document.documentElement.hasAttribute('data-paused')}
+function still(){return calm.matches}
 /* counts only moving time, so the sky freezes where it is and carries on from there */
 function draw(now){
 frame=0;
@@ -796,7 +782,7 @@ gl.drawArrays(gl.TRIANGLES,0,3);
 canvas.setAttribute('data-ready','');
 if(seen&&!still())next()}
 function next(){if(!frame)frame=requestAnimationFrame(draw)}
-/* a theme, size or pause change draws straight away */
+/* a theme, size or motion setting change draws straight away */
 function start(){forced=true;next()}
 new ResizeObserver(function(){
 ratio=Math.min(window.devicePixelRatio||1,2);
@@ -806,24 +792,23 @@ gl.viewport(0,0,canvas.width,canvas.height);
 start()}).observe(canvas);
 new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)start()}).observe(canvas);
 calm.addEventListener('change',start);
-document.addEventListener('motionchange',start);
 return start}
 /* The ASCII scene: sun, moon, stars, clouds, birds, lanterns and hills on one grid of characters.
    Each frame fills three lists (character, its colour, and a colour behind it), then draws the cells that changed.
    x is in columns and y in rows. A column is narrower than a row, so distances multiply x by k.
    Returns a function that switches the scene to a sky theme. */
 function mountScene(canvas){
-var g=canvas.getContext('2d'),root=document.documentElement,button=document.getElementById('skyact');
+var g=canvas.getContext('2d'),root=document.documentElement;
 if(!g)return function(){};
 var LOOK={
-light:{act:'Release birds',mark:'\\v/',cloud:'#fbfdf8',ink:['#a3cae2','#6ba6cc','#4386b4'],body:['#fbe08a','#f1bd4c','#f7cf68'],spot:'#c4871a',ray:'#d9971f',bird:'#1f4257',far:['#dbe9d0','#9dbf86'],near:['#cfe2bd','#5d8a3c'],fall:'#12568a',ring:'#d9971f'},
-sunset:{act:'Release lanterns',mark:'(o)',cloud:'#38203f',ink:['#80558c','#d56f9f','#ffb88a'],body:['#ffd28a','#f9775f','#fda873'],spot:'#b8473f',ray:'#ffb86b',bird:'#ffe3c7',far:['#2a1c33','#6d4a72'],near:['#0d1d13','#4c7a3c'],fall:'#f8a9c8',ring:'#ffc48a'},
-dark:{act:'Send a shooting star',mark:'-=*',cloud:'#12262f',ink:['#294755','#3d6879','#628fa2'],body:['#f1f3d8','#dfe3b9'],spot:'#a3aa80',ray:'#24363a',bird:'#93b9c8',far:['#0b1c22','#25485a'],near:['#081710','#37613a'],fall:'#ead38e',ring:'#f1f3d8',star:['#5688a3','#a6d0e2','#fbfbe6']}};
+light:{cloud:'#fbfdf8',ink:['#a3cae2','#6ba6cc','#4386b4'],body:['#fbe08a','#f1bd4c','#f7cf68'],spot:'#c4871a',ray:'#d9971f',bird:'#1f4257',far:['#dbe9d0','#9dbf86'],near:['#cfe2bd','#5d8a3c'],fall:'#12568a',ring:'#d9971f'},
+sunset:{cloud:'#38203f',ink:['#80558c','#d56f9f','#ffb88a'],body:['#ffd28a','#f9775f','#fda873'],spot:'#b8473f',ray:'#ffb86b',bird:'#ffe3c7',far:['#2a1c33','#6d4a72'],near:['#0d1d13','#4c7a3c'],fall:'#f8a9c8',ring:'#ffc48a'},
+dark:{cloud:'#12262f',ink:['#294755','#3d6879','#628fa2'],body:['#f1f3d8','#dfe3b9'],spot:'#a3aa80',ray:'#24363a',bird:'#93b9c8',far:['#0b1c22','#25485a'],near:['#081710','#37613a'],fall:'#ead38e',ring:'#f1f3d8',star:['#5688a3','#a6d0e2','#fbfbe6']}};
 var calm=matchMedia('(prefers-reduced-motion: reduce)'),SIZE=10;
 var W=0,H=0,cw=7,k=.6,ratio=1,small=false,roof=5,ground=26;
 var ch=[],ink=[],back=[],shown=[],stamps={},font='',pw=6,ph=10,look=null,name='',time=0,last=0,raf=0,seen=true,rise=1,drift=0;
-var clouds=[],birds=[],stars=[],lanterns=[],meteors=[],rings=[],mouse=null,touched=0,flare=0,turn=0,nextMeteor=5,pressed=0;
-function still(){return calm.matches||root.hasAttribute('data-paused')}
+var clouds=[],birds=[],stars=[],lanterns=[],meteors=[],rings=[],mouse=null,touched=0,flare=0,turn=0,nextMeteor=5;
+function still(){return calm.matches}
 function rnd(n){var v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
 function put(x,y,c,colour,fill){
 x=Math.round(x);y=Math.round(y);
@@ -1069,12 +1054,6 @@ down=null;
 if(!at||!look)return;
 if(e.pointerType!=='mouse'){mouse=at;touched=time+2.5}
 act(at.x,at.y)});
-/* the button does what a click on empty sky does, for keyboards and screen readers */
-button.hidden=false;
-button.addEventListener('click',function(){
-pressed++;
-release(W*(.12+.7*rnd(pressed*3.3)),roof+(ground-roof)*(.25+.5*rnd(pressed*5.1)));
-request()});
 new ResizeObserver(function(){
 var w=canvas.clientWidth,h=canvas.clientHeight,before=W;
 if(!w||!h)return;
@@ -1097,11 +1076,9 @@ if(look)paint();
 request()}).observe(canvas);
 new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){last=0;request()}}).observe(canvas);
 calm.addEventListener('change',request);
-document.addEventListener('motionchange',request);
 return function(next){
 if(next===name)return;
 name=next;look=LOOK[name];rise=0;
-button.setAttribute('aria-label',look.act);button.title=look.act;button.firstElementChild.textContent=look.mark;
 if(W)populate();
 request()}}
 (function(){
@@ -1137,13 +1114,6 @@ clock.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
 if(!manual){var t=byTime();if(t!==cur){cur=t;show()}}}
 tick();setInterval(tick,1000);
 show();
-/* pause button: the sky and the garland both listen for motionchange */
-var motion=document.getElementById('motion');
-motion.hidden=false;
-motion.addEventListener('click',function(){
-var label=root.toggleAttribute('data-paused')?'Play animations':'Pause animations';
-motion.setAttribute('aria-label',label);motion.title=label;
-document.dispatchEvent(new Event('motionchange'))});
 /* recommendations: a tap highlights a card on touch screens; another tap clears it */
 (function(){
 var tapped=null;
@@ -1292,10 +1262,10 @@ key==='five'?bouquet(109,28,[[10,11,5,6,19,[[18.5,-1,11],[22,1,10]],0],[31,7,6,8
 {W:W,H:H,T:T,C:C});
 settle();hover=null;now=scenes[key];
 el.parentNode.style.setProperty('--cols',now.W)}
-var now,waves=[],hover=null,time=0,last=0,raf=0,seen=false,next=0;
+var now,waves=[],hover=null,time=0,last=0,raf=0,seen=false;
 /* finish every ripple at once, so flowers waiting for one show their new colour */
 function settle(){waves.forEach(function(w){w.r=1e9});waves=[]}
-function moving(){return !mq.matches&&!document.documentElement.hasAttribute('data-paused')}
+function moving(){return !mq.matches}
 /* rows are about 1.6 times taller than columns are wide */
 function dist(ax,ay,bx,by){var dx=ax-bx,dy=(ay-by)*1.6;return Math.sqrt(dx*dx+dy*dy)}
 function frame(t){
@@ -1342,7 +1312,7 @@ if(!run&&raf){cancelAnimationFrame(raf);raf=0}
 if(!moving()){settle();hover=null}
 render()}
 /* the ripple starts at one flower and moves every flower it reaches on to its next colour.
-   While paused or with reduced motion the new colours show at once. */
+   With reduced motion the new colours show at once. */
 function bloom(h){
 var g=now,x=g.mid[h][0],y=g.mid[h][1],wave={x:x,y:y,t:time,r:0,fam:(g.hue[h]+1)%4};
 g.mid.forEach(function(m,j){
@@ -1352,20 +1322,16 @@ g.hue[j]=(g.hue[j]+1)%4});
 if(moving())waves.push(wave);
 render()}
 function cell(e){var r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width*now.W,(e.clientY-r.top)/r.height*now.H]}
-var garden=el.closest('.garden'),box=garden.querySelector('.garland'),more=document.getElementById('bloom');
+var garden=el.closest('.garden'),box=garden.querySelector('.garland');
 box.addEventListener('click',function(e){
 var at=cell(e),best=-1,bd=1e9;
 now.flowers.forEach(function(h){now.cells[h].forEach(function(c){var d=dist(c[0],c[1],at[0],at[1]);if(d<bd){bd=d;best=h}})});
 if(best>-1)bloom(best)});
-/* the same effect for keyboards and screen readers, one flower after another */
-more.hidden=false;
-more.addEventListener('click',function(){bloom(now.flowers[next++%now.flowers.length])});
 [narrow,phone].forEach(function(q){q.addEventListener('change',function(){choose();render()})});
 choose();
 box.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&moving())hover=cell(e)});
 box.addEventListener('pointerleave',function(){hover=null});
 if(mq.addEventListener)mq.addEventListener('change',sync);
-document.addEventListener('motionchange',sync);
 garden.setAttribute('data-live','');
 if('IntersectionObserver' in window){
 new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()}).observe(box)}
