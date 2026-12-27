@@ -34,6 +34,7 @@ Poster serial (potret), sumber TVmaze (https://www.tvmaze.com/):
   show-breaking-bad.jpg, show-drugs-online.jpg, show-game-of-thrones.jpg
 
 Adegan teras (latar halaman utama):
-  terrace.webp dipakai browser modern, terrace.jpg cadangannya. Ukuran 2400 x 1400.
+  terrace.webp dipakai browser modern, terrace.jpg cadangannya. Ukuran 3200 x 1400,
+  yaitu gambar asli 2400 x 1400 di tengah dengan sambungan 400 px di kiri dan kanan.
   Kalau diganti, posisi layar dan benda di style.css serta index.html harus ikut disesuaikan.
   og-terrace.jpg (1200 x 630): gambar yang muncul saat link situs dibagikan.

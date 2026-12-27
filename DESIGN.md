@@ -26,7 +26,9 @@ Karakternya santai, teliti, dan sedikit jahil. Titrasi, burette, dan "QC report"
 ## Ukuran
 
 - Adegan digambar di koordinat 1920x1120, lalu diperkecil dengan `--k`. Layar komputer mulai di 599.7, 114.4 dengan skala 0.9007, dan ukurannya 800x560.
-- Halaman tidak bisa digulir. Adegan selalu memenuhi jendela browser, dan bagian bawah meja terpotong kalau tidak muat. `--k` mengikuti tinggi atau lebar jendela, mana yang lebih besar, dengan batas bawah 0.86 supaya teks 15 px tampil minimal sekitar 11.6 px. Di jendela yang sangat pendek, `--k` mengecil lagi supaya layar komputernya tetap terlihat utuh, dan sisi kiri kanannya diisi gambar buram.
+- Halaman tidak bisa digulir, dan semua benda di meja selalu terlihat utuh. `--k` memakai skala terbesar yang masih memuat seluruh adegan.
+- Gambar teras punya tambahan 320 unit di kiri dan kanan (total 2560x1120) supaya jendela yang lebar tetap penuh. Tambahannya dibuat dari potongan gambar asli. Di luar itu, tepinya memudar ke versi buram.
+- Kalau `--k` di bawah 0.8, teks di jendela membesar dari 15 px ke 17 px dan jendelanya sedikit melebar (`.small`), supaya tetap terbaca di laptop. Tombol Full screen tersedia untuk membaca lebih nyaman.
 - Sampai 900 px: desktop tampil penuh tanpa komputer. Sampai 700 px: jendela selebar layar dan ikon di baris bawah.
 
 ## Keputusan dan alasannya
@@ -41,7 +43,6 @@ Karakternya santai, teliti, dan sedikit jahil. Titrasi, burette, dan "QC report"
 - **Suara:** mati sampai pengunjung mengklik sesuatu.
 - **Kredit gambar:** di bagian bawah jendela recommendations. Foto Switch OLED (CC BY 4.0) dan Seiko 5 (CC BY-SA 2.0) wajib dikreditkan, jadi jangan dihapus.
 - **Alamat:** tiap jendela punya alamat `#`. Tombol Back mengembalikan susunan jendela sebelumnya. Link lama tetap berfungsi.
-- **Benda di meja yang terpotong:** disembunyikan dari keyboard kalau hampir seluruhnya di luar layar. Labelnya digeser supaya tetap terbaca.
 - **localStorage:** menyimpan wallpaper, garis layar, dan skor terbaik titrasi di kunci `irzi-os`. Situs tetap jalan kalau diblokir.
 
 ## Gerakan

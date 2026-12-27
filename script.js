@@ -24,9 +24,11 @@ const HELP = ['about blog likes recs works skills now links', 'lab radio music d
 const ALIAS = { 'bangunlah-sebab-diam-itu-ada-harganya': 'blog', atheras: 'works', laptops: 'works' };
 
 const SCREEN_SCALE = 0.9007;
-// The page never scrolls. The scene covers the browser window and the bottom of the table is cropped when needed.
-// Below 0.86 the 15px window text drops under about 11.5px. COMPUTER is the height that must always stay visible.
-const MIN_SCALE = 0.86, COMPUTER = 740;
+// The page never scrolls and nothing on the table is cropped. Only the empty outer 54px of the 1920px scene may be.
+const SCENE_W = 1812, SCENE_H = 1120;
+// Under this scale the window text would be too small, so .small in style.css enlarges it.
+const SMALL = 0.8;
+const playerY = () => state.small ? 354 : START.player[1];
 
 /* ---------- State ---------- */
 
@@ -37,7 +39,7 @@ const store = {
 const saved = store.load();
 const isNight = () => { const h = new Date().getHours(); return h >= 18 || h < 6; };
 const state = {
-  full: false, night: false, autoNight: isNight(), rain: false, radio: false, sfx: false, big: false,
+  full: false, small: false, night: false, autoNight: isNight(), rain: false, radio: false, sfx: false, big: false,
   crt: saved.crt !== false,
   wall: WALLS[saved.wall] ? saved.wall : 0,
   best: Number.isFinite(saved.best) ? saved.best : null,
@@ -74,7 +76,7 @@ function front(id) { if (active() !== id) { raise(id); paint(); remember(); } }
 function place() {
   order = Object.keys(START);
   for (const id of order) {
-    const [x, y] = phone.matches ? [8, 50] : START[id];
+    const [x, y] = phone.matches ? [8, 50] : id === 'player' ? [START.player[0], playerY()] : START[id];
     Object.assign(wins[id], { x, y, rolled: false, show: phone.matches ? id === 'index' : OPEN_AT_START.includes(id) });
   }
 }
@@ -170,17 +172,15 @@ window.addEventListener('popstate', (e) => {
 /* ---------- Layout ---------- */
 
 function fit() {
-  const width = root.clientWidth, height = window.innerHeight;
-  state.k = Math.min(height / COMPUTER, Math.max(height / 1120, width / 1920, MIN_SCALE));
-  root.style.setProperty('--k', state.k);
-  // Part of the 1920px scene that is on the page
-  const half = width / state.k / 2, bottom = height / state.k, from = Math.max(0, 960 - half), to = Math.min(1920, 960 + half);
-  $$('.hot').forEach((h) => {
-    const x = parseFloat(h.style.left), w = parseFloat(h.style.width), y = parseFloat(h.style.top), tall = parseFloat(h.style.height), a = Math.max(x, from), b = Math.min(x + w, to);
-    h.style.visibility = b - a < Math.min(w, 120) * 0.5 || bottom - y < Math.min(tall, 120) * 0.5 ? 'hidden' : '';
-    const label = h.firstElementChild.offsetWidth / 2 + 8;
-    h.style.setProperty('--lx', Math.max(from + label, Math.min(to - label, x + w / 2)) - x + 'px');
-  });
+  const width = root.clientWidth, height = window.innerHeight, before = playerY();
+  const k = state.k = Math.min(height / SCENE_H, width / SCENE_W);
+  state.small = !state.full && k < SMALL;
+  root.classList.toggle('small', state.small);
+  if (wins.player.y === before) wins.player.y = playerY();
+  root.style.setProperty('--k', k);
+  root.style.setProperty('--y', (height - SCENE_H * k) / 2 + 'px');
+  root.style.setProperty('--fx', width > 2560 * k + 1 ? '56px' : '0px');
+  root.style.setProperty('--fy', Math.min(40, Math.max(0, height / k - SCENE_H)) + 'px');
   keepInside();
 }
 function keepInside() {
@@ -246,19 +246,19 @@ let rainLoop;
 function drawRain() {
   cancelAnimationFrame(rainLoop);
   const g = $('#rain').getContext('2d');
-  g.clearRect(0, 0, 1920, 736);
+  g.clearRect(0, 0, 2560, 736);
   if (!state.rain || state.full) return;
-  const drops = Array.from({ length: 230 }, () => ({ x: Math.random() * 1960, y: Math.random() * 736, z: 0.4 + Math.random() * 0.8 }));
+  const drops = Array.from({ length: 300 }, () => ({ x: Math.random() * 2600, y: Math.random() * 736, z: 0.4 + Math.random() * 0.8 }));
   let last = 0;
   const step = (now) => {
     const t = last ? Math.min(3, (now - last) / (1000 / 60)) : 1;
     last = now;
-    g.clearRect(0, 0, 1920, 736); g.save(); g.beginPath(); g.rect(0, 0, 496, 736); g.rect(1424, 0, 496, 736); g.clip(); g.lineCap = 'round';
+    g.clearRect(0, 0, 2560, 736); g.save(); g.beginPath(); g.rect(0, 0, 816, 736); g.rect(1744, 0, 816, 736); g.clip(); g.lineCap = 'round';
     for (const d of drops) {
       g.strokeStyle = `rgba(232,243,255,${0.34 * d.z})`; g.lineWidth = 1.7 * d.z;
       g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x - 5 * d.z, d.y + 34 * d.z); g.stroke();
       d.y += 24 * d.z * t; d.x -= 3.4 * d.z * t;
-      if (d.y > 736) { d.y = -40; d.x = Math.random() * 1960; }
+      if (d.y > 736) { d.y = -40; d.x = Math.random() * 2600; }
     }
     g.restore();
     if (!calm.matches) rainLoop = requestAnimationFrame(step);
