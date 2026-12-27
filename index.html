@@ -5,627 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>irzi</title>
 <meta name="description" content="Irzi’s personal site: writing, projects, things I like and recommendations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="irzi">
+<meta property="og:description" content="Irzi’s personal site: writing, projects, things I like and recommendations.">
+<meta property="og:url" content="https://irzi-shoegaze.github.io/">
+<meta property="og:image" content="https://irzi-shoegaze.github.io/images/og-terrace.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A see-through blue computer on a wooden terrace table after the rain">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF6">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef3e8;--ink:#15251a;--dim:#4b5d50;--line:#b9c7b4;--link:#1d6b2a;
---hbg:#07130d;--leaf:#3f9a3a;--water:#6cc5c6;--foam:#f2fbfb;--rock:#465256;
---ease:cubic-bezier(.22,1,.36,1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07130d;--ink:#d3e6cb;--dim:#8fa88f;--line:#24402b;--link:#9ccf55}}
-:root[data-theme="dark"],:root[data-theme="sunset"]{--bg:#07130d;--ink:#d3e6cb;--dim:#8fa88f;--line:#24402b;--link:#9ccf55}
-*,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;color:var(--ink);font:15px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-a{color:var(--link);text-underline-offset:3px}
-a:hover{text-decoration-line:underline;text-decoration-thickness:2px}
-a:active{color:var(--ink)}
-/* links already in the ink colour turn green while pressed */
-nav .brand:hover{text-decoration:underline 2px}
-nav .brand:active,.profile h1 a:active{color:var(--link)}
-a:focus-visible,button:focus-visible,h1:focus-visible,h2:focus-visible{outline:2px solid var(--link);outline-offset:3px}
-nav,main,footer{max-width:760px;margin:0 auto;padding-left:20px;padding-right:20px}
-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding-top:calc(var(--sky) - 96px);padding-bottom:24px}
-/* solid band behind the name keeps AA contrast over the sky; the tap area stays 44px */
-nav .brand{align-items:center;min-height:44px;padding:0 4px;margin-right:auto;font-weight:600;color:var(--ink);text-decoration:none;background:linear-gradient(var(--bg),var(--bg)) center/100% 28px no-repeat}
-button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 12px;cursor:pointer}
-button:hover{border-color:var(--link)}
-button:active{color:var(--link);transform:translateY(1px)}
-@media (pointer:coarse){button{min-height:44px}}
-h1,h2,h3,b,th{font-weight:600}
-h1{font-size:clamp(28px,6vw,40px);margin:0 0 4px;letter-spacing:-.02em}
-h2{font-size:17px;margin:32px 0 12px}
-h3{font-size:15px;line-height:1.45;margin:0}
-p{margin:0 0 12px;max-width:70ch}
-.dim{color:var(--dim)}
-ul{list-style:none;padding:0;margin:0}
-li{padding:8px 0;border-bottom:1px dashed var(--line)}
-/* section views */
-.view[hidden]{display:none}
-.view,.post{scroll-margin-top:96px}
-.view h1{margin-bottom:16px}
-.back,.links a,.go{display:inline-flex;align-items:center;min-height:44px}
-/* home: identity lockup and section previews */
-.profile{margin-bottom:32px}
-.profile h1{margin:0 0 16px}
-.profile h1 a{display:inline-flex;align-items:center;gap:16px;color:var(--ink);text-decoration:none}
-.profile h1 a:hover{text-decoration:underline 2px}
-.peek h2{margin:0 0 8px}
-.peek p{margin:0}
-/* category previews: five in a row, then three and two centred, then two per row on the smallest phones. All the same size */
-.thumbs{--per:5;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-@media (max-width:639px){.thumbs{--per:3}}
-@media (max-width:359px){.thumbs{--per:2}}
-.thumbs li{flex:none;width:calc((100% - 12px * (var(--per) - 1)) / var(--per));padding:0;border:0}
-/* --a goes to 1 on hover, keyboard focus or press. Everything in the collage follows it */
-.thumbs a{--a:0;display:block;text-align:center;font-size:13px;-webkit-tap-highlight-color:transparent}
-@media (hover:hover){.thumbs a:hover{--a:1}}
-.thumbs a:is(:focus-visible,:active,.tap){--a:1}
-/* collage: like a contact sheet, one square picture above two smaller squares, which makes a 2:3 frame.
-   A fourth picture turns the bottom row into three. The hairlines are the --line background showing through the gaps */
-.collage{position:relative;display:grid;grid-template:minmax(0,2fr) minmax(0,1fr)/repeat(6,minmax(0,1fr));gap:1px;aspect-ratio:2/3;margin-bottom:4px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--line)}
-.tile{grid-column:span 3;position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:var(--bg);color:var(--dim);font-size:13px;line-height:1}
-.tile:first-child{grid-column:1/-1;font-size:20px}
-.collage:has(.tile:nth-child(4)) .tile:not(:first-child){grid-column:span 2}
-/* the symbol sits under each picture and shows if the picture is missing */
-.tile::before{content:"[" attr(data-mark) "]";position:absolute;inset:0;display:grid;place-items:center}
-/* each piece drifts its own way: the large one up, the small ones outwards. The extra 8% zoom covers the drift, so no edge shows.
-   --z crops in closer, and object-position and transform-origin choose what stays in view */
-.tile img{--m:var(--a);--x:0%;--y:0%;position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform:translate(calc(var(--x) * var(--m)),calc(var(--y) * var(--m))) scale(calc(var(--z,1) * (1 + .08 * var(--m))));transition:transform .5s var(--ease)}
-.tile:first-child img{--y:-3%}
-.tile:nth-child(2) img{--x:-3%;transition-delay:40ms}
-.tile:nth-child(n+3) img{--x:3%;transition-delay:80ms}
-.collage::after{content:"";position:absolute;inset:0;border:2px solid var(--link);border-radius:7px;box-shadow:inset 0 0 0 1px var(--bg);opacity:var(--a);transition:opacity .2s;pointer-events:none}
-.peek .links{display:flex;flex-wrap:wrap;gap:0 24px}
-.peek .links li{border:0}
-.peek .links a{width:auto;min-width:24px;justify-content:center}
-.links li{padding:0}
-.links a{width:100%}
-/* recommendations: .cards grid, .tall for posters and book covers, .shot for product photos */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-@media (min-width:600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* cards in a row share their rows (cover, title, maker, rating, review), so all of them line up */
-.cards>li{display:grid;grid-template:subgrid/minmax(0,1fr);grid-row:span 5;row-gap:0;align-content:start;padding:0 0 24px;border:0;overflow-wrap:anywhere}
-.cards>li:not(:has(h3+p:not([class]))){grid-row:span 4}
-.cards p,.list p{margin:4px 0 0}
-/* one frame for every picture and its placeholder: 1:1, or 2:3 for films, books and shows */
-.cover{position:relative;aspect-ratio:1;width:100%;min-height:0;align-self:start;overflow:hidden;display:grid;place-items:center;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;color:var(--dim)}
-.cover:not(:has(img)){border-style:dashed}
-.tall .cover{aspect-ratio:2/3}
-.cover .ph{text-align:center;font-size:13px;line-height:1.4;padding:8px}
-.cover .ph b{display:block;font-size:32px;font-weight:400;line-height:1.2}
-.cover img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--bg)}
-/* .fit: same frame, but the whole picture shows, for covers whose title or product would be cut off */
-.cover img.fit{object-fit:contain}
-.shot .cover img,.shot .tile img{background:#fff}
-/* white product photos are dimmed on the dark skies */
-:root[data-theme="dark"] .shot img,:root[data-theme="sunset"] .shot img{filter:brightness(.88)}
-/* hover with a mouse, or tap (the script adds .tap), sets --a to 1. Everything below follows it */
-.cards>li{--a:0}
-@media (hover:hover){.cards>li:hover{--a:1}.cards>li:hover h3{color:var(--link)}}
-.cards>li.tap{--a:1}
-.cards>li.tap h3{color:var(--link)}
-.cards .cover img{transform:translateY(calc(-1.5% * var(--a))) scale(calc(1 + .05 * var(--a)));transition:transform .6s var(--ease)}
-/* the frame is a theme-coloured line with a page-coloured line inside it, so it shows on any picture */
-.cards .cover::after{content:"";position:absolute;inset:0;z-index:2;border:2px solid var(--link);border-radius:7px;box-shadow:inset 0 0 0 2px var(--bg);opacity:var(--a);transform:scale(calc(1.03 - .03 * var(--a)));transition:opacity .2s,transform .3s var(--ease);pointer-events:none}
-/* music: a record slides in and spins down to a stop */
-.music .cover::before{content:"";position:absolute;right:12px;bottom:12px;z-index:1;width:52px;height:52px;border-radius:50%;border:2px solid var(--bg);background:radial-gradient(circle,var(--bg) 0 3px,var(--link) 3.5px 10px,transparent 10.5px),conic-gradient(from 20deg,transparent 0 8%,rgb(255 255 255 / .4) 14%,transparent 20% 58%,rgb(255 255 255 / .4) 64%,transparent 70%),repeating-radial-gradient(circle,var(--hbg) 0 2px,var(--rock) 2.5px 3px);opacity:var(--a);transform:translateX(calc(16px * (1 - var(--a)))) rotate(calc(720deg * var(--a)));transition:opacity .2s,transform 2.4s var(--ease);pointer-events:none}
-.cards h3+p:not([class]){color:var(--dim)}
-.credit a{color:var(--dim)}
-.credit a:hover{color:var(--link)}
-.credit a:active{color:var(--ink)}
-/* below 760px the name sits on its own row above the dock */
-@media (max-width:759px){
-nav .brand{flex-basis:100%;justify-content:flex-start;margin:0;background-position:left center;background-size:calc(4ch + 44px) 28px}
-}
-.rate{color:var(--link);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.why,.credit{color:var(--dim);font-size:13px}
-.credit{margin-top:24px}
-.list li{padding:12px 0;transition:border-color .2s}
-.list li:hover{border-bottom-color:var(--link)}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px}
-h2.item{font-size:15px;line-height:1.45;margin:0}
-/* works and skills */
-.projects{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media (min-width:600px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* the link covers its whole card. The line and arrow show that the card opens a site */
-.projects li{position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:16px}
-.projects li::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--link);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
-.projects li::after{content:"->";content:"->" / "";position:absolute;right:20px;bottom:16px;color:var(--link);line-height:44px;transition:transform .2s var(--ease)}
-.projects li:focus-within{border-color:var(--link)}
-.projects li:focus-within::before{transform:none}
-.projects li:focus-within::after,.projects li:active::after{transform:translateX(4px)}
-@media (hover:hover){.projects li:hover{border-color:var(--link)}.projects li:hover::before{transform:none}.projects li:hover::after{transform:translateX(4px)}}
-.projects li:active{border-color:var(--link);background:var(--well)}
-.projects .go::before{content:"";position:absolute;inset:0;z-index:1}
-.projects h2{margin:0 0 8px}
-.projects p{margin:0 0 8px}
-.projects .go{margin-top:auto;align-self:flex-start}
-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 24px;margin:0}
-dt{color:var(--dim)}
-dd{margin:0}
-@media (max-width:479px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:12px}}
-@media (prefers-reduced-motion:reduce){
-.list li{transition:none}
-button:active{transform:none}
-}
-footer{margin-top:48px;margin-bottom:24px;color:var(--dim);font-size:13px}
-footer p{text-wrap:balance;max-width:none}
-.nb{white-space:nowrap}
-:root{--g1:#4c7233;--g2:#62923a;--g3:#79a64b;--g4:#90b95f;--g5:#acce78;--b1:#98774f;--f1:#5fb3e0;--f2:#3e9fcf;--f3:#1f8fcb;--f4:#0680bc;--f5:#134d61}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#5f913e;--g2:#78b644;--g3:#93bd67;--g4:#a9d37e;--g5:#c4dba9;--b1:#c0a582;--f1:#e3f1f8;--f2:#98c6dd;--f3:#61add3;--f4:#2aa0d8;--f5:#2b7f9a}}
-:root[data-theme="dark"]{--g1:#5f913e;--g2:#78b644;--g3:#93bd67;--g4:#a9d37e;--g5:#c4dba9;--b1:#c0a582;--f1:#e3f1f8;--f2:#98c6dd;--f3:#61add3;--f4:#2aa0d8;--f5:#2b7f9a}
-:root[data-theme="sunset"]{--g1:#5f913e;--g2:#78b644;--g3:#93bd67;--g4:#a9d37e;--g5:#c4dba9;--b1:#c0a582;--f1:#f9e0ea;--f2:#f8c6db;--f3:#f2a3c4;--f4:#e47aa6;--f5:#b4507c}
-.garland{position:relative;left:50%;transform:translateX(-50%);width:min(calc(100vw - 2rem),1000px);display:flex;justify-content:center;overflow-x:clip;margin:0 0 16px}
-.garland>div{flex:none;width:100%;container-type:inline-size}
-/* --cols is set by the script: 65 or 109 on phones, 200 otherwise. A character is at most .62em wide, so every row fits */
-.garland pre{margin:0 auto;padding:0;width:calc(var(--cols,200) * 1ch);overflow:hidden;white-space:pre;-webkit-text-size-adjust:none;text-size-adjust:none;touch-action:manipulation;font:700 clamp(2px,calc(100cqw / (var(--cols,200) * .62)),12px)/.975 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-.garland i{font-style:normal}
-.garland .g1{color:var(--g1)}
-.garland .g2{color:var(--g2)}
-.garland .g3{color:var(--g3)}
-.garland .g4{color:var(--g4)}
-.garland .g5{color:var(--g5)}
-.garland .b1{color:var(--b1)}
-.garland .f1{color:var(--f1)}
-.garland .f2{color:var(--f2)}
-.garland .f3{color:var(--f3)}
-.garland .f4{color:var(--f4)}
-.garland .f5{color:var(--f5)}
-:root{--sky:400px}
-@media (min-width:768px){:root{--sky:420px}}
-/* dither colours from the top of the sky to the horizon, then how dense it is at each end */
-:root{--sky-top:#3d9bd3;--sky-low:#9ccde6;--sky-dense:.8 .1}
-:root[data-theme="sunset"]{--sky-top:#5b4796;--sky-low:#f0789c;--sky-dense:.62 .72}
-:root[data-theme="dark"]{--sky-top:#1c4f8c;--sky-low:#2a7f9a;--sky-dense:.72 .14}
-/* the sky ends where the page text starts, so body text never sits on the pattern */
-.sky{position:absolute;inset-block:0 auto;inset-inline:0;height:var(--sky);z-index:-1;overflow:hidden;pointer-events:none}
-.sky-frame{position:absolute;inset:0}
-/* fades the sky into the page. A gradient on top costs far less than a mask on moving canvases */
-.sky-frame::after{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(to bottom,transparent,var(--bg))}
-/* two layers: the dithered gradient, then the ASCII scene */
-.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 700ms}
-.sky canvas[data-ready]{opacity:1}
-/* the script sets data-hot while the mouse is over something in the scene that responds */
-[data-hot] body,[data-hot] nav{cursor:pointer}
-.top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:16px;right:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
-#clock{font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 10px}
-nav .brand{display:none}
-body.reading nav .brand{display:inline-flex}
-.pfp{position:relative;flex:none;width:80px;height:80px;border-radius:50%;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:32px;font-weight:600;color:var(--dim)}
-.pfp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-nav .brand{gap:8px}
-.brand .pfp{width:28px;height:28px;font-size:13px}
-/* garland: extra flower families (amber, violet, rose) and controls */
-:root{--a1:#e0a53c;--a2:#cf9122;--a3:#bb7d10;--a4:#9c6407;--a5:#664006;--v1:#a596e6;--v2:#8f7dd8;--v3:#7763c8;--v4:#5e4ab0;--v5:#382b72;--p1:#ee93b4;--p2:#e0749b;--p3:#cd5883;--p4:#ad3d68;--p5:#712443}
-:root[data-theme="dark"]{--a1:#fbf3d9;--a2:#f3dfa6;--a3:#e3c477;--a4:#c2a052;--a5:#82692f;--v1:#ece6fb;--v2:#cdbff3;--v3:#ab97e6;--v4:#8b73d4;--v5:#6a56ac;--p1:#fbe3ec;--p2:#f5bdd2;--p3:#ec93b4;--p4:#d86c95;--p5:#a14a6e}
-:root[data-theme="sunset"]{--a1:#ffe9d6;--a2:#ffcf9f;--a3:#ffae66;--a4:#ee8a40;--a5:#b8622a;--v1:#ece0fb;--v2:#d3baf3;--v3:#b690e6;--v4:#976cd0;--v5:#7350a8;--p1:#ffe4da;--p2:#ffbda8;--p3:#f98f78;--p4:#e0644f;--p5:#a3443a}
-.garland .a1{color:var(--a1)}.garland .a2{color:var(--a2)}.garland .a3{color:var(--a3)}.garland .a4{color:var(--a4)}.garland .a5{color:var(--a5)}
-.garland .v1{color:var(--v1)}.garland .v2{color:var(--v2)}.garland .v3{color:var(--v3)}.garland .v4{color:var(--v4)}.garland .v5{color:var(--v5)}
-.garland .p1{color:var(--p1)}.garland .p2{color:var(--p2)}.garland .p3{color:var(--p3)}.garland .p4{color:var(--p4)}.garland .p5{color:var(--p5)}
-.garden[data-live] .garland{cursor:pointer}
-.post[hidden]{display:none}
-body.reading .home{display:none}
-.post h1{font-size:clamp(24px,5vw,34px);line-height:1.25;letter-spacing:-.02em;margin:0 0 8px}
-.post h2{font-size:17px;line-height:1.3;margin:2em 0 .5em;padding:0;border:0}
-.post blockquote{margin:1.5em 0;padding-left:16px;border-left:3px solid var(--line);color:var(--dim)}
-.post blockquote p{margin:0}
-.post figure{margin:1.5em 0}
-.post img{display:block;max-width:100%;height:auto}
-.post mark{background:none;color:inherit;border-bottom:2px solid var(--link)}
-
-/* ---- Components from designs.here (dh-*), themed with this site's colours.
-   Used under the designs.here licence: https://designs.here/licence/
-   Fine to use in this site; do not resell or give away the designs themselves. ---- */
-:root{--well:#dfe8d8;--raised:#f9fbf6;--on:#1d6b2a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--well:#12251a;--raised:#0c1c13;--on:#9ccf55}}
-:root[data-theme="dark"],:root[data-theme="sunset"]{--well:#12251a;--raised:#0c1c13;--on:#9ccf55}
-
-/* segmented control: sky theme */
-.dh-seg{position:relative;display:inline-flex;padding:.22em;border-radius:.75em;background:var(--well);font-size:13px}
-.dh-seg button{position:relative;z-index:1;min-width:44px;height:2em;padding:0 .7em;border:0;border-radius:.52em;background:transparent;color:var(--dim);font-weight:500;transition:color 200ms cubic-bezier(.23,1,.32,1)}
-.dh-seg button:hover,.dh-seg button[aria-checked="true"]{color:var(--ink)}
-.dh-seg::before,.dh-seg:not([data-ready]) button[aria-checked="true"]{background:var(--raised);box-shadow:0 0 0 .5px var(--line),0 1px 2px rgb(0 0 0 / .12)}
-.dh-seg[data-ready]::before{content:"";position:absolute;top:.22em;bottom:.22em;left:0;width:var(--dh-seg-width);border-radius:.52em;transform:translateX(var(--dh-seg-left));transition:transform 300ms var(--ease)}
-.dh-seg[data-still]::before{transition:none}
-.dh-seg button:active{color:var(--link)}
-.dh-seg button:focus-visible{outline-offset:1px}
-
-/* dock: main nav. Changed from the original: names always show, only the icon swells, and there is no
-   background blur, which would be worked out again on every frame of the moving sky */
-.dh-dock{display:flex;padding:6px 5px 10px;border-radius:18px;background:color-mix(in srgb,var(--raised) 94%,transparent);box-shadow:inset 0 0 0 1px var(--line),0 6px 10px -5px rgb(0 0 0 / .25)}
-.dh-dock a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:68px;min-height:52px;border-radius:12px;color:var(--ink);font-size:12px;line-height:18px;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.dh-dock a:hover{color:var(--link);background:var(--well);text-decoration:none}
-.dh-dock a:focus-visible{outline-offset:-2px}
-.dh-dock svg{display:block;width:26px;height:26px;margin-bottom:4px;transform:scale(var(--dh-dock-scale,1));transform-origin:50% 100%;transition:transform 180ms cubic-bezier(.23,1,.32,1)}
-.dh-dock[data-near] svg{transition-duration:90ms}
-.dh-dock a:active svg{transform:scale(.92)}
-.dh-dock a[aria-current="page"]{font-weight:600;color:var(--link)}
-/* [brackets]: the site's mark for the current page, and for what you point at or press.
-   The second content value keeps them out of the spoken name */
-.dh-dock span{position:relative}
-.dh-dock span{--gap:-1ch}
-.dh-seg button{--gap:1px}
-:is(.dh-dock span,.dh-seg button)::before,:is(.dh-dock span,.dh-seg button)::after{position:absolute;top:0;bottom:0;display:grid;place-items:center;color:var(--link);opacity:0;pointer-events:none;transition:opacity .15s,transform .2s var(--ease)}
-:is(.dh-dock span,.dh-seg button)::before{content:"[";content:"[" / "";left:var(--gap);transform:translateX(4px)}
-:is(.dh-dock span,.dh-seg button)::after{content:"]";content:"]" / "";right:var(--gap);transform:translateX(-4px)}
-:is(.dh-dock a[aria-current="page"] span,.dh-dock a:active span,.dh-seg button:active)::before,:is(.dh-dock a[aria-current="page"] span,.dh-dock a:active span,.dh-seg button:active)::after{opacity:1;transform:none}
-@media (hover:hover){:is(.dh-dock a:hover span,.dh-seg button:hover)::before,:is(.dh-dock a:hover span,.dh-seg button:hover)::after{opacity:1;transform:none}}
-@media (max-width:639px){.dh-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px;width:100%}.dh-dock a{min-width:0}nav{padding-top:calc(var(--sky) - 150px)}.view,.post{scroll-margin-top:160px}}
-
-/* bento grid: home previews. Short text takes two of six columns; --full takes all six, for pictures and the link row */
-.dh-bgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.dh-bgrid-card{grid-column:span 2;display:flex;flex-direction:column;min-width:0;padding:20px 20px 12px;border-radius:16px;background:var(--raised);box-shadow:0 0 0 1px var(--line)}
-.dh-bgrid-card--full{grid-column:1/-1}
-.dh-bgrid-card .go{margin-top:auto;align-self:flex-start}
-@media (max-width:639px){.dh-bgrid{grid-template-columns:minmax(0,1fr)}.dh-bgrid-card{grid-column:auto}}
-
-/* status dot: things happening now */
-.dh-status{display:inline-flex;align-items:baseline;gap:.6em}
-.dh-status::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--on);transform:translateY(-.1em)}
-
-/* ---- Adapted from BoardUI (bui-*), rewritten from React + Tailwind as plain CSS and JS.
-   MIT licence, full text in the script below. ---- */
-/* tabs: recommendation categories */
-.bui-tabs{position:relative;display:flex;gap:4px;margin:16px 0;border-bottom:1px solid var(--line)}
-.bui-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 10px;border:0;border-radius:4px;background:none;white-space:nowrap;transition:color 150ms}
-.bui-tabs button:hover,.bui-tabs [aria-selected="true"]{color:var(--link)}
-.bui-tabs [aria-selected="true"]{font-weight:600}
-.bui-count{padding:1px 4px;border-radius:4px;background:var(--well);color:var(--dim);font-size:12px;line-height:16px}
-.bui-tabs [aria-selected="true"] .bui-count{color:var(--link)}
-.bui-line{position:absolute;bottom:-1px;left:0;width:1px;height:2px;background:var(--link);transform-origin:0 50%;pointer-events:none;transition:transform 250ms var(--ease)}
-.bui-tabs button:active{color:var(--ink)}
-.bui-panel[hidden]{display:none}
-@media (max-width:559px){.bui-tabs{gap:0}.bui-tabs button{flex:1;padding:8px 2px}.bui-count{display:none}}
-
-/* entrance: plays each time a page or tab is shown, because showing a hidden element restarts its animation.
-   Text comes first, then items 50ms apart. Content is visible even if this never runs */
-@keyframes enter{from{opacity:0;transform:translateY(8px)}}
-.view>h1,.view>p:not(.credit),.view>ul:not(.projects),.bui-tabs,.post>h1,.dh-bgrid-card,.cards>li,.projects>li,dl>*{animation:enter .36s var(--ease) calc(50ms * var(--i,0)) backwards}
-:is(.view>p,.view>ul,.bui-tabs,.dh-bgrid-card:nth-child(2),.cards>li:first-child,.projects>li:first-child,dt:first-of-type,dd:first-of-type){--i:1}
-:is(.dh-bgrid-card:nth-child(3),.cards>li:nth-child(2),.projects>li:nth-child(2),dt:nth-of-type(2),dd:nth-of-type(2)){--i:2}
-:is(.dh-bgrid-card:nth-child(4),.cards>li:nth-child(3),.projects>li:nth-child(3),dt:nth-of-type(3),dd:nth-of-type(3)){--i:3}
-:is(.dh-bgrid-card,.cards>li,.projects>li):nth-child(n+5),:is(dt,dd):nth-of-type(n+4),.cards>li:nth-child(4),.projects>li:nth-child(4){--i:4}
-
-@media (prefers-reduced-motion:reduce){
-.view>*,.post>h1,.dh-bgrid-card,.cards>li,.projects>li,dl>*{animation:none!important}
-.sky canvas,.dh-seg button,.bui-tabs button,.dh-seg::before,.dh-seg[data-ready]::before,.dh-dock svg,.bui-line,.cards .cover img,.cards .cover::before,.cards .cover::after,.projects li::before,.projects li::after,:is(.dh-dock span,.dh-seg button)::before,:is(.dh-dock span,.dh-seg button)::after{transition:none}
-.tile img,.collage::after{transition:none}
-.tile img{--m:0}
-/* colour, frame, line and brackets still respond; nothing moves */
-.cards .cover img,.cards .cover::before,.cards .cover::after,.projects li::after,.projects li:hover::after,.projects li:active::after,.projects li:focus-within::after{transform:none}
-}
-</style>
+<link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = matchMedia('(max-width: 900px)').matches ? 'js full' : 'js';</script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer onerror="document.documentElement.className = ''"></script>
 </head>
-<body id="top">
-<div class="sky" aria-hidden="true"><div class="sky-frame"><canvas id="dither"></canvas><canvas id="scene"></canvas></div></div>
-<div class="top"><span id="clock" aria-hidden="true">--:--:--</span><div class="dh-seg" id="theme" role="radiogroup" aria-label="Sky theme"><button type="button" role="radio" aria-checked="true" data-sky="light">day</button><button type="button" role="radio" aria-checked="false" data-sky="sunset">sunset</button><button type="button" role="radio" aria-checked="false" data-sky="dark">night</button></div></div>
-<nav aria-label="Main">
-<a class="brand" href="#top"><span class="pfp" aria-hidden="true"><span>i</span><img src="images/pfp.jpg" alt="" width="28" height="28"></span>irzi</a>
-<!-- Icons: Reicon (https://reicon.dev), MIT licence, all in its Filled style -->
-<div class="dh-dock">
-<a href="#about"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="4"/><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z"/></svg><span>about</span></a>
-<a href="#blog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.7997 2.21048C15.3897 1.80048 14.6797 2.08048 14.6797 2.65048V6.14048C14.6797 7.60048 15.9197 8.81048 17.4297 8.81048C18.3797 8.82048 19.6997 8.82048 20.8297 8.82048C21.3997 8.82048 21.6997 8.15048 21.2997 7.75048C19.8597 6.30048 17.2797 3.69048 15.7997 2.21048Z"/><path d="M20.5 10.19H17.61C15.24 10.19 13.31 8.26 13.31 5.89V3C13.31 2.45 12.86 2 12.31 2H8.07C4.99 2 2.5 4 2.5 7.57V16.43C2.5 20 4.99 22 8.07 22H15.93C19.01 22 21.5 20 21.5 16.43V11.19C21.5 10.64 21.05 10.19 20.5 10.19ZM11.5 17.75H7.5C7.09 17.75 6.75 17.41 6.75 17C6.75 16.59 7.09 16.25 7.5 16.25H11.5C11.91 16.25 12.25 16.59 12.25 17C12.25 17.41 11.91 17.75 11.5 17.75ZM13.5 13.75H7.5C7.09 13.75 6.75 13.41 6.75 13C6.75 12.59 7.09 12.25 7.5 12.25H13.5C13.91 12.25 14.25 12.59 14.25 13C14.25 13.41 13.91 13.75 13.5 13.75Z"/></svg><span>blog</span></a>
-<a href="#likes"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9.1371C2 14 6.01943 16.5914 8.96173 18.9109C10 19.7294 11 20.5 12 20.5C13 20.5 14 19.7294 15.0383 18.9109C17.9806 16.5914 22 14 22 9.1371C22 4.27416 16.4998 0.825464 12 5.50063C7.50016 0.825464 2 4.27416 2 9.1371Z"/></svg><span>likes</span></a>
-<a href="#recs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M21 11.0975V16.0909C21 19.1875 21 20.7358 20.2659 21.4123C19.9158 21.735 19.4739 21.9377 19.0031 21.9915C18.016 22.1045 16.8633 21.0849 14.5578 19.0458C13.5388 18.1445 13.0292 17.6938 12.4397 17.5751C12.1494 17.5166 11.8506 17.5166 11.5603 17.5751C10.9708 17.6938 10.4612 18.1445 9.44216 19.0458C7.13673 21.0849 5.98402 22.1045 4.99692 21.9915C4.52615 21.9377 4.08421 21.735 3.73411 21.4123C3 20.7358 3 19.1875 3 16.0909V11.0975C3 6.80891 3 4.6646 4.31802 3.3323C5.63604 2 7.75736 2 12 2C16.2426 2 18.364 2 19.682 3.3323C21 4.6646 21 6.80891 21 11.0975ZM8.25 6C8.25 5.58579 8.58579 5.25 9 5.25H15C15.4142 5.25 15.75 5.58579 15.75 6C15.75 6.41421 15.4142 6.75 15 6.75H9C8.58579 6.75 8.25 6.41421 8.25 6Z"/></svg><span>recs</span></a>
-<a href="#works"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.06935 5.25839C2 5.62595 2 6.06722 2 6.94975V14C2 17.7712 2 19.6569 3.17157 20.8284C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.8284C22 19.6569 22 17.7712 22 14V11.7979C22 9.16554 22 7.84935 21.2305 6.99383C21.1598 6.91514 21.0849 6.84024 21.0062 6.76946C20.1506 6 18.8345 6 16.2021 6H15.8284C14.6747 6 14.0979 6 13.5604 5.84678C13.2651 5.7626 12.9804 5.64471 12.7121 5.49543C12.2237 5.22367 11.8158 4.81578 11 4L10.4497 3.44975C10.1763 3.17633 10.0396 3.03961 9.89594 2.92051C9.27652 2.40704 8.51665 2.09229 7.71557 2.01738C7.52976 2 7.33642 2 6.94975 2C6.06722 2 5.62595 2 5.25839 2.06935C3.64031 2.37464 2.37464 3.64031 2.06935 5.25839ZM12.25 10C12.25 9.58579 12.5858 9.25 13 9.25H18C18.4142 9.25 18.75 9.58579 18.75 10C18.75 10.4142 18.4142 10.75 18 10.75H13C12.5858 10.75 12.25 10.4142 12.25 10Z"/></svg><span>works</span></a>
-<a href="#skills"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.46447 3.46447C2 4.92893 2 7.28595 2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12C22 7.28595 22 4.92893 20.5355 3.46447C19.0711 2 16.714 2 12 2C7.28595 2 4.92893 2 3.46447 3.46447ZM13.4881 6.44591C13.8882 6.55311 14.1256 6.96437 14.0184 7.36447L11.4302 17.0237C11.323 17.4238 10.9117 17.6613 10.5116 17.5541C10.1115 17.4468 9.8741 17.0356 9.98131 16.6355L12.5695 6.97624C12.6767 6.57614 13.088 6.3387 13.4881 6.44591ZM14.9697 8.46967C15.2626 8.17678 15.7374 8.17678 16.0303 8.46967L16.2387 8.67801C16.874 9.3133 17.4038 9.84308 17.7678 10.3202C18.1521 10.8238 18.4216 11.3559 18.4216 12C18.4216 12.6441 18.1521 13.1762 17.7678 13.6798C17.4038 14.1569 16.874 14.6867 16.2387 15.322L16.0303 15.5303C15.7374 15.8232 15.2626 15.8232 14.9697 15.5303C14.6768 15.2374 14.6768 14.7626 14.9697 14.4697L15.1412 14.2981C15.8229 13.6164 16.2797 13.1574 16.5753 12.7699C16.8577 12.3998 16.9216 12.1843 16.9216 12C16.9216 11.8157 16.8577 11.6002 16.5753 11.2301C16.2797 10.8426 15.8229 10.3836 15.1412 9.70191L14.9697 9.53033C14.6768 9.23744 14.6768 8.76257 14.9697 8.46967ZM7.96986 8.46967C8.26275 8.17678 8.73762 8.17678 9.03052 8.46967C9.32341 8.76257 9.32341 9.23744 9.03052 9.53033L8.85894 9.70191C8.17729 10.3836 7.72052 10.8426 7.42488 11.2301C7.14245 11.6002 7.07861 11.8157 7.07861 12C7.07861 12.1843 7.14245 12.3998 7.42488 12.7699C7.72052 13.1574 8.17729 13.6164 8.85894 14.2981L9.03052 14.4697C9.32341 14.7626 9.32341 15.2374 9.03052 15.5303C8.73762 15.8232 8.26275 15.8232 7.96986 15.5303L7.76151 15.322C7.12617 14.6867 6.59638 14.1569 6.23235 13.6798C5.84811 13.1762 5.57861 12.6441 5.57861 12C5.57861 11.3559 5.84811 10.8238 6.23235 10.3202C6.59638 9.84308 7.12617 9.31331 7.76151 8.67801L7.96986 8.46967Z"/></svg><span>skills</span></a>
-<a href="#now"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M0.25 12C0.25 5.51065 5.51065 0.25 12 0.25C18.4893 0.25 23.75 5.51065 23.75 12C23.75 18.4893 18.4893 23.75 12 23.75C5.51065 23.75 0.25 18.4893 0.25 12ZM12.75 6C12.75 5.58579 12.4142 5.25 12 5.25C11.5858 5.25 11.25 5.58579 11.25 6V12C11.25 12.2586 11.3832 12.4989 11.6025 12.636L15.6025 15.136C15.9538 15.3555 16.4165 15.2488 16.636 14.8975C16.8555 14.5462 16.7488 14.0835 16.3975 13.864L12.75 11.5843V6Z"/></svg><span>now</span></a>
-<a href="#elsewhere"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12C22 7.28595 22 4.92893 20.5355 3.46447C19.0711 2 16.714 2 12 2C7.28595 2 4.92893 2 3.46447 3.46447C2 4.92893 2 7.28595 2 12C2 16.714 2 19.0711 3.46447 20.5355ZM9.5 8.75C7.70507 8.75 6.25 10.2051 6.25 12C6.25 13.7949 7.70507 15.25 9.5 15.25C11.2949 15.25 12.75 13.7949 12.75 12C12.75 11.5858 13.0858 11.25 13.5 11.25C13.9142 11.25 14.25 11.5858 14.25 12C14.25 14.6234 12.1234 16.75 9.5 16.75C6.87665 16.75 4.75 14.6234 4.75 12C4.75 9.37665 6.87665 7.25 9.5 7.25C9.91421 7.25 10.25 7.58579 10.25 8C10.25 8.41421 9.91421 8.75 9.5 8.75ZM17.75 12C17.75 13.7949 16.2949 15.25 14.5 15.25C14.0858 15.25 13.75 15.5858 13.75 16C13.75 16.4142 14.0858 16.75 14.5 16.75C17.1234 16.75 19.25 14.6234 19.25 12C19.25 9.37665 17.1234 7.25 14.5 7.25C11.8766 7.25 9.75 9.37665 9.75 12C9.75 12.4142 10.0858 12.75 10.5 12.75C10.9142 12.75 11.25 12.4142 11.25 12C11.25 10.2051 12.7051 8.75 14.5 8.75C16.2949 8.75 17.75 10.2051 17.75 12Z"/></svg><span>elsewhere</span></a>
+<body>
+<div class="scene">
+<picture class="under"><source media="(max-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="images/terrace.webp"><img class="haze" src="images/terrace.jpg" alt=""></picture>
+<div class="under fade haze-night"></div>
+<div class="stage">
+<picture class="under"><source media="(max-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="images/terrace.webp"><img class="terrace" src="images/terrace.jpg" alt="Komputer tembus pandang, keyboard, mouse, dan secangkir kopi di meja kayu teras dengan gunung berkabut" lang="id" width="1920" height="1120"></picture>
+<div class="under fade dusk"></div>
+<div class="under fade glow"></div>
+<canvas class="under" id="rain" width="1920" height="736" aria-hidden="true"></canvas>
+<div class="under steam" style="left:196px;top:652px"></div><div class="under steam" style="left:228px;top:640px;animation-delay:-1.7s"></div><div class="under steam" style="left:212px;top:646px;animation-delay:-3.3s"></div>
+<div class="under console" aria-hidden="true">TITRATION<span class="blink">press start</span></div>
+<div class="under hots" role="group" aria-label="Things on the table">
+<button type="button" class="hot" data-act="sip" aria-label="Take a sip" style="left:56px;top:752px;width:316px;height:212px"><span>Take a sip</span></button>
+<button type="button" class="hot" data-act="books" aria-label="Books I recommend" style="left:1456px;top:684px;width:376px;height:56px"><span>Books I recommend</span></button>
+<button type="button" class="hot" data-act="titrate" aria-label="Play titration" style="left:1552px;top:744px;width:288px;height:140px"><span>Play titration</span></button>
+<button type="button" class="hot" data-act="rain" aria-label="Rain on or off" style="left:1474px;top:356px;width:136px;height:318px"><span>Rain on or off</span></button>
+<button type="button" class="hot" data-act="night" aria-label="Lights, left string" style="left:0px;top:116px;width:496px;height:192px"><span>Lights</span></button>
+<button type="button" class="hot" data-act="night" aria-label="Lights, right string" style="left:1424px;top:116px;width:496px;height:192px"><span>Lights</span></button>
+<button type="button" class="hot" data-act="wall" aria-label="Wallpaper" style="left:1216px;top:680px;width:46px;height:46px"><span>Wallpaper</span></button>
+<button type="button" class="hot" data-act="tune" aria-label="Radio" style="left:1270px;top:680px;width:46px;height:46px"><span>Radio</span></button>
 </div>
+<div class="monitor">
+<div class="screen wall-0" id="screen">
+<header class="menubar">
+<button type="button" class="row" data-open="index"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5V3a2 2 0 10-2 2h8a2 2 0 10-2-2v8a2 2 0 102-2H3a2 2 0 102 2z"/></svg>irzi</button><button type="button" class="row wide" data-open="blog">Blog</button><button type="button" class="row wide" data-open="recs">Recs</button><button type="button" class="row" data-act="find" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">Search</button><button type="button" class="row wide" data-act="full" id="full">Full screen</button><span id="clock"></span>
+</header>
+<nav aria-label="Desktop icons" class="icons">
+<button type="button" class="icon" data-open="recs"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M2 6h13l4 5h19v21H2z" fill="#FFB067" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 14h36" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>recs</span></button>
+<button type="button" class="icon" data-open="player"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 4h32v26H4z" fill="#FF9CC2" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 23V11l10-2v12M13 23h3M23 21h3" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>music</span></button>
+<button type="button" class="icon" data-open="titration"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M15 3h10v9l10 16a3 3 0 01-3 4H8a3 3 0 01-3-4l10-16z" fill="#BDEFE6" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 21h20" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>lab</span></button>
+<button type="button" class="icon" data-open="radio"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M3 10h34v21H3z" fill="#FFE08A" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 10L28 2M9 17h12M9 22h12M29 21h.1" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>radio</span></button>
+<button type="button" class="icon" data-open="terminal"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M3 4h34v26H3z" fill="#9EF0C0" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 12l5 4-5 4M18 21h8" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>terminal</span></button>
+<button type="button" class="icon" data-open="display"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 4h32v21H4z" fill="#8FD8FF" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 31h12M20 25v6" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>display</span></button>
+<button type="button" class="icon" data-act="bin" aria-label="bin, put windows back in place"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 9h24l-3 23H11z" fill="#D9DCE0" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 9h30M16 9V4h8v5M16 15l1 11M24 15l-1 11" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>bin</span></button>
 </nav>
-<main>
-<div class="home">
-<div class="profile">
-<h1><a href="#top"><span class="pfp" aria-hidden="true"><span>i</span><img src="images/pfp.jpg" alt="" width="80" height="80" fetchpriority="high"></span>irzi</a></h1>
-<p>Politics and the news, games, gadgets, books, films, and always something new to learn.</p>
-</div>
-
-<!-- Home previews: one short .peek per section. When a section changes, update its preview here too. -->
-<div class="dh-bgrid">
-<section class="peek dh-bgrid-card" aria-labelledby="p-about">
-<h2 id="p-about">About</h2>
-<p>I work in chemical quality control in Indonesia and spend my free time being curious.</p>
-<a class="go" href="#about">Read about me</a>
+<main class="desk" id="desk">
+<section class="win" id="index" data-title="" aria-labelledby="t-index" tabindex="-1" style="--w:210px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close irzi"></button><h2 class="ttl" id="t-index">irzi</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll irzi up or down"></button></div>
+<div class="fold"><div class="body">
+<h1 class="name">Irzi</h1>
+<nav aria-label="Pages">
+<a class="row" href="#about"><span class="num" aria-hidden="true">i</span>about</a>
+<a class="row" href="#blog"><span class="num" aria-hidden="true">ii</span>blog</a>
+<a class="row" href="#likes"><span class="num" aria-hidden="true">iii</span>likes</a>
+<a class="row" href="#recs"><span class="num" aria-hidden="true">iv</span>recs</a>
+<a class="row" href="#works"><span class="num" aria-hidden="true">v</span>works</a>
+<a class="row" href="#skills"><span class="num" aria-hidden="true">vi</span>skills</a>
+<a class="row" href="#now"><span class="num" aria-hidden="true">vii</span>now</a>
+<a class="row" href="#elsewhere"><span class="num" aria-hidden="true">viii</span>elsewhere</a>
+</nav>
+</div></div>
 </section>
-<section class="peek dh-bgrid-card" aria-labelledby="p-blog">
-<h2 id="p-blog">Blog</h2>
-<p><a lang="id" href="#bangunlah-sebab-diam-itu-ada-harganya">Bangunlah, Sebab Diam Itu Ada Harganya</a><br><span class="dim">Nov 28, 2026, in Indonesian</span></p>
-<a class="go" href="#blog">See the blog</a>
+<section class="win" id="about" data-title="About" aria-labelledby="t-about" tabindex="-1" style="--w:400px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close about.txt"></button><h2 class="ttl" id="t-about">about.txt</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll about.txt up or down"></button></div>
+<div class="fold"><div class="body">
+<div class="hello"><img src="images/pfp.jpg" alt="Irzi" width="92" height="92"><p>Hi, I’m Irzi. I work in chemical quality control in Indonesia. Off the clock I follow politics and the news, play games, mess with gadgets, read and watch films. I like learning how things work, and some of that ends up here.</p></div>
+<p class="dim gap">The site is still a work in progress, so expect things to move around.</p>
+</div></div>
 </section>
-<section class="peek dh-bgrid-card" aria-labelledby="p-likes">
-<h2 id="p-likes">Things I like</h2>
-<p>Gadgets and PC hardware, games, books, IEMs, watches, films and shows.</p>
-<a class="go" href="#likes">See what I’m into</a>
-</section>
-<section class="peek dh-bgrid-card dh-bgrid-card--full" aria-labelledby="p-recs">
-<h2 id="p-recs">Recommendations</h2>
-<!-- Collages: the first .tile is the large picture, then two or three small ones. data-mark is the symbol shown if a picture is missing.
-     Pictures fill their square. object-position moves the crop and --z zooms in. alt stays empty because the link name says what it opens. -->
-<ul class="thumbs">
-<li><a href="#music"><span class="collage" aria-hidden="true">
-<span class="tile" data-mark="◎"><img src="images/music-sophia-stel.jpg" alt="" width="600" height="600" loading="lazy"></span>
-<span class="tile" data-mark="◎"><img style="--z:1.32;transform-origin:50% 100%" src="images/music-plus-3.jpg" alt="" width="600" height="600" loading="lazy"></span>
-<span class="tile" data-mark="◎"><img src="images/music-bygdetrapen.jpg" alt="" width="600" height="600" loading="lazy"></span>
-</span>Music</a></li>
-<li><a href="#films"><span class="collage" aria-hidden="true">
-<span class="tile" data-mark="▶"><img style="object-position:50% 25%" src="images/film-hamnet.jpg" alt="" width="259" height="384" loading="lazy"></span>
-<span class="tile" data-mark="▶"><img style="object-position:50% 12%" src="images/film-la-haine.jpg" alt="" width="220" height="297" loading="lazy"></span>
-<span class="tile" data-mark="▶"><img style="object-position:50% 45%" src="images/film-the-platform.jpg" alt="" width="255" height="365" loading="lazy"></span>
-</span>Films</a></li>
-<li><a href="#books"><span class="collage" aria-hidden="true">
-<span class="tile" data-mark="¶"><img style="object-position:50% 30%" src="images/book-educated.jpg" alt="" width="329" height="500" loading="lazy"></span>
-<span class="tile" data-mark="¶"><img style="object-position:50% 10%" src="images/book-little-prince.jpg" alt="" width="383" height="475" loading="lazy"></span>
-<span class="tile" data-mark="¶"><img style="--z:1.1;object-position:50% 8%" src="images/book-nice-guy.jpg" alt="" width="317" height="475" loading="lazy"></span>
-</span>Books</a></li>
-<li class="shot"><a href="#stuff"><span class="collage" aria-hidden="true">
-<span class="tile" data-mark="▣"><img style="object-position:50% 15%" src="images/stuff-seiko-5.jpg" alt="" width="600" height="816" loading="lazy"></span>
-<span class="tile" data-mark="▣"><img src="images/stuff-switch-oled.jpg" alt="" width="600" height="549" loading="lazy"></span>
-<span class="tile" data-mark="♫"><img style="--z:1.55;transform-origin:78% 50%" src="images/stuff-iem.jpg" alt="" width="600" height="600" loading="lazy"></span>
-</span>Stuff</a></li>
-<li><a href="#shows"><span class="collage" aria-hidden="true">
-<span class="tile" data-mark="▤"><img style="object-position:50% 20%" src="images/show-breaking-bad.jpg" alt="" width="400" height="576" loading="lazy"></span>
-<span class="tile" data-mark="▤"><img style="object-position:50% 50%" src="images/show-game-of-thrones.jpg" alt="" width="400" height="591" loading="lazy"></span>
-<span class="tile" data-mark="▤"><img style="object-position:50% 100%" src="images/show-drugs-online.jpg" alt="" width="400" height="500" loading="lazy"></span>
-</span>Shows</a></li>
-</ul>
-<a class="go" href="#recs">Open all recommendations</a>
-</section>
-<section class="peek dh-bgrid-card" aria-labelledby="p-works">
-<h2 id="p-works">Works</h2>
-<ul class="links">
-<li><a href="https://atheras67.my.id/">Atheras Website</a></li>
-<li><a href="https://shoegaze-laptop.netlify.app/">Laptop List</a></li>
-</ul>
-<a class="go" href="#works">See both projects</a>
-</section>
-<section class="peek dh-bgrid-card" aria-labelledby="p-skills">
-<h2 id="p-skills">Skills</h2>
-<p>Front-end basics, Git and the command line, plain writing, and hardware tinkering.</p>
-<a class="go" href="#skills">See the skill list</a>
-</section>
-<section class="peek dh-bgrid-card" aria-labelledby="p-now">
-<h2 id="p-now">Now</h2>
-<p><span class="dh-status">Reading Fear and Trembling by Søren Kierkegaard.</span></p>
-<a class="go" href="#now">See what else is going on</a>
-</section>
-<section class="peek dh-bgrid-card dh-bgrid-card--full" aria-labelledby="p-elsewhere">
-<h2 id="p-elsewhere">Elsewhere</h2>
-<ul class="links">
-<li><a rel="me" href="https://www.pi.fyi/u/irzi">pi.fyi</a></li>
-<li><a rel="me" href="https://irzi.tumblr.com/">Tumblr</a></li>
-<li><a rel="me" href="https://x.com/irzi_kh">X</a></li>
-<li><a rel="me" href="https://www.instagram.com/irzi.kh/">Instagram</a></li>
-</ul>
-<a class="go" href="#elsewhere">Open Elsewhere</a>
-</section>
-</div>
-</div>
-
-<!-- Each .view opens on its own at #id. To add one: copy a section, give it an id and data-title, then add a nav link and a home preview. -->
-<section class="view" id="about" data-title="About">
-<a class="back" href="#top">Back to home</a>
-<h1>About</h1>
-<p>Hi, I’m Irzi. I work in chemical quality control in Indonesia. Off the clock I follow politics and the news, play games, mess with gadgets, read and watch films. I like learning how things work, and some of that ends up here.</p>
-<p>The site is still a work in progress, so expect things to move around.</p>
-</section>
-
-<section class="view" id="blog" data-title="Blog">
-<a class="back" href="#top">Back to home</a>
-<h1>Blog</h1>
-<ul>
-<li><a lang="id" href="#bangunlah-sebab-diam-itu-ada-harganya">Bangunlah, Sebab Diam Itu Ada Harganya</a><br><span class="dim">Nov 28, 2026. <span lang="id">Catatan untuk kita yang masih mengira politik dan geopolitik bukan urusan meja makan.</span></span></li>
-</ul>
-<p><a href="https://irzikh.substack.com/">All posts on Substack</a></p>
-</section>
-
-<section class="view" id="likes" data-title="Things I like">
-<a class="back" href="#top">Back to home</a>
-<h1>Things I like</h1>
-<p>Electronics, gadgets, and PC and handheld hardware. Games and books. IEMs and good audio, watches, films and shows. I also keep up with politics and the news, and I’m learning foreign languages.</p>
-</section>
-
-<section class="view" id="recs" data-title="Recommendations">
-<a class="back" href="#top">Back to home</a>
-<h1>Recommendations</h1>
-<p>Music, films, books, stuff and shows worth your time, each rated out of 5.</p>
-<div class="bui-tabs" role="tablist" aria-label="Categories"><button type="button" role="tab" id="tab-music" aria-controls="music">Music</button><button type="button" role="tab" id="tab-films" aria-controls="films">Films</button><button type="button" role="tab" id="tab-books" aria-controls="books">Books</button><button type="button" role="tab" id="tab-stuff" aria-controls="stuff">Stuff</button><button type="button" role="tab" id="tab-shows" aria-controls="shows">Shows</button></div>
-
-<!--
-HOW TO EDIT
-- Rating: change the number before "/5". The tab counts update on their own.
-- Review: edit the text in class="why".
-- New item: copy one whole <li>…</li> block.
-- Cover images: put the file in images/ using the name in src and update width and height. If it is missing, the placeholder shows. Every picture fills the same frame; add class="fit" to the img if cropping cuts off something important.
--->
-<div class="bui-panel" id="music" role="tabpanel" aria-labelledby="tab-music">
-<h2 class="sr">Music</h2>
-<ul class="cards music">
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>◎</b>no cover</span><img src="images/music-sophia-stel.jpg" alt="Album cover of The Greatest Album of All Time by Sophia Stel" width="600" height="600" loading="lazy"></div>
-<h3>The Greatest Album of All Time</h3>
-<p>Sophia Stel</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 5/5</p>
-<p class="why">Simple, catchy songwriting with great instrumentals.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>◎</b>no cover</span><img src="images/music-plus-3.jpg" alt="Album cover of +3 by Samba Jean-Baptiste" width="600" height="600" loading="lazy"></div>
-<h3>+3</h3>
-<p>Samba Jean Baptiste</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4.5/5</p>
-<p class="why">Smooth, laid-back groove that fits easy listening.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>◎</b>no cover</span><img src="images/music-bygdetrapen.jpg" alt="Album cover of Bygdetrapen by HC and Subaru" width="600" height="600" loading="lazy"></div>
-<h3>Bygdetrapen</h3>
-<p>HC &amp; Subaru</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4/5</p>
-<p class="why">Fun, distinct energy that stands out in a playlist.</p>
-</li>
-</ul>
-
-</div>
-<div class="bui-panel" id="films" role="tabpanel" aria-labelledby="tab-films">
-<h2 class="sr">Films</h2>
-<ul class="cards tall">
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>▶</b>no poster</span><img src="images/film-the-platform.jpg" alt="Poster of The Platform, titled El Hoyo" width="255" height="365" loading="lazy"></div>
-<h3>The Platform</h3>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4/5</p>
-<p class="why">Fresh, sharp premise that keeps you hooked.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>▶</b>no poster</span><img class="fit" style="background:#000" src="images/film-la-haine.jpg" alt="Poster of La Haine" width="220" height="297" loading="lazy"></div>
-<h3>La Haine</h3>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4.5/5</p>
-<p class="why">Raw look at social tension that still hits hard.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>▶</b>no poster</span><img src="images/film-hamnet.jpg" alt="Poster of Hamnet" width="259" height="384" loading="lazy"></div>
-<h3>Hamnet</h3>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 5/5</p>
-<p class="why">Quiet, deeply moving storytelling.</p>
-</li>
-</ul>
-
-</div>
-<div class="bui-panel" id="books" role="tabpanel" aria-labelledby="tab-books">
-<h2 class="sr">Books</h2>
-<ul class="cards tall">
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>¶</b>no cover</span><img class="fit" style="background:#0c3794;object-position:50% 100%" src="images/book-little-prince.jpg" alt="Book cover of The Little Prince by Antoine de Saint-Exupéry" width="383" height="475" loading="lazy"></div>
-<h3>The Little Prince</h3>
-<p>Antoine de Saint-Exupéry</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4.5/5</p>
-<p class="why">Short and simple, yet easy to relate to at any age.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>¶</b>no cover</span><img src="images/book-nice-guy.jpg" alt="Book cover of No More Mr. Nice Guy by Robert Glover" width="317" height="475" loading="lazy"></div>
-<h3>No More Mr. Nice Guy</h3>
-<p>Robert Glover</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4/5</p>
-<p class="why">Direct, practical read that makes you rethink old habits.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>¶</b>no cover</span><img src="images/book-educated.jpg" alt="Book cover of Educated by Tara Westover" width="329" height="500" loading="lazy"></div>
-<h3>Educated</h3>
-<p>Tara Westover</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4.5/5</p>
-<p class="why">Gripping story about growing up, family, and self-education.</p>
-</li>
-</ul>
-
-</div>
-<div class="bui-panel" id="stuff" role="tabpanel" aria-labelledby="tab-stuff">
-<h2 class="sr">Stuff</h2>
-<ul class="cards shot">
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>♫</b>no photo</span><img src="images/stuff-iem.jpg" alt="EUIU UI-05 in-ear monitors in green, teal and purple" width="600" height="600" loading="lazy"></div>
-<h3>EUIU UI 05</h3>
-<p>IEM</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4/5</p>
-<p class="why">Neutral, clean all-rounder IEM for everyday listening.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>▣</b>no photo</span><img class="fit" src="images/stuff-switch-oled.jpg" alt="White Nintendo Switch OLED console with its dock" width="600" height="549" loading="lazy"></div>
-<h3>Nintendo Switch OLED</h3>
-<p>Handheld console</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4.5/5</p>
-<p class="why">Great screen and solid Nintendo exclusives.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>◷</b>no photo</span><img style="object-position:50% 15%" src="images/stuff-seiko-5.jpg" alt="Seiko 5 automatic wristwatch with a grey dial on a display cushion" width="600" height="816" loading="lazy"></div>
-<h3>Seiko 5</h3>
-<p>Automatic watch</p>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4/5</p>
-<p class="why">Classic everyday watch that just works.</p>
-</li>
-</ul>
-
-</div>
-<div class="bui-panel" id="shows" role="tabpanel" aria-labelledby="tab-shows">
-<h2 class="sr">Shows</h2>
-<ul class="cards tall">
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>▤</b>no poster</span><img src="images/show-breaking-bad.jpg" alt="Poster of Breaking Bad" width="400" height="576" loading="lazy"></div>
-<h3>Breaking Bad</h3>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 5/5</p>
-<p class="why">Just peak TV from start to finish.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>▤</b>no poster</span><img src="images/show-drugs-online.jpg" alt="Poster of How to Sell Drugs Online (Fast)" width="400" height="500" loading="lazy"></div>
-<h3>How to Sell Drugs Online</h3>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 4/5</p>
-<p class="why">Fast, entertaining, and easy to binge.</p>
-</li>
-<li>
-<div class="cover"><span class="ph" aria-hidden="true"><b>▤</b>no poster</span><img src="images/show-game-of-thrones.jpg" alt="Poster of Game of Thrones" width="400" height="591" loading="lazy"></div>
-<h3>Game of Thrones</h3>
-<p class="rate"><span class="sr">Rating </span><span aria-hidden="true">★</span> 5/5</p>
-<p class="why">Huge scale, memorable characters, and real stakes.</p>
-</li>
-</ul>
-</div>
-<p class="credit">Images, resized: album covers via Deezer, film posters via Wikipedia, show posters via <a href="https://www.tvmaze.com/">TVmaze</a>, book covers via <a href="https://openlibrary.org/">Open Library</a>, IEM via <a href="https://www.linsoul.com/products/euiu-ui-05">Linsoul</a>. <a href="https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell,_Konsole_und_Dock_20230506.png">Switch OLED photo</a> by PantheraLeo1359531, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Vintage_Seiko_5_Men%27s_Automatic_(Self-Winding)_Wristwatch,_Day-Date,_Made_In_Japan_(15871131175).jpg">Seiko 5 photo</a> by Joe Haupt, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
-</section>
-
-<section class="view" id="works" data-title="Works">
-<a class="back" href="#top">Back to home</a>
-<h1>Works</h1>
-<!-- one <li> per project, same structure -->
-<ul class="projects">
-<li id="atheras">
-<h2>Atheras Website</h2>
-<p>The official site for Atheras, Angkatan 67 (Ataradhea Adraswara). It keeps our class memories, stories and creative work in one place.</p>
-<p class="dim">atheras67.my.id</p>
-<a class="go" href="https://atheras67.my.id/">Open Atheras Website</a>
-</li>
-<li id="laptops">
-<h2>Laptop List</h2>
-<p>A hand-picked list of laptops for students and developers, with buying tips and a Windows setup guide. Written in Indonesian.</p>
-<p class="dim">shoegaze-laptop.netlify.app</p>
-<a class="go" href="https://shoegaze-laptop.netlify.app/">Open Laptop List</a>
-</li>
-</ul>
-</section>
-
-<section class="view" id="skills" data-title="Skills">
-<a class="back" href="#top">Back to home</a>
-<h1>Skills</h1>
-<dl>
-<dt>Tech</dt><dd>HTML, CSS, JavaScript, front-end basics, Linux basics</dd>
-<dt>Tools</dt><dd>Command line, Git, VS Code, Claude Code, Netlify hosting</dd>
-<dt>Writing</dt><dd>Clear, casual blog posts and tech notes, in Indonesian and English</dd>
-<dt>Hardware</dt><dd>PC and laptop troubleshooting, IEMs and audio, watches and handheld tinkering</dd>
-</dl>
-</section>
-
-<section class="view" id="now" data-title="Now">
-<a class="back" href="#top">Back to home</a>
-<h1>Now</h1>
-<ul>
-<li><span class="dh-status">Reading Fear and Trembling by Søren Kierkegaard.</span></li>
-<li><span class="dh-status">Studying foreign languages.</span></li>
-<li><span class="dh-status">Building this website.</span></li>
-</ul>
-</section>
-
-<section class="view" id="elsewhere" data-title="Elsewhere">
-<a class="back" href="#top">Back to home</a>
-<h1>Elsewhere</h1>
-<ul class="links">
-<li><a rel="me" href="https://www.pi.fyi/u/irzi">pi.fyi</a></li>
-<li><a rel="me" href="https://irzi.tumblr.com/">Tumblr</a></li>
-<li><a rel="me" href="https://x.com/irzi_kh">X</a></li>
-<li><a rel="me" href="https://www.instagram.com/irzi.kh/">Instagram</a></li>
-</ul>
-</section>
-<article class='post' id='bangunlah-sebab-diam-itu-ada-harganya' data-title='Bangunlah, Sebab Diam Itu Ada Harganya' lang='id' hidden>
-<p><a href='#blog' lang='en'>Back to blog</a></p>
-<h1>Bangunlah, Sebab Diam Itu Ada Harganya</h1>
-<p class='dim'>Nov 28, 2026</p>
+<section class="win" id="blog" data-title="Blog" aria-labelledby="t-blog" tabindex="-1" style="--w:520px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close blog"></button><h2 class="ttl" id="t-blog">blog</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll blog up or down"></button></div>
+<div class="fold"><div class="body" tabindex="0" role="group" aria-label="Blog post">
+<div class="read" aria-hidden="true"><i></i></div>
+<article class="post" id="bangunlah-sebab-diam-itu-ada-harganya" lang="id">
+<h3>Bangunlah, Sebab Diam Itu Ada Harganya</h3>
+<p class="meta"><time datetime="2026-11-28" lang="en">Nov 28, 2026</time><span>5 menit baca</span><button type="button" class="btn" data-act="bigger">Perbesar teks</button></p>
 <p>Di sela obrolan santai warung kopi atau di kolom komentar media sosial, sering kali muncul sikap yang terdengar tenang, bahkan terasa bijak. Banyak orang memilih untuk tidak peduli pada politik. Bagi sebagian besar teman di sekitar kita, hidup sehari-hari sudah cukup melelahkan. Yang penting besok masih bisa makan, dan malam ini bisa rebahan dengan tenang.</p>
 <figure><img src='images/bangunlah-sebab-diam-itu-ada-harganya.jpg' alt='' width='1600' height='898' loading='lazy'></figure>
 <p>Setiap kali percakapan menyerempet ke urusan kebijakan negara atau ketegangan dunia di luar sana, jawabannya nyaris seragam. “Ah, itu mah urusan pemerintah.” Atau, “Itu jauh di sana, nggak ada hubungannya sama kita.”</p>
@@ -634,710 +98,193 @@ HOW TO EDIT
 <p>Dalam sosiologi dan ilmu politik, sikap menarik diri semacam ini sering disebut sebagai apati politik. Kondisi ini terjadi ketika warga merasa berjarak dari sistem yang padahal mengatur napas hidup mereka sehari-hari. Negarawan Yunani Kuno, Perikles, pernah mengingatkan dengan kalimat yang masih relevan sampai hari ini.</p>
 <blockquote><p><em>“Hanya karena Anda tidak tertarik pada politik, bukan berarti politik tidak tertarik pada Anda.”</em></p></blockquote>
 <p>Melek situasi tentu tidak mewajibkan kita menjadi pengamat politik atau menghafal istilah-istilah hubungan internasional. Kita hanya perlu mau membaca, menyambungkan titik-titiknya, dan sadar bahwa urusan dunia yang terlihat jauh itu sebenarnya sedang mengetuk pintu rumah kita sendiri.</p>
-<h2>Dari Amerika sampai ke Isi Dompet Kita</h2>
+<h4>Dari Amerika sampai ke Isi Dompet Kita</h4>
 <p>Banyak orang mengira pemilu di Amerika Serikat cuma tontonan politik negeri orang. Padahal, siapa yang berkuasa di sana ikut menentukan arah ekonomi dunia, arus investasi, sampai aturan main teknologi yang kita pakai setiap hari. Ketika pemilu paruh waktu AS rampung awal bulan ini, perubahan peta kekuatan di Kongres langsung membawa dampak yang terasa lintas negara.</p>
 <p>Ambil contoh soal akal imitasi atau AI. Seberapa bebas AI boleh berkembang dan seberapa besar pengaruh tokoh seperti Elon Musk dalam mengarahkan industri teknologi sedang menjadi perdebatan panas di sana. Semua itu terjadi di tengah tarik-menarik antara Partai Republik, Partai Demokrat, dan kebijakan pemerintahan Donald Trump.</p>
 <p>Jika dorongan aturan yang lebih ketat terhadap perusahaan AI dan korporasi raksasa menguat di Kongres, dampaknya tidak akan berhenti di Washington. Arah aliran modal teknologi, aturan kerja digital, hingga kebutuhan tenaga kerja jarak jauh akan ikut bergeser. Buat kita di Indonesia yang sedang masuk ke era serba digital, keputusan politik di Amerika itu nyambung langsung ke peluang kerja dan cara industri kita bertahan.</p>
-<h2>Konflik yang Jauh, Dampaknya Dekat</h2>
+<h4>Konflik yang Jauh, Dampaknya Dekat</h4>
 <p>Geser pandangan sedikit ke peta konflik dunia. Perang antara Amerika Serikat dan Iran yang mengganggu keamanan Selat Hormuz, tragedi berkepanjangan di Palestina, krisis kemanusiaan di Sudan, perebutan sumber daya di Kongo, hingga nasib pengungsi Rohingya dari Myanmar. Di linimasa media sosial, semua kabar itu sering kali cuma lewat sebagai angka korban atau video singkat 15 detik yang cepat tertimbun konten hiburan.</p>
 <p>Padahal, di balik semua konflik itu ada jalur pengiriman energi, rantai pasok bahan baku, dan kepentingan negara-negara besar. Selat Hormuz, misalnya, adalah salah satu jalur utama kapal pengangkut minyak dunia. Begitu satu jalur pelayaran penting itu terganggu, efeknya langsung merembet ke mana-mana. Harga minyak mentah naik, ongkos kirim barang membengkak, nilai tukar mata uang ikut tertekan, dan ujung-ujungnya harga bahan pokok di pasar kita ikut goyang.</p>
 <p>Mengikuti berita luar negeri bukan berarti kita melupakan masalah di depan mata. Justru lewat kabar-kabar itu kita jadi bisa membaca arah angin. Kita jadi paham kenapa harga kebutuhan mendadak naik, kenapa nilai tukar melemah, dan kenapa ekonomi dunia sedang tidak baik-baik saja.</p>
-<h2>Balik ke Halaman Rumah Sendiri</h2>
+<h4>Balik ke Halaman Rumah Sendiri</h4>
 <p>Jika urusan di belahan bumi lain saja sudah cukup mengguncang dompet kita, alasan untuk peduli pada kondisi di dalam negeri tentu jauh lebih kuat. Indonesia punya banyak potensi, tapi daftar pekerjaan rumahnya juga menumpuk dan tidak boleh dibiarkan lewat tanpa kritik.</p>
 <p>Nilai tukar rupiah yang sudah bertengger di kisaran Rp18.000 per dolar AS bukan sekadar angka di layar berita ekonomi. Dampaknya langsung terasa pada daya beli yang menurun dan biaya produksi yang makin berat bagi usaha-usaha yang masih bergantung pada bahan baku impor. Belum lagi soal kebakaran hutan yang terus berulang setiap tahun dengan penanganan yang sering kali menyisakan tanda tanya.</p>
 <p>Begitu juga dengan program-program besar negara, seperti Makan Bergizi Gratis (MBG) dan arah kebijakan pemerintahan Presiden Prabowo Subianto. Kebijakan ini memakai anggaran negara dalam jumlah sangat besar dan menyentuh hajat hidup banyak orang.</p>
 <p>Mengkritik kebijakan pemerintah bukan berarti membenci negara secara membabi buta. Kritik adalah bentuk kepedulian paling dasar dari warga yang tidak mau diperlakukan sekadar sebagai penonton. Kalau masyarakat terbiasa diam dan menerima apa adanya, standar pertanggungjawaban kekuasaan akan ikut turun.</p>
-<h2>Semuanya Saling Terhubung</h2>
+<h4>Semuanya Saling Terhubung</h4>
 <p>Pada akhirnya, tidak ada peristiwa yang benar-benar berdiri sendiri. Keputusan politik di Amerika bisa mengarahkan teknologi dan modal global. Konflik di Timur Tengah, Afrika, atau Asia bisa mengguncang pasokan energi dan harga pasar. Sementara kebijakan di dalam negeri menentukan seberapa kuat kita menahan guncangan tersebut.</p>
 <p>Itulah mengapa label <mark>“apolitis”</mark> sebenarnya terasa agak ganjil. Seseorang bisa saja mengaku tidak peduli pada politik, tapi tiap hari ia tetap beli bensin, belanja kebutuhan dapur, cari kerja atau bekerja, bayar pajak, dan hidup di bawah aturan negara.</p>
 <p>Dampaknya tetap kena ke semua orang. Bedanya cuma satu. Mereka yang melek bisa membaca polanya dan bersiap lebih awal, sedangkan mereka yang memilih diam baru kaget ketika getahnya sudah mengenai diri sendiri.</p>
-<h2>Tidak Perlu Menunggu Menjadi Siapa-Siapa</h2>
+<h4>Tidak Perlu Menunggu Menjadi Siapa-Siapa</h4>
 <p>Peduli pada keadaan sekitar tidak mengharuskan kita punya gelar tinggi atau jabatan penting. Mau kamu masih sekolah, baru lulus kuliah, sedang merintis kerja, atau bekerja lepas, tidak pernah ada kata terlalu cepat untuk mulai melek situasi.</p>
 <p>Kita tidak perlu merasa harus langsung paling tahu. Cukup mulai dari kebiasaan kecil. Baca berita dari media yang jelas dan terpercaya, bandingkan lebih dari satu sudut pandang, catat apa yang sedang terjadi, lalu biasakan bertanya ke diri sendiri, <em><mark>“Ini ngaruhnya ke hidup kita di mana?”</mark></em></p>
 <p>Dunia sudah cukup berisik. Jika orang-orang yang masih punya akal sehat dan kepedulian ikut memilih diam, jangan heran kalau keadaan makin berjalan ke arah yang keliru.</p>
 <p>Mulailah membaca. Mulailah menyambungkan titik-titik itu. Jangan sampai kita cuma menjadi penonton di dalam hidup kita sendiri.</p>
-<p class='dim'><a href='https://irzikh.substack.com/p/bangunlah-sebab-diam-itu-ada-harganya' lang='en'>Originally published on Substack</a> | <a href='#blog' lang='en'>Back to blog</a></p>
-</article>
-</main>
 <footer>
-<div class="garden">
-<div class="garland" aria-hidden="true"><div><pre>                                                         <i class=g5>.</i>                   <i class=f2>+</i>                         <i class=f1>.</i>
-                                                                     <i class=f2>.</i>  <i class=g5>.</i>            <i class=f1>.</i>
-                                                      <i class=f1>.</i>    <i class=f2>+</i> <i class=g5>..</i>   <i class=g5>.</i><i class=g3>++:::+++</i><i class=g4>:</i><i class=g5>.</i>                                                                                           <i class=g5>.</i>               <i class=g5>+</i> <i class=f1>:</i>    <i class=g5>+</i>
-                                          <i class=f2>.</i>                <i class=g5>.</i><i class=g4>+::*o+%</i><i class=g3>*:+o%x</i><i class=g4>+*o*+</i><i class=g5>.</i>  <i class=f1>.</i>   <i class=f2>:</i> <i class=f2>.</i>
-                                                       <i class=g5>.</i><i class=g4>:</i>  <i class=g4>:*oooo*o++x*x%***</i><i class=f5>##</i><i class=g4>+:++:</i><i class=g5>.</i>     <i class=g5>.</i>                <i class=f1>.</i> <i class=f5>@#</i>              <i class=f1>+</i>                            <i class=g5>.</i>
-                             <i class=g5>:</i>                         <i class=g4>:+++*</i><i class=g3>++*ox%</i><i class=g4>+oooo#x%+*</i><i class=f4>%##</i><i class=g4>ooooo:::+++:</i><i class=g5>.</i>   <i class=f1>:</i>    <i class=f1>:</i><i class=g5>.</i> <i class=g5>.</i>   <i class=f5>@#@@</i>
-                                                      <i class=g4>+oox</i><i class=g3>*%+o*o%%+</i><i class=g4>x%@x%xo</i><i class=g3>*o</i><i class=f4>%</i><i class=f3>%x</i><i class=f5>@#</i><i class=f4>%%#</i><i class=f5>#@</i><i class=g3>x*+***o:</i> <i class=g4>+::</i>  <i class=g5>.</i><i class=g4>::+</i><i class=g3>::+</i><i class=f5>#</i><i class=f4>##%</i><i class=f5>#</i><i class=g4>++:</i>  <i class=g5>.</i> <i class=g5>.</i>             <i class=f2>+</i>             <i class=g5>:</i>         <i class=f2>:</i>   <i class=g5>.</i>  <i class=g5>.</i>   <i class=g5>.</i>     <i class=g5>:.</i>   <i class=g5>....</i>   <i class=g5>..</i>  <i class=g5>..</i>
-          <i class=f2>:</i>                                      <i class=g4>++::</i><i class=g3>o%o@#@***x%**+x@%#</i><i class=f5>#@</i><i class=f4>##%%</i><i class=f2>%</i><i class=f1>*</i><i class=f2>xx</i><i class=f3>x</i><i class=f4>##</i><i class=g3>*%o</i><i class=g4>o*::+x</i><i class=g3>o::</i> <i class=g3>:+o+++*x%x</i><i class=f5>#</i><i class=f4>#</i><i class=f3>%%</i><i class=f4>%</i><i class=f5>##@</i><i class=f4>%#</i><i class=f5>@##</i><i class=g4>+</i><i class=g5>.</i>      <i class=f1>.</i>                             <i class=g5>.</i><i class=g4>++:++o+*</i><i class=g5>*o::++</i><i class=g4>oo:</i> <i class=g4>+::</i><i class=g3>++:</i><i class=g4>:++</i> <i class=g5>.</i> <i class=g5>.</i><i class=g3>++:</i> <i class=b1>----</i>
-                                 <i class=g5>..</i> <i class=g4>:+</i>        <i class=g3>::o</i><i class=g2>x**%*%x</i><i class=g3>%#xx@*ox#x+%*ox</i><i class=f5>@#</i><i class=f4>%#</i><i class=f3>%</i><i class=f2>xx</i><i class=f1>o*</i><i class=f3>%</i><i class=f4>%</i><i class=g4>%o%x%*::ox%</i><i class=g3>oo**</i><i class=g2>xx*+</i><i class=f5>##@</i><i class=f4>%#%%%</i><i class=f2>x</i><i class=f1>o</i><i class=f3>x%%x%</i><i class=f4>#%</i><i class=f5>@</i><i class=g4>o**:</i> <i class=g5>.</i> <i class=g5>.</i>                           <i class=g3>+</i><i class=g4>:</i> <i class=g4>:+***+%%*xooo+++++</i><i class=g3>*x%%%oox%+:</i> <i class=g2>:*+++</i><i class=b1>--</i>
-                    <i class=g4>:+:</i><i class=g5>..</i> <i class=g5>.</i> <i class=g4>++*++:*+</i><i class=g5>.</i> <i class=g5>.</i>  <i class=g3>:o::::</i><i class=f5>##</i><i class=g2>o#x%#@@##x</i><i class=g1>oxo:*x</i><i class=g2>*</i> <i class=g2>:+:+:++o</i><i class=f5>@</i><i class=f3>%</i><i class=f2>x</i><i class=f3>%</i><i class=f4>%</i><i class=f3>%x</i><i class=f4>#</i><i class=f5>#</i><i class=g2>x*o*:*o*o+:*x*x%</i><i class=f5>@#</i><i class=f4>#%#</i><i class=f3>x</i><i class=f2>%x</i><i class=f1>*o*o*</i><i class=f2>x</i><i class=f3>%</i><i class=f4>#</i><i class=f5>@</i><i class=g3>%</i><i class=g4>xo%++++</i><i class=g5>++</i>                   <i class=g5>.</i>   <i class=g3>:++</i><i class=g5>.</i> <i class=g3>*xxxo:ox@%x##</i><i class=f5>#</i><i class=g3>x+o</i><i class=f5>#</i><i class=f4>#%</i><i class=g3>%%x*++*</i><i class=g2>%+::++::+</i><i class=g5>.</i>
-              <i class=g5>.</i> <i class=g4>+:</i>  <i class=g4>:+++xx%</i><i class=g5>o+:++x</i><i class=g4>oo</i><i class=g3>o*o</i> <i class=g2>:+</i><i class=f5>@</i><i class=f4>%#</i><i class=f5>#</i><i class=g2>+</i><i class=f4>#</i><i class=f3>x</i><i class=f4>%</i><i class=g2>#x@</i><i class=g1>@%*o*oo++++:</i> <i class=g1>::+:++</i><i class=g5>.</i> <i class=g1>++</i><i class=f4>%%%</i><i class=f5>@</i><i class=g1>:</i><i class=f5>@</i><i class=f4>##</i><i class=f5>#@</i><i class=g1>o@*o*#%x*+</i><i class=g2>o##*x#x</i><i class=f5>#@@</i><i class=f4>#%#</i><i class=f3>x</i><i class=f1>*o*o</i><i class=f3>%</i><i class=f4>#</i><i class=f5>#</i><i class=g3>:+</i><i class=g4>*xx%*++</i> <i class=g5>.</i><i class=g4>::</i>                 <i class=g3>++:+*x</i><i class=g2>o%%**xoo@*%*</i><i class=g1>#*x@</i><i class=f5>@</i><i class=f4>#</i><i class=f3>x</i><i class=f4>#</i><i class=f3>%</i><i class=f2>x</i><i class=f4>%</i><i class=g2>**oo%#%:*+*+:+</i><i class=g1>++</i><i class=g5>.</i>
-          <i class=g5>.</i>  <i class=g4>:+*o:::</i><i class=f4>##</i><i class=g4>x%x*%**%@o</i><i class=g3>o*#*+</i><i class=g2>:+++x</i><i class=f5>#</i><i class=f4>%</i><i class=f2>%xxx</i><i class=f4>#</i><i class=f5>@#</i><i class=g1>%%**ox%++::+</i>       <i class=g5>.</i>  <i class=g5>.</i><i class=f5>###@</i><i class=g2>++++:*ox</i><i class=g1>xo#%x*++</i><i class=g2>:++:+*oo:++x</i><i class=f5>#</i><i class=f4>%</i><i class=f2>%x</i><i class=f3>%</i><i class=f4>#</i><i class=f3>x</i><i class=f2>x</i><i class=f3>%</i><i class=f4>#</i><i class=f5>@</i><i class=g3>:+:o%x</i><i class=g4>xxx+:++</i><i class=g5>:</i> <i class=g5>.</i><i class=g4>::++++</i><i class=g5>.</i>  <i class=g3>:::::*o*%*o+*+o*o*:*x</i><i class=g2>%%x##%#</i><i class=f4>#</i><i class=f2>x</i><i class=f1>*o</i><i class=f2>x</i><i class=f3>%</i><i class=f4>%</i><i class=f5>@</i><i class=g3>%xoo:o</i><i class=g2>oo+++:</i>
-         <i class=g4>++++</i>  <i class=g4>:</i><i class=f5>@</i><i class=f4>#</i><i class=f3>x</i><i class=f4>%</i><i class=f1>o</i><i class=f4>%%%</i><i class=f5>#</i><i class=g3>**</i><i class=g2>o@#@x*###x@*o+::</i><i class=f4>%</i><i class=f3>%</i><i class=f1>*o</i><i class=f2>%x</i><i class=f3>%</i><i class=f4>%</i><i class=f5>@@</i>   <i class=g5>.</i><i class=g2>+:</i><i class=g3>:</i>  <i class=g3>:</i>           <i class=g5>.</i>  <i class=g5>.</i>  <i class=g5>.</i>  <i class=g2>++oo**</i><i class=g1>%*</i><i class=g2>xo*++++o++*o+*</i><i class=f5>#</i><i class=f4>##</i><i class=f3>x</i><i class=f4>#</i><i class=f5>#</i><i class=g1>:</i><i class=f5>#</i><i class=f4>#%%#</i><i class=f5>#</i><i class=g2>%</i><i class=g3>o:x##x</i><i class=g4>%:*</i><i class=g5>oo++.</i><i class=g4>+*+</i><i class=g3>++</i> <i class=g3>:</i><i class=g2>:+</i><i class=g3>oxxx</i><i class=f5>@#@</i><i class=g4>x@</i><i class=g3>%oo%</i><i class=g4>%+xox+*</i><i class=g3>o+:**o</i><i class=f5>#</i><i class=f4>%</i><i class=f3>%</i><i class=f4>%</i><i class=f2>%x</i><i class=f5>#</i><i class=g3>x+*xxo*:</i><i class=g5>.</i>  <i class=g2>+</i>
-          <i class=g3>::*o%*::</i><i class=f5>#</i><i class=f2>x</i><i class=f1>*</i><i class=f2>x</i><i class=f5>#</i><i class=g3>o*o%*xx#xo#</i><i class=g2>%%x*+xx</i><i class=f5>@</i><i class=f4>#%%</i><i class=f5>#</i><i class=f3>xx</i><i class=f4>%</i><i class=g1>*+:</i><i class=g5>.</i>         <i class=g3>|</i><i class=g5>*</i>                 <i class=g5>.</i> <i class=g5>.</i> <i class=g2>++:</i><i class=g1>::::o</i><i class=g2>o::o:</i> <i class=g2>:+o*oo</i><i class=f5>#</i><i class=f4>#%#</i><i class=f5>@</i><i class=g2>++*+</i><i class=f5>@@#@</i><i class=g2>*o</i><i class=g3>++%%*+**x+oo+oo%x*+</i><i class=f5>#@@</i><i class=g2>+oo</i><i class=f4>%##</i><i class=f5>#</i><i class=g2>%#*+%x#xxoxo+*:</i><i class=g5>.</i><i class=g2>:+o</i><i class=f5>#@</i><i class=g1>o</i><i class=g2>+</i><i class=f4>##</i><i class=f5>#</i><i class=g2>+:</i><i class=g3>:ooo++</i><i class=g2>++</i><i class=g5>..</i>
-   <i class=b1>---</i><i class=g2>++++o+o**</i><i class=g3>:</i> <i class=f5>#</i><i class=f4>#%</i><i class=g3>+</i><i class=f4>#%</i><i class=g3>+:+x+oo%oxoo</i><i class=g2>o#*</i><i class=g1>+ox%*oo</i><i class=g2>%</i><i class=f5>#</i><i class=f4>%#</i><i class=g2>*:</i>           <i class=g3>o</i>                          <i class=g5>..</i><i class=g4>|</i><i class=g1>+</i><i class=g5>.</i>           <i class=f5>#@#</i><i class=g5>.</i>    <i class=g2>::oxo%oo+oxx%*+</i><i class=g1>oo%x</i><i class=g2>x%*o%%#</i><i class=f5>@</i><i class=f4>#%</i><i class=f3>x</i><i class=f4>%#</i><i class=f3>%</i><i class=f2>%</i><i class=f4>#</i><i class=f5>@</i><i class=g1>xxo*ooo++**o:+</i>  <i class=g5>..</i>  <i class=g1>+:</i><i class=g4>o</i> <i class=f5>#@</i><i class=g2>+:+:</i><i class=g5>.</i>
-  <i class=b1>-</i>   <i class=g5>.</i><i class=g2>+++</i><i class=g1>::*</i><i class=g2>+</i>   <i class=g5>.</i>   <i class=g5>.</i> <i class=g2>+++:++o+o*xo*+</i><i class=g1>ox*+++ooo</i><i class=g2>+++</i><i class=g5>..</i>                                  <i class=f1>.</i>     <i class=g2>:</i><i class=g5>*</i>                     <i class=g2>:</i><i class=g5>.</i> <i class=g2>+++::oxo</i><i class=g1>x**o*%x%#</i><i class=g2>xx*xo%*</i><i class=f5>#</i><i class=f3>%</i><i class=f2>x</i><i class=f1>*o</i><i class=f2>x</i><i class=f3>%%</i><i class=f4>%#</i><i class=f5>@@</i><i class=g1>:+:</i>   <i class=g5>.</i>               <i class=g3>o</i> <i class=g5>.</i>   <i class=f1>:</i>   <i class=g5>.</i>
-        <i class=g5>.</i>  <i class=g5>.</i>            <i class=g5>.</i> <i class=g5>..</i><i class=g1>+</i> <i class=g5>..</i> <i class=g1>:+o:+*:++::+</i>   <i class=g5>.</i>                                     <i class=f1>.</i>    <i class=g3>o</i>         <i class=f2>+</i>       <i class=f2>+</i>         <i class=f2>+</i>   <i class=g1>+*+*o@#x#x%@@x*+*:</i><i class=f4>#</i><i class=f3>x</i><i class=f2>%</i><i class=f1>o*</i><i class=f2>x</i><i class=f3>%%</i><i class=f4>%#</i><i class=f5>@@</i><i class=g1>+</i>   <i class=f1>.</i>
-                          <i class=f1>.</i>   <i class=g5>.</i>   <i class=g2>:</i><i class=g5>.</i>  <i class=g4>|</i>  <i class=g2>+</i><i class=g1>:</i>                                                               <i class=f2>+</i>              <i class=g5>+</i> <i class=g5>.</i><i class=g1>::o*%+++ox%xxo%</i><i class=f5>#</i><i class=f4>%%##%</i><i class=f3>%</i><i class=f2>%</i><i class=f4>#</i><i class=f5>#</i><i class=g5>.</i> <i class=g5>.</i>
-                                      <i class=g5>..</i>     <i class=f1>+</i>                                            <i class=f2>:</i>                                  <i class=g1>+::</i><i class=g3>|</i><i class=g1>::</i><i class=g2>+</i><i class=g1>:*xo+%x</i><i class=f5>##@</i><i class=g5>.</i><i class=g1>+:</i><i class=f5>@</i><i class=f4>#%</i><i class=f5>#</i>                         <i class=f2>.</i>
-               <i class=g5>+</i>                      <i class=g5>o</i>                                                                        <i class=g5>:</i>                <i class=g3>o</i>  <i class=g1>+:+::</i>  <i class=g1>++++</i>   <i class=g3>:</i><i class=f5>#@#</i>
-                                                                                                                                  <i class=f2>:</i>  <i class=g4>:</i> <i class=g2>:</i> <i class=g5>.</i>  <i class=g5>.</i> <i class=g5>.</i>  <i class=g3>o</i>
-                                  <i class=f1>:</i>                                                                                      <i class=f1>+</i>           <i class=g2>|</i><i class=g5>*</i><i class=g3>|</i><i class=g5>*</i>
-                                                                                                                                     <i class=g3>o</i> <i class=g3>o</i>
-
-
-</pre></div></div></div>
-<p>© 2026 Irzi. The sky, dock, theme switch, home grid and status dots are from <a href="https://designs.here">designs.here</a>. The tabs are adapted from <a href="https://github.com/BoardUI/boardui">BoardUI</a> (MIT). Icons by <a href="https://reicon.dev">Reicon</a> <span class="nb">(MIT).</span></p>
+<p class="dim">Catatan untuk kita yang masih mengira politik dan geopolitik bukan urusan meja makan.</p>
+<p><a href="https://irzikh.substack.com/p/bangunlah-sebab-diam-itu-ada-harganya" lang="en">Originally published on Substack</a></p>
+<p><a href="https://irzikh.substack.com/">Semua tulisan di Substack</a></p>
 </footer>
-<script>
-/* The tabs below are adapted from BoardUI (https://github.com/BoardUI/boardui)
-MIT License
+</article>
+</div></div>
+</section>
+<section class="win" id="likes" data-title="Things I like" aria-labelledby="t-likes" tabindex="-1" style="--w:340px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close likes"></button><h2 class="ttl" id="t-likes">likes</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll likes up or down"></button></div>
+<div class="fold"><div class="body">
+<p>Electronics, gadgets, and PC and handheld hardware. Games and books. IEMs and good audio, watches, films and shows. I also keep up with politics and the news, and I’m learning foreign languages.</p>
+</div></div>
+</section>
+<section class="win" id="recs" data-title="Recommendations" aria-labelledby="t-recs" tabindex="-1" style="--w:440px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close recommendations"></button><h2 class="ttl" id="t-recs">recommendations</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll recommendations up or down"></button></div>
+<div class="fold"><div class="body">
+<div class="tabs" role="group" aria-label="Categories"><button type="button" data-tab="music" aria-pressed="true">Music</button><button type="button" data-tab="films" aria-pressed="false">Films</button><button type="button" data-tab="books" aria-pressed="false">Books</button><button type="button" data-tab="stuff" aria-pressed="false">Stuff</button><button type="button" data-tab="shows" aria-pressed="false">Shows</button></div>
+<!--
+HOW TO EDIT
+- Rating: change the number before "/5" in class="by".
+- Review: edit the text in class="why".
+- New item: copy one whole <li>…</li> block. Search and the music player read this list.
+- Pictures: put the file in images/ using the name in src and update width, height and alt.
+-->
+<div class="panel" id="music">
+<h3 class="sr">Music</h3>
+<ul>
+<li><img src="images/music-sophia-stel.jpg" alt="Album cover of The Greatest Album of All Time by Sophia Stel" width="600" height="600" loading="lazy"><div><h4>The Greatest Album of All Time</h4><p class="by">Sophia Stel, 5/5</p><p class="why">Simple, catchy songwriting with great instrumentals.</p></div></li>
+<li><img src="images/music-plus-3.jpg" alt="Album cover of +3 by Samba Jean-Baptiste" width="600" height="600" loading="lazy"><div><h4>+3</h4><p class="by">Samba Jean Baptiste, 4.5/5</p><p class="why">Smooth, laid-back groove that fits easy listening.</p></div></li>
+<li><img src="images/music-bygdetrapen.jpg" alt="Album cover of Bygdetrapen by HC and Subaru" width="600" height="600" loading="lazy"><div><h4>Bygdetrapen</h4><p class="by">HC &amp; Subaru, 4/5</p><p class="why">Fun, distinct energy that stands out in a playlist.</p></div></li>
+</ul>
+</div>
+<div class="panel" id="films">
+<h3 class="sr">Films</h3>
+<ul>
+<li><img src="images/film-hamnet.jpg" alt="Poster of Hamnet" width="259" height="384" loading="lazy"><div><h4>Hamnet</h4><p class="by">5/5</p><p class="why">Quiet, deeply moving storytelling.</p></div></li>
+<li><img src="images/film-la-haine.jpg" alt="Poster of La Haine" width="220" height="297" loading="lazy"><div><h4>La Haine</h4><p class="by">4.5/5</p><p class="why">Raw look at social tension that still hits hard.</p></div></li>
+<li><img src="images/film-the-platform.jpg" alt="Poster of The Platform, titled El Hoyo" width="255" height="365" loading="lazy"><div><h4>The Platform</h4><p class="by">4/5</p><p class="why">Fresh, sharp premise that keeps you hooked.</p></div></li>
+</ul>
+</div>
+<div class="panel" id="books">
+<h3 class="sr">Books</h3>
+<ul>
+<li><img src="images/book-little-prince.jpg" alt="Book cover of The Little Prince by Antoine de Saint-Exupéry" width="383" height="475" loading="lazy"><div><h4>The Little Prince</h4><p class="by">Antoine de Saint-Exupéry, 4.5/5</p><p class="why">Short and simple, yet easy to relate to at any age.</p></div></li>
+<li><img src="images/book-educated.jpg" alt="Book cover of Educated by Tara Westover" width="329" height="500" loading="lazy"><div><h4>Educated</h4><p class="by">Tara Westover, 4.5/5</p><p class="why">Gripping story about growing up, family, and self-education.</p></div></li>
+<li><img src="images/book-nice-guy.jpg" alt="Book cover of No More Mr. Nice Guy by Robert Glover" width="317" height="475" loading="lazy"><div><h4>No More Mr. Nice Guy</h4><p class="by">Robert Glover, 4/5</p><p class="why">Direct, practical read that makes you rethink old habits.</p></div></li>
+</ul>
+</div>
+<div class="panel" id="stuff">
+<h3 class="sr">Stuff</h3>
+<ul>
+<li><img src="images/stuff-switch-oled.jpg" alt="White Nintendo Switch OLED console with its dock" width="600" height="549" loading="lazy"><div><h4>Nintendo Switch OLED</h4><p class="by">Handheld console, 4.5/5</p><p class="why">Great screen and solid Nintendo exclusives.</p></div></li>
+<li><img src="images/stuff-seiko-5.jpg" alt="Seiko 5 automatic wristwatch with a grey dial on a display cushion" width="600" height="816" loading="lazy"><div><h4>Seiko 5</h4><p class="by">Automatic watch, 4/5</p><p class="why">Classic everyday watch that just works.</p></div></li>
+<li><img src="images/stuff-iem.jpg" alt="EUIU UI-05 in-ear monitors in green, teal and purple" width="600" height="600" loading="lazy"><div><h4>EUIU UI 05</h4><p class="by">IEM, 4/5</p><p class="why">Neutral, clean all-rounder IEM for everyday listening.</p></div></li>
+</ul>
+</div>
+<div class="panel" id="shows">
+<h3 class="sr">Shows</h3>
+<ul>
+<li><img src="images/show-breaking-bad.jpg" alt="Poster of Breaking Bad" width="400" height="576" loading="lazy"><div><h4>Breaking Bad</h4><p class="by">5/5</p><p class="why">Just peak TV from start to finish.</p></div></li>
+<li><img src="images/show-game-of-thrones.jpg" alt="Poster of Game of Thrones" width="400" height="591" loading="lazy"><div><h4>Game of Thrones</h4><p class="by">5/5</p><p class="why">Huge scale, memorable characters, and real stakes.</p></div></li>
+<li><img src="images/show-drugs-online.jpg" alt="Poster of How to Sell Drugs Online (Fast)" width="400" height="500" loading="lazy"><div><h4>How to Sell Drugs Online</h4><p class="by">4/5</p><p class="why">Fast, entertaining, and easy to binge.</p></div></li>
+</ul>
+</div>
+<div class="credit"><p>Music, films, books, stuff and shows worth your time, each rated out of 5.</p><p>Images, resized: album covers via Deezer, film posters via Wikipedia, show posters via <a href="https://www.tvmaze.com/">TVmaze</a>, book covers via <a href="https://openlibrary.org/">Open Library</a>, IEM via <a href="https://www.linsoul.com/products/euiu-ui-05">Linsoul</a>. <a href="https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell,_Konsole_und_Dock_20230506.png">Switch OLED photo</a> by PantheraLeo1359531, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Vintage_Seiko_5_Men%27s_Automatic_(Self-Winding)_Wristwatch,_Day-Date,_Made_In_Japan_(15871131175).jpg">Seiko 5 photo</a> by Joe Haupt, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p></div>
+</div></div>
+</section>
+<section class="win" id="works" data-title="Works" aria-labelledby="t-works" tabindex="-1" style="--w:360px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close works"></button><h2 class="ttl" id="t-works">works</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll works up or down"></button></div>
+<div class="fold"><div class="body">
+<div class="work" id="atheras"><h3><a href="https://atheras67.my.id/">Atheras Website</a></h3><p>The official site for Atheras, Angkatan 67 (Ataradhea Adraswara). It keeps our class memories, stories and creative work in one place.</p><p class="dim">atheras67.my.id</p></div>
+<div class="work" id="laptops"><h3><a href="https://shoegaze-laptop.netlify.app/">Laptop List</a></h3><p>A hand-picked list of laptops for students and developers, with buying tips and a Windows setup guide. Written in Indonesian.</p><p class="dim">shoegaze-laptop.netlify.app</p></div>
+</div></div>
+</section>
+<section class="win" id="skills" data-title="Skills" aria-labelledby="t-skills" tabindex="-1" style="--w:360px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close skills"></button><h2 class="ttl" id="t-skills">skills</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll skills up or down"></button></div>
+<div class="fold"><div class="body">
+<p><b>Tech:</b> HTML, CSS, JavaScript, front-end basics, Linux basics</p>
+<p><b>Tools:</b> Command line, Git, VS Code, Claude Code, Netlify hosting</p>
+<p><b>Writing:</b> Clear, casual blog posts and tech notes, in Indonesian and English</p>
+<p><b>Hardware:</b> PC and laptop troubleshooting, IEMs and audio, watches and handheld tinkering</p>
+</div></div>
+</section>
+<section class="win" id="now" data-title="Now" aria-labelledby="t-now" tabindex="-1" style="--w:300px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close now"></button><h2 class="ttl" id="t-now">now</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll now up or down"></button></div>
+<div class="fold"><div class="body">
+<p>Reading Fear and Trembling by Søren Kierkegaard.</p>
+<p>Reading Fear and Trembling by Søren Kierkegaard.</p>
+<p>Studying foreign languages.</p>
+<p>Building this website.</p>
+</div></div>
+</section>
+<section class="win" id="elsewhere" data-title="Elsewhere" aria-labelledby="t-elsewhere" tabindex="-1" style="--w:240px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close elsewhere"></button><h2 class="ttl" id="t-elsewhere">elsewhere</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll elsewhere up or down"></button></div>
+<div class="fold"><div class="body">
+<p><a rel="me" href="https://www.pi.fyi/u/irzi">pi.fyi</a></p>
+<p><a rel="me" href="https://irzi.tumblr.com/">Tumblr</a></p>
+<p><a rel="me" href="https://x.com/irzi_kh">X</a></p>
+<p><a rel="me" href="https://www.instagram.com/irzi.kh/">Instagram</a></p>
+<p class="dim gap">© 2026 Irzi</p>
+</div></div>
+</section>
 
-Copyright (c) 2026 Mertcan Dundar Esmergul (BoardUI)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-*/
-/* Dither field from designs.here (https://designs.here/licence/). Changed from the original:
-   squares stay 4 CSS pixels on any screen, it redraws when the sky theme changes, and the
-   drifting clouds of tone are now a gradient of two dithered colours with a little drift left in.
-   Returns that redraw function. Without WebGL the page keeps its plain background. */
-function mountSky(canvas){
-var gl=canvas.getContext('webgl',{antialias:false});
-if(!gl)return function(){};
-var FRAGMENT=`precision highp float;
-uniform vec2 u_size;
-uniform float u_time;
-uniform float u_cell;
-uniform vec3 u_top;
-uniform vec3 u_low;
-uniform vec2 u_dense;
-float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-float noise(vec2 p){
-  vec2 i=floor(p);
-  vec2 f=fract(p);
-  f=f*f*(3.0-2.0*f);
-  return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);
-}
-float bayer2(vec2 a){a=mod(a,2.0);return 2.0*a.x+3.0*a.y-4.0*a.x*a.y;}
-float bayer4(vec2 a){return (4.0*bayer2(a)+bayer2(floor(a/2.0))+0.5)/16.0;}
-void main(){
-  vec2 cell=floor(gl_FragCoord.xy/u_cell);
-  vec2 centre=cell*u_cell/u_size.y;
-  float tone=noise(centre*1.4+vec2(u_time*0.06,0.0))*0.6+noise(centre*3.0-vec2(0.0,u_time*0.05))*0.4;
-  float down=clamp((1.0-centre.y)/0.78,0.0,1.0);
-  float dense=mix(u_dense.x,u_dense.y,down)+(tone-0.5)*0.5;
-  float ink=step(bayer4(cell),dense)*0.62;
-  vec3 colour=mix(u_top,u_low,step(bayer4(cell+vec2(2.0,1.0)),down*1.1-0.05));
-  gl_FragColor=vec4(colour*ink,ink);
-}`;
-function compile(type,source){var part=gl.createShader(type);gl.shaderSource(part,source);gl.compileShader(part);return part}
-var program=gl.createProgram();
-gl.attachShader(program,compile(gl.VERTEX_SHADER,'attribute vec2 corner; void main() { gl_Position = vec4(corner, 0.0, 1.0); }'));
-gl.attachShader(program,compile(gl.FRAGMENT_SHADER,FRAGMENT));
-gl.linkProgram(program);
-if(!gl.getProgramParameter(program,gl.LINK_STATUS))return function(){};
-gl.useProgram(program);
-gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-var corner=gl.getAttribLocation(program,'corner');
-gl.enableVertexAttribArray(corner);
-gl.vertexAttribPointer(corner,2,gl.FLOAT,false,0,0);
-function at(name){return gl.getUniformLocation(program,name)}
-var size=at('u_size'),time=at('u_time'),cell=at('u_cell'),top=at('u_top'),low=at('u_low'),dense=at('u_dense');
-function rgb(hex){return[1,3,5].map(function(i){return parseInt(hex.substr(i,2),16)/255})}
-var calm=matchMedia('(prefers-reduced-motion: reduce)'),ratio=1,frame=0,seen=true,elapsed=8,last=0,forced=true;
-function still(){return calm.matches}
-/* counts only moving time, so the sky freezes where it is and carries on from there */
-function draw(now){
-frame=0;
-/* it drifts so slowly that about 15 frames a second is enough */
-if(!forced&&last&&!still()&&now-last<60){if(seen)next();return}
-forced=false;
-if(last&&!still())elapsed+=Math.min(now-last,100)/1000;
-last=still()?0:now;
-var css=getComputedStyle(canvas);
-gl.uniform3fv(top,rgb(css.getPropertyValue('--sky-top').trim()));
-gl.uniform3fv(low,rgb(css.getPropertyValue('--sky-low').trim()));
-gl.uniform2fv(dense,css.getPropertyValue('--sky-dense').trim().split(' ').map(Number));
-gl.uniform2f(size,canvas.width,canvas.height);
-gl.uniform1f(cell,Math.max(1,Math.round(4*ratio)));
-gl.uniform1f(time,elapsed);
-gl.drawArrays(gl.TRIANGLES,0,3);
-canvas.setAttribute('data-ready','');
-if(seen&&!still())next()}
-function next(){if(!frame)frame=requestAnimationFrame(draw)}
-/* a theme, size or motion setting change draws straight away */
-function start(){forced=true;next()}
-new ResizeObserver(function(){
-ratio=Math.min(window.devicePixelRatio||1,2);
-canvas.width=Math.round(canvas.clientWidth*ratio);
-canvas.height=Math.round(canvas.clientHeight*ratio);
-gl.viewport(0,0,canvas.width,canvas.height);
-start()}).observe(canvas);
-new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)start()}).observe(canvas);
-calm.addEventListener('change',start);
-return start}
-/* The ASCII scene: sun, moon, stars, clouds, birds, lanterns and hills on one grid of characters.
-   Each frame fills three lists (character, its colour, and a colour behind it), then draws the cells that changed.
-   x is in columns and y in rows. A column is narrower than a row, so distances multiply x by k.
-   Returns a function that switches the scene to a sky theme. */
-function mountScene(canvas){
-var g=canvas.getContext('2d'),root=document.documentElement;
-if(!g)return function(){};
-var LOOK={
-light:{cloud:'#fbfdf8',ink:['#a3cae2','#6ba6cc','#4386b4'],body:['#fbe08a','#f1bd4c','#f7cf68'],spot:'#c4871a',ray:'#d9971f',bird:'#1f4257',far:['#dbe9d0','#9dbf86'],near:['#cfe2bd','#5d8a3c'],fall:'#12568a',ring:'#d9971f'},
-sunset:{cloud:'#38203f',ink:['#80558c','#d56f9f','#ffb88a'],body:['#ffd28a','#f9775f','#fda873'],spot:'#b8473f',ray:'#ffb86b',bird:'#ffe3c7',far:['#2a1c33','#6d4a72'],near:['#0d1d13','#4c7a3c'],fall:'#f8a9c8',ring:'#ffc48a'},
-dark:{cloud:'#12262f',ink:['#294755','#3d6879','#628fa2'],body:['#f1f3d8','#dfe3b9'],spot:'#a3aa80',ray:'#24363a',bird:'#93b9c8',far:['#0b1c22','#25485a'],near:['#081710','#37613a'],fall:'#ead38e',ring:'#f1f3d8',star:['#5688a3','#a6d0e2','#fbfbe6']}};
-var calm=matchMedia('(prefers-reduced-motion: reduce)'),SIZE=10;
-var W=0,H=0,cw=7,k=.6,ratio=1,small=false,roof=5,ground=26;
-var ch=[],ink=[],back=[],shown=[],stamps={},font='',pw=6,ph=10,look=null,name='',time=0,last=0,raf=0,seen=true,rise=1,drift=0;
-var clouds=[],birds=[],stars=[],lanterns=[],meteors=[],rings=[],mouse=null,touched=0,flare=0,turn=0,nextMeteor=5;
-function still(){return calm.matches}
-function rnd(n){var v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
-function put(x,y,c,colour,fill){
-x=Math.round(x);y=Math.round(y);
-if(x<0||y<0||x>=W||y>=H)return;
-var i=y*W+x;ch[i]=c;ink[i]=colour;if(fill)back[i]=fill}
-function word(x,y,s,colour){x=Math.round(x-(s.length-1)/2);for(var i=0;i<s.length;i++)if(s.charAt(i)!==' ')put(x+i,y,s.charAt(i),colour)}
-/* how far the sun or moon is through its own part of the day. A sky picked at another hour gets a fixed spot */
-function progress(){
-var d=new Date(),m=d.getHours()*60+d.getMinutes(),p=name==='light'?(m-360)/600:name==='sunset'?(m-960)/150:((m+330)%1440)/690;
-return p>=0&&p<=1?p:name==='sunset'?.3:.25}
-/* the moon's age tonight, 0 new to .5 full, counted from a known new moon. Clicking the moon adds eighths */
-function phase(){
-var p=((Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853+turn/8)%1;
-return Math.min(.92,Math.max(.08,p))}
-function body(){
-var p=progress(),R=name==='sunset'?(small?5:8):name==='light'?(small?3.4:5):(small?3.8:5.6),room=Math.max(0,ground-roof-2*R-4),y;
-if(name==='sunset')y=ground-R*1.15+p*R*1.5;
-else y=roof+R+1.5+(1-Math.sin(Math.PI*p))*room*.7;
-/* a new sky's sun or moon comes up from behind the hills */
-var ease=1-Math.pow(1-rise,3);
-return{x:W*(.14+.72*p)-drift*.5,y:y+(1-ease)*(ground+R+2-y),R:R}}
-/* a cloud is a row of round puffs with a flat base. Returns how deep a point is inside it, or 0 */
-function inside(c,x,y){
-var dx=x-c.x-drift*c.near,dy=y-c.y,best=0;
-if(dy>0||dy<-c.h*2.2||Math.abs(dx)>c.w*.75)return 0;
-for(var i=0;i<c.puffs.length;i++){
-var p=c.puffs[i],a=(dx-p[0])*k,b=dy+p[2];
-best=Math.max(best,1-Math.sqrt(a*a+b*b)/p[1])}
-return best>0?Math.max(0,best+.05*Math.sin(dx*.8+time*.7+c.seed)):0}
-function makeCloud(i,n){
-var s=i*7.3+2,w=(small?18:24)+rnd(s)*(small?6:16),h=(small?2.2:2.9)+rnd(s+1)*(small?.6:1.3),c={w:w,h:h,seed:s,puffs:[],push:0,falls:0};
-if(name==='sunset'){c.w*=1.4;c.h*=.7}
-/* each puff is [x, radius, height above the base]: a low row along the base, then two or three lobes on top */
-for(var j=0;j<6;j++)c.puffs.push([(j/5*2-1)*c.w*.42,c.h*(j%5?.85:.6),c.h*.12]);
-var peak=rnd(s+9)<.5?-1:1;
-c.puffs.push([peak*c.w*.1,c.h*1.05,c.h*.95],[-peak*c.w*.17,c.h*.8,c.h*.75]);
-if(rnd(s+6)>.35)c.puffs.push([peak*c.w*.29,c.h*.62,c.h*.6]);
-c.x=(i+.25+.5*rnd(s+2))*W/n;
-c.y=roof+c.h*(small?1.2:2)+rnd(s+3)*Math.max(1,ground-roof-c.h*2-(small?5:9));
-/* start clear of the sun or moon. Clouds may still drift across it later */
-var o=body(),gap=c.w*.6+o.R/k+4;
-if(Math.abs(c.x-o.x)<gap)c.x=o.x+(c.x<o.x?-gap:gap);
-c.near=.3+.9*i/n;c.speed=(.35+.55*rnd(s+4))*(i%2?1:.7);
-return c}
-function makeBird(x,y,guest,dir){return{x:x,y:y,home:y,beat:rnd(x+y*3)*6,speed:(name==='dark'?3.4:2.6)*(dir||1),fx:0,fy:0,guest:guest}}
-function populate(){
-var n=Math.max(2,Math.round(W/(name==='dark'?58:name==='sunset'?46:36))),i;
-clouds=[];birds=[];stars=[];lanterns=[];meteors=[];rings=[];flare=0;
-for(i=0;i<n;i++)clouds.push(makeCloud(i,n));
-/* a V of birds at sunset, a loose flock by day, a few bats at night */
-var flock=small?(name==='dark'?2:3):name==='sunset'?7:name==='light'?5:3,fx=W*(name==='sunset'?.72:.58),fy=roof+(small?5:6);
-for(i=0;i<flock;i++){
-var arm=Math.ceil(i/2)*(i%2?1:-1);
-birds.push(name==='sunset'?makeBird(fx-Math.abs(arm)*5,fy+arm*1.6,false):makeBird(fx+i*8,fy+(i*2%5)*1.8,false))}
-if(name==='dark')for(i=0;i<W*ground/52;i++)stars.push({x:Math.floor(rnd(i+.5)*W),y:Math.floor(rnd(i+90.2)*ground),size:rnd(i+40.7),beat:rnd(i+7.1)*6.3});
-nextMeteor=time+4}
-function step(dt){
-time+=dt;rise=Math.min(1,rise+dt/1.4);
-drift+=((mouse&&!touched?(mouse.x/W-.5)*-5:0)-drift)*Math.min(1,dt*2.5);
-if(touched&&time>touched){touched=0;mouse=null}
-clouds.forEach(function(c){
-c.x+=(c.speed+c.push)*dt;c.push*=Math.exp(-1.4*dt);
-var edge=c.w+6;if(c.x>W+edge)c.x=-edge;if(c.x<-edge)c.x=W+edge});
-birds.forEach(function(b){
-if(mouse&&!touched&&near(b,mouse,9))scare(b,mouse,10*dt*8);
-b.x+=(b.speed+b.fx)*dt;b.y+=((b.home-b.y)*.5+b.fy+Math.sin(time*1.3+b.beat)*.5)*dt;
-b.fx*=Math.exp(-.9*dt);b.fy*=Math.exp(-1.2*dt);
-b.y=Math.max(1,Math.min(ground-2,b.y));
-if(!b.guest){if(b.x>W+8)b.x=-8;if(b.x<-8)b.x=W+8}});
-birds=birds.filter(function(b){return!b.guest||(b.x>-9&&b.x<W+9)});
-lanterns.forEach(function(l){l.y-=l.speed*dt;l.x+=Math.sin(time*.9+l.beat)*.7*dt});
-lanterns=lanterns.filter(function(l){return l.y>-4});
-meteors.forEach(function(m){m.x+=m.dir*46*dt;m.y+=11*dt;m.age+=dt});
-meteors=meteors.filter(function(m){return m.age<1.1});
-rings.forEach(function(r){r.r+=22*dt});
-rings=rings.filter(function(r){return r.r<r.max});
-if(name==='dark'&&time>nextMeteor){meteor(W*(.2+.6*rnd(time)),roof);nextMeteor=time+9+rnd(time+1)*6}}
-function near(a,b,d){var x=(a.x-b.x)*k,y=a.y-b.y;return x*x+y*y<d*d*k*k}
-function scare(b,from,force){
-var a=Math.atan2(b.y-from.y,(b.x-from.x)*k);
-b.fx=Math.max(-26,Math.min(26,b.fx+Math.cos(a)*force*1.6));b.fy=Math.max(-9,Math.min(9,b.fy+Math.sin(a)*force*.6))}
-function meteor(x,y){if(meteors.length<6)meteors.push({x:x,y:y,dir:x>W/2?-1:1,age:0})}
-function paint(){
-var i,x,y,o=body(),L=look;
-ch.fill(' ');ink.fill('');back.fill('');
-stars.forEach(function(s){
-var lit=mouse&&near(s,mouse,15),v=still()?.6:.5+.5*Math.sin(time*(.8+s.size)+s.beat);
-put(s.x,s.y,lit?'*':s.size>.9?(v>.5?'*':'+'):s.size>.62?(v>.3?'+':'.'):'.',L.star[lit||s.size>.9?2:v*s.size>.35?1:0])});
-/* stars near the pointer join into a constellation */
-if(mouse&&stars.length){
-var group=stars.filter(function(s){return near(s,mouse,15)}).slice(0,14);
-group.forEach(function(a,n){
-var to=null,best=13;
-group.forEach(function(b,j){var d=Math.hypot((a.x-b.x)*k,a.y-b.y)/k;if(j>n&&d<best){best=d;to=b}});
-if(!to)return;
-var parts=Math.max(Math.abs(to.x-a.x),Math.abs(to.y-a.y)*2);
-for(var q=1;q<parts;q++){var cx=Math.round(a.x+(to.x-a.x)*q/parts),cy=Math.round(a.y+(to.y-a.y)*q/parts);if(ch[cy*W+cx]===' ')put(cx,cy,'.',L.star[1])}})}
-rings.forEach(function(r){
-for(y=0;y<ground;y++)for(x=0;x<W;x++){
-var d=Math.abs(Math.hypot((x-r.x)*k,y-r.y)-r.r);
-if(d<.8&&(x*7+y*13)%3===0)put(x,y,r.r<r.max*.5?'*':r.r<r.max*.8?'+':'.',L.ring)}});
-paintBody(o);
-meteors.forEach(function(m){
-for(var q=12;q>=0;q--)put(m.x-m.dir*q*1.5,m.y-q*.36,q?q<4?'=':q<8?'-':'.':'*',L.star[q<3?2:q<8?1:0])});
-clouds.forEach(paintCloud);
-paintHills(o);
-lanterns.forEach(function(l){
-var glow=still()||Math.sin(time*7+l.beat)>-.5;
-[-1,0,1].forEach(function(dx){put(l.x+dx,l.y-1,dx?dx<0?'/':'\\':'=','#ffcf8f','#8c3f22');put(l.x+dx,l.y,dx?'|':glow?'#':'+',dx?'#ffb35c':'#fff0c2','#c4602b')});
-put(l.x,l.y+1,"'",'#ffb35c')});
-birds.forEach(function(b){
-/* wings beat faster when a bird is startled */
-var f=still()?Math.floor(b.beat)%4:Math.floor(time*(Math.abs(b.fx)>4?11:4.5)+b.beat)%4;
-word(b.x,b.y,name==='dark'?(f===0?'^o^':f===2?'vov':'-o-'):f===0?'\\v/':f===2?'/^\\':'-v-',L.bird)});
-draw()}
-function paintBody(o){
-var L=look,R=o.R,p=phase();
-/* twelve rays, long and short by turns, turning slowly. They grow for a moment after a click.
-   The setting sun only shows them after a click */
-if(name==='light'||name==='sunset'&&time<flare)for(var m=0;m<12;m++){
-var a=m*Math.PI/6+time*.06,ca=Math.cos(a),sa=Math.sin(a),slope=Math.abs(sa/(ca||1e-6));
-var len=((small?2.6:4.2)+(time<flare?3.5:0))*(m%2?.55:1)+.5*Math.sin(time*1.6+m);
-for(var q=R+1.4;q<R+1.4+len;q+=.4)put(o.x+ca*q/k,o.y+sa*q,slope<.45?'-':slope>2.2?'|':ca*sa>0?'\\':'/',L.ray)}
-for(var y=Math.floor(o.y-R);y<=o.y+R;y++)for(var x=Math.floor(o.x-R/k);x<=o.x+R/k;x++){
-if(y>=ground+2)continue;
-var dx=(x-o.x)*k,dy=y-o.y,d=Math.hypot(dx,dy),n=rnd(x*3.1+y*17.7);
-if(d<=R){
-if(name==='dark'){
-/* the curved edge between the lit and dark sides gives the phase */
-var ux=dx/R,uy=dy/R,edge=Math.cos(2*Math.PI*p)*Math.sqrt(Math.max(0,1-uy*uy)),lit=p<.5?ux>edge:ux<-edge;
-if(!lit){put(x,y,d>R-.9?'.':n>.86?'.':' ',L.ink[2],L.ray);continue}
-var pit=Math.hypot(ux+.32,uy+.3)<.24||Math.hypot(ux-.36,uy-.05)<.2||Math.hypot(ux+.08,uy-.5)<.26;
-put(x,y,pit?(n>.4?'o':':'):d>R-.8?'+':n>.8?'.':' ',L.spot,pit?L.body[1]:L.body[0]);continue}
-/* the sun is lighter at the top. Its surface shimmers slowly */
-var v=dy/R,s=d/R+.1*Math.sin(x*.5+y*.9+time*1.4);
-put(x,y,s>.9?'%':s>.76?'o':s>.58?'+':s>.36?'.':' ',L.spot,v<-.35?L.body[0]:v<.3?L.body[2]||L.body[0]:L.body[1])}}}
-function paintCloud(c){
-var L=look,left=Math.floor(c.x+drift*c.near-c.w*.75),top=Math.floor(c.y-c.h*2.2),base=Math.round(c.y);
-/* rain, petals or stardust under a cloud that was clicked */
-if(time<c.falls)for(var fy=base+1;fy<ground+1;fy++)for(var fx=Math.floor(left+c.w*.33);fx<left+c.w*1.18;fx++){
-var speed=name==='light'?15:4,sway=name==='light'?0:Math.round(Math.sin(fy*.5+time+fx)),q=rnd(fx*3.7+Math.floor(fy-time*speed)*9.1);
-if(q<(name==='light'?.2:.15))put(fx+sway,fy,name==='light'?(q<.06?"'":'|'):name==='sunset'?(q<.08?'*':'o'):(q<.05?'*':q<.1?'+':'.'),L.fall)}
-for(var y=top;y<=base;y++)for(var x=left;x<left+c.w*1.5+1;x++){
-var d=inside(c,x,y);
-if(d<=0)continue;
-var s=1-(base-y)/(c.h*1.5)-d*.35+(rnd(x*5.3+y*11.9)-.5)*.16;
-var glyph=d<.1?(y===base?'~':':'):s<.34?' ':s<.5?'.':s<.64?':':s<.8?'+':'o';
-put(x,y,glyph,L.ink[d<.1?0:s<.5?0:s<.8?1:2],L.cloud)}}
-/* two ridges. Small trees stand on the near one */
-function ridge(x,n){return(n?1.4*Math.sin(x*.043+1)+Math.sin(x*.11+2):2.8+2.2*Math.sin(x*.031)+1.3*Math.sin(x*.076+4))*(small?.5:1)}
-function paintHills(){
-var L=look;
-[0,1].forEach(function(n){
-var tone=n?L.near:L.far;
-for(var x=0;x<W;x++){
-var sx=x+Math.round(drift*(n?1.6:.8)),top=Math.round(ground+(n?2.2:1)-ridge(sx,n));
-for(var y=top;y<H;y++){var q=rnd(sx*2.3+y*7.9);put(x,y,y===top?(n?'^':'.'):q>.82?(n?'*':':'):q>.6?'.':' ',tone[1],tone[0])}
-if(n&&sx%6===0&&rnd(sx*1.7)>.45){put(x,top-1,'|',tone[1]);put(x,top-2,'^',tone[1],tone[0]);put(x-1,top-1,'/',tone[1],tone[0]);put(x+1,top-1,'\\',tone[1],tone[0])}}})}
-function draw(){
-/* only the cells that changed since the last frame are drawn again. Cells are whole screen pixels, so no seams show */
-for(var i=0;i<ch.length;i++){
-var key=(ch[i]===' '?'':ch[i]+ink[i])+'/'+back[i];
-if(key===shown[i])continue;
-shown[i]=key;
-var x=i%W*pw,y=Math.floor(i/W)*ph;
-if(back[i]){g.fillStyle=back[i];g.fillRect(x,y,pw,ph)}else g.clearRect(x,y,pw,ph);
-if(ch[i]!==' ')g.drawImage(stamp(ch[i],ink[i]),x,y)}
-canvas.setAttribute('data-ready','')}
-/* each character is drawn once onto a canvas the size of a cell, then copied. Tall ones like | are cut
-   to the cell, so they leave nothing behind in the cells around them */
-function stamp(c,colour){
-var key=c+colour,s=stamps[key];
-if(!s){
-s=stamps[key]=document.createElement('canvas');s.width=pw;s.height=ph;
-var t=s.getContext('2d');
-t.font=font;t.textAlign='center';t.textBaseline='middle';t.fillStyle=colour;
-t.fillText(c,pw/2,ph/2)}
-return s}
-/* about 24 frames a second, and a single frame when nothing is moving */
-function frame(now){
-raf=0;
-var quiet=still();
-if(quiet){last=0;rise=1;paint()}
-else{
-if(!last)last=now-42;
-if(now-last>=40){step(Math.min((now-last)/1000,.1));last=now;paint()}
-if(seen)request()}}
-function request(){if(!raf&&W&&look)raf=requestAnimationFrame(frame)}
-/* what the pointer is on: the sun or moon, a bird, a cloud, or nothing */
-function hit(x,y){
-var o=body(),i;
-if(y<ground&&Math.hypot((x-o.x)*k,y-o.y)<o.R+.6)return{kind:'body',at:o};
-for(i=0;i<birds.length;i++)if(Math.abs(birds[i].x-x)<3&&Math.abs(birds[i].y-y)<1.5)return{kind:'bird',at:birds[i]};
-/* clouds are drawn per whole cell, so they are checked per whole cell too */
-for(i=clouds.length-1;i>=0;i--)if(inside(clouds[i],Math.floor(x),Math.floor(y))>0)return{kind:'cloud',at:clouds[i]};
-return null}
-function act(x,y){
-var h=hit(x,y);
-if(!h)release(x,y);
-else if(h.kind==='body'){
-if(name==='dark')turn++;
-/* without motion the rays just switch between short and long */
-flare=still()&&time<flare?0:time+2.5;
-if(!still())rings.push({x:h.at.x,y:h.at.y,r:h.at.R,max:small?26:44})}
-else if(h.kind==='cloud')h.at.falls=time<h.at.falls?0:time+5;
-else if(still())h.at.home=h.at.y=Math.max(2,h.at.y-2);
-else birds.forEach(function(b){if(near(b,{x:x,y:y},34))scare(b,{x:x,y:y},16)});
-request()}
-/* a small surprise for each sky, from a click on empty sky or from the button */
-function release(x,y){
-var i;
-y=Math.max(roof,Math.min(ground-3,y));
-if(name==='light'){
-var dir=x>W/2?-1:1;
-for(i=0;i<4&&birds.length<26;i++){
-var b=makeBird(x+(i-1.5)*(still()?7:2.5),y+(i%2)*1.5,true,dir*1.8);
-b.home=Math.max(2,y-5+i*2);b.beat=i*1.3;
-if(!still()){b.fy=-3;b.fx=(i-1.5)*3}
-birds.push(b)}}
-else if(name==='sunset')for(i=0;i<3&&lanterns.length<15;i++)lanterns.push({x:x+(i-1)*6,y:y+(i%2)*2.5,speed:1.5+i*.35,beat:i*2+x});
-else if(still())stars.push({x:Math.round(x),y:Math.round(y),size:1,beat:0});
-else meteor(x,y)}
-function cell(e){
-var r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/cw,y=(e.clientY-r.top)/SIZE;
-return y<0||y>=ground+2||x<0||x>=W||!e.target.closest||e.target.closest('a,button,.dh-seg,.dh-dock,#clock,main')?null:{x:x,y:y}}
-window.addEventListener('pointermove',function(e){
-if(e.pointerType!=='mouse'||!look)return;
-var at=cell(e),was=mouse;
-touched=0;mouse=at;
-/* moving the mouse makes wind, which pushes nearby clouds */
-if(at&&was&&!still())clouds.forEach(function(c){
-if(Math.abs(c.x-at.x)<c.w*.8&&Math.abs(c.y-c.h-at.y)<c.h+3)c.push=Math.max(-12,Math.min(12,c.push+(at.x-was.x)*.35))});
-root.toggleAttribute('data-hot',!!(at&&hit(at.x,at.y)));
-if(still()&&name==='dark'&&(at||was))request()},{passive:true});
-document.documentElement.addEventListener('pointerleave',function(){mouse=null;root.removeAttribute('data-hot');if(still())request()});
-/* a click or tap counts only if the pointer stayed put, so scrolling never sets anything off */
-var down=null;
-window.addEventListener('pointerdown',function(e){down=e.isPrimary&&e.button===0&&cell(e)?{x:e.clientX,y:e.clientY}:null});
-window.addEventListener('pointercancel',function(){down=null});
-window.addEventListener('pointerup',function(e){
-var at=down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<10?cell(e):null;
-down=null;
-if(!at||!look)return;
-if(e.pointerType!=='mouse'){mouse=at;touched=time+2.5}
-act(at.x,at.y)});
-new ResizeObserver(function(){
-var w=canvas.clientWidth,h=canvas.clientHeight,before=W;
-if(!w||!h)return;
-ratio=Math.min(window.devicePixelRatio||1,2);
-canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-/* pw and ph are a cell in screen pixels. cw and SIZE are the same cell in CSS pixels */
-ph=Math.round(10*ratio);
-font='700 '+ph+'px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace';
-g.font=font;stamps={};
-pw=Math.ceil(g.measureText('M').width);
-cw=pw/ratio;SIZE=ph/ratio;k=pw/ph;
-W=Math.ceil(w/cw);H=Math.ceil(h/SIZE);shown=[];
-small=w<640;
-/* clear of the controls above and the dock below */
-roof=small?11:6;ground=Math.floor((h-(small?150:96))/SIZE)-(small?1:0);
-ch=new Array(W*H);ink=new Array(W*H);back=new Array(W*H);
-if(look&&W!==before)populate();
-/* draw at once, because resizing a canvas clears it */
-if(look)paint();
-request()}).observe(canvas);
-new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){last=0;request()}}).observe(canvas);
-calm.addEventListener('change',request);
-return function(next){
-if(next===name)return;
-name=next;look=LOOK[name];rise=0;
-if(W)populate();
-request()}}
-(function(){
-var root=document.documentElement,drawSky=mountSky(document.getElementById('dither')),setScene=mountScene(document.getElementById('scene'));
-var seg=document.getElementById('theme'),skies=Array.prototype.slice.call(seg.querySelectorAll('button')),clock=document.getElementById('clock'),manual=false;
-/* auto theme by the visitor's local time: day 06:00-15:59, sunset 16:00-18:29, night 18:30-05:59 */
-function byTime(){var d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=360&&m<960?'light':m>=960&&m<1110?'sunset':'dark'}
-var cur=byTime();
-/* segmented control: slide the pill under the chosen sky */
-function place(animate){
-var picked=seg.querySelector('[aria-checked="true"]');
-seg.toggleAttribute('data-still',!animate);
-seg.style.setProperty('--dh-seg-left',picked.offsetLeft+'px');
-seg.style.setProperty('--dh-seg-width',picked.offsetWidth+'px');
-seg.setAttribute('data-ready','')}
-function show(){
-root.setAttribute('data-theme',cur);
-skies.forEach(function(b){var on=b.getAttribute('data-sky')===cur;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
-place(true);drawSky();setScene(cur)}
-function pick(b){manual=true;cur=b.getAttribute('data-sky');show()}
-/* arrow keys, Home and End for radios and tabs: returns the button to move to */
-function step(e,list){
-var i=list.indexOf(e.target.closest('button')),n=list.length,k=e.key;
-if(i<0||e.altKey||e.ctrlKey||e.metaKey)return null;
-var to=k==='ArrowRight'||k==='ArrowDown'?(i+1)%n:k==='ArrowLeft'||k==='ArrowUp'?(i-1+n)%n:k==='Home'?0:k==='End'?n-1:-1;
-if(to<0)return null;
-e.preventDefault();list[to].focus();return list[to]}
-seg.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b)});
-seg.addEventListener('keydown',function(e){var b=step(e,skies);if(b)pick(b)});
-new ResizeObserver(function(){place(false)}).observe(seg);
-function tick(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};
-clock.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
-if(!manual){var t=byTime();if(t!==cur){cur=t;show()}}}
-tick();setInterval(tick,1000);
-show();
-/* recommendations: a tap highlights a card on touch screens; another tap clears it */
-(function(){
-var tapped=null;
-document.getElementById('recs').addEventListener('pointerup',function(e){
-if(e.pointerType==='mouse')return;
-var li=e.target.closest('.cards>li');
-if(tapped)tapped.classList.remove('tap');
-tapped=li===tapped?null:li;
-if(tapped)tapped.classList.add('tap')});
-})();
-/* dock: icons swell a little near the mouse */
-(function(){
-var dock=document.querySelector('.dh-dock'),apps=Array.prototype.slice.call(dock.querySelectorAll('a')),calm=matchMedia('(prefers-reduced-motion: reduce)');
-dock.addEventListener('pointermove',function(e){
-if(e.pointerType!=='mouse'||calm.matches)return;
-dock.setAttribute('data-near','');
-apps.forEach(function(a){
-var r=a.getBoundingClientRect(),away=Math.min(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/100,1);
-a.style.setProperty('--dh-dock-scale',(1+.2*(Math.cos(away*Math.PI)+1)/2).toFixed(3))})});
-dock.addEventListener('pointerleave',function(){dock.removeAttribute('data-near');apps.forEach(function(a){a.style.removeProperty('--dh-dock-scale')})});
-})();
-/* tabs: one recommendation category at a time, with a count of its items */
-var tabs=Array.prototype.slice.call(document.querySelectorAll('.bui-tabs [role="tab"]')),tabList=document.querySelector('.bui-tabs'),line=document.createElement('span');
-line.className='bui-line';line.setAttribute('aria-hidden','true');tabList.appendChild(line);
-function underline(){var t=tabList.querySelector('[aria-selected="true"]');if(t)line.style.transform='translateX('+t.offsetLeft+'px) scaleX('+t.offsetWidth+')'}
-function selectTab(tab){
-tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
-underline()}
-/* replaceState keeps the link shareable without adding a Back step per tab */
-function openTab(tab){selectTab(tab);history.replaceState(null,'','#'+tab.getAttribute('aria-controls'))}
-tabs.forEach(function(t){
-var n=document.createElement('span');n.className='bui-count';n.setAttribute('aria-hidden','true');
-n.textContent=document.querySelectorAll('#'+t.getAttribute('aria-controls')+' .cards>li').length;t.appendChild(n)});
-tabList.addEventListener('click',function(e){var t=e.target.closest('[role="tab"]');if(t)openTab(t)});
-tabList.addEventListener('keydown',function(e){var t=step(e,tabs);if(t)openTab(t)});
-selectTab(tabs[0]);
-new ResizeObserver(underline).observe(tabList);
-/* home previews: the collage responds as soon as a finger touches it. Scrolling away cancels it */
-(function(){
-var list=document.querySelector('.thumbs'),held=null;
-function release(){if(held)held.classList.remove('tap');held=null}
-list.addEventListener('pointerdown',function(e){
-if(e.pointerType==='mouse')return;
-release();held=e.target.closest('a');
-if(held)held.classList.add('tap')});
-['pointerup','pointercancel'].forEach(function(n){window.addEventListener(n,release)});
-})();
-/* drop missing images so the placeholder underneath shows */
-Array.prototype.forEach.call(document.querySelectorAll('.pfp img,.cover img,.tile img'),function(im){var gone=function(){im.remove()};im.addEventListener('error',gone);if(im.complete&&!im.naturalWidth)gone()});
-/* hash routing: #id opens the .view or .post that is or contains it, anything else is home */
-var views=document.querySelectorAll('.view,.post'),navLinks=document.querySelectorAll('nav a:not(.brand)');
-function route(moved){
-var id=location.hash.slice(1),el=id?document.getElementById(id):null,view=el?el.closest('.view,.post'):null;
-var section=view?(view.classList.contains('post')?'blog':view.id):'';
-for(var i=0;i<views.length;i++)views[i].hidden=views[i]!==view;
-for(var j=0;j<navLinks.length;j++){if(navLinks[j].getAttribute('href')==='#'+section)navLinks[j].setAttribute('aria-current','page');else navLinks[j].removeAttribute('aria-current')}
-document.body.classList.toggle('reading',!!view);
-document.title=view?view.getAttribute('data-title')+' - irzi':'irzi';
-var tab=el&&el.classList.contains('bui-panel')?document.getElementById('tab-'+id):null;
-if(tab)selectTab(tab);
-if(view)(tab?view:el).scrollIntoView();else window.scrollTo(0,0);
-if(moved&&tab)tab.focus({preventScroll:true});
-else if(moved){var h=view&&el!==view?el.querySelector('h2')||el:(view||document.querySelector('.home')).querySelector('h1');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
-}
-window.addEventListener('hashchange',function(){route(true)});
-route(false);
-})();
-</script>
-<script id="garland-anim">
-(function(){
-var el=document.querySelector('.garland pre');
-if(!el)return;
-var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
-var W=200,H=26,T=["                                                         .                   +                         .                                                                                                ", "                                                                     .  .            .                                                                                                                  ", "                                                      .    + ..   .++:::+++:.                                                                                           .               + :    +        ", "                                          .                .+::*o+%*:+o%x+*o*+.  .   : .                                                                                                                ", "                                                       .:  :*oooo*o++x*x%***##+:++:.     .                . @#              +                            .                                              ", "                             :                         :+++*++*ox%+oooo#x%+*%##ooooo:::+++:.   :    :. .   @#@@                                                                                         ", "                                                      +oox*%+o*o%%+x%@x%xo*o%%x@#%%##@x*+***o: +::  .::+::+###%#++:  . .             +             :         :   .  .   .     :.   ....   ..  ..        ", "          :                                      ++::o%o@#@***x%**+x@%##@##%%%*xxx##*%oo*::+xo:: :+o+++*x%x##%%%##@%#@##+.      .                             .++:++o+**o::++oo: +::++::++ . .++: ----  ", "                                 .. :+        ::ox**%*%x%#xx@*ox#x+%*ox@#%#%xxo*%%%o%x%*::ox%oo**xx*+##@%#%%%xox%%x%#%@o**: . .                           +: :+***+%%*xooo+++++*x%%%oox%+: :*+++--      ", "                    :+:.. . ++*++:*+. .  :o::::##o#x%#@@##xoxo:*x* :+:+:++o@%x%%%x##x*o*:*o*o+:*x*x%@##%#x%x*o*o*x%#@%xo%++++++                   .   :++. *xxxo:ox@%x###x+o##%%%x*++*%+::++::+.        ", "              . +:  :+++xx%o+:++xooo*o :+@%##+#x%#x@@%*o*oo++++: ::+:++. ++%%%@:@###@o@*o*#%x*+o##*x#x#@@#%#x*o*o%##:+*xx%*++ .::                 ++:+*xo%%**xoo@*%*#*x@@#x#%x%**oo%#%:*+*+:+++.        ", "          .  :+*o:::##x%x*%**%@oo*#*+:+++x#%%xxx#@#%%**ox%++::+       .  .###@++++:*oxxo#%x*++:++:+*oo:++x#%%x%#xx%#@:+:o%xxxx+:++: .::++++.  :::::*o*%*o+*+o*o*:*x%%x##%##x*ox%%@%xoo:ooo+++:          ", "         ++++  :@#x%o%%%#**o@#@x*###x@*o+::%%*o%x%%@@   .+::  :           .  .  .  ++oo**%*xo*++++o++*o+*###x##:##%%##%o:x##x%:*oo++.+*+++ ::+oxxx@#@x@%oo%%+xox+*o+:**o#%%%%x#x+*xxo*:.  +             ", "          ::*o%*::#x*x#o*o%*xx#xo#%%x*+xx@#%%#xx%*+:.         |*                 . . ++:::::oo::o: :+o*oo##%#@++*+@@#@*o++%%*+**x+oo+oo%x*+#@@+oo%###%#*+%x#xxoxo+*:.:+o#@o+###+::ooo++++..             ", "   ---++++o+o**: ##%+#%+:+x+oo%oxooo#*+ox%*oo%#%#*:           o                          ..|+.           #@#.    ::oxo%oo+oxx%*+oo%xx%*o%%#@#%x%#%%#@xxo*ooo++**o:+  ..  +:o #@+:+:.                    ", "  -   .+++::*+   .   . +++:++o+o*xo*+ox*+++ooo+++..                                  .     :*                     :. +++::oxox**o*%x%#xx*xo%*#%x*ox%%%#@@:+:   .               o .   :   .              ", "        .  .            . ..+ .. :+o:+*:++::+   .                                     .    o         +       +         +   +*+*o@#x#x%@@x*+*:#x%o*x%%%#@@+   .                                          ", "                          .   .   :.  |  +:                                                               +              + .::o*%+++ox%xxo%#%%##%%%##. .                                                ", "                                      ..     +                                            :                                  +::|::+:*xo+%x##@.+:@#%#                         .                         ", "               +                      o                                                                        :                o  +:+::  ++++   :#@#                                                   ", "                                                                                                                                  :  : : .  . .  o                                                      ", "                                  :                                                                                      +           |*|*                                                               ", "                                                                                                                                     o o                                                                ", "                                                                                                                                                                                                        ", "                                                                                                                                                                                                        ", "                                                                                                                                                                                                        "],C=["                                                         4                   7                         6                                                                                                ", "                                                                     7  4            6                                                                                                                  ", "                                                      6    7 44   42222222234                                                                                           4               4 6    4        ", "                                          7                43333333222222333334  6   7 7                                                                                                                ", "                                                       43  33333333333333333aa333334     4                6 aa              6                            4                                              ", "                             4                         3333322222233333333339993333333333334   6    64 4   aaaa                                                                                         ", "                                                      3333222222222333333322988aa999aa22222222 333  4333222a999a333  4 4             7             4         7   4  4   4     44   4444   44  44        ", "          7                                      3333222222222222222222aa99997677899222333333222 2222222222a9889aaa99aaa34      6                             433333333444444333 333222333 4 4222 5555  ", "                                 44 33        2221111111222222222222222aa9987766893333333333322221111aaa99999768888899a3333 4 4                           23 33333333333333333322222222222 1111155      ", "                    33344 4 333333334 4  222222aa11111111110000001 11111111a8789889a1111111111111111aa99987766666789a2333333344                   4   2224 2222222222222a222a9922222221111111114        ", "              4 33  333333344444433222 11a99a1989111000000000000 0000004 00999a0a99aa00000000001111111aaa9998666689a223333333 433                 2222221111111111110000a98987911111111111111004        ", "          4  33333339933333333332222211111a977779aa000000000000       4  4aaaa1111111100000000111111111111a977898789a22222233333334 43333334  22222222222222222222211111119766789a222222111111          ", "         3333  3a9896999a22111111111111111198667789aa   4112  2           4  4  4  1111110011111111111111a9989a0a9999a12222223334444433322 2112222aaa3322223333333222222a98977a222222224  1             ", "          22222222a767a222222222221111111a999a8890004         24                 4 4 1110000011111 111111a999a1111aaaa112222222222222222222aaa111999a1111111111111114111aa0199a112222221144             ", "   5551111111112 a9929922222222222211100000001a9911           2                          44304           aaa4    11111111111111100001111111a99899879a00000000000000  44  003 aa11114                    ", "  5   41110001   4   4 1111111111111100000000011144                                  6     14                     14 111111110000000001111111a876678899aa000   4               2 4   6   4              ", "        4  4            4 440 44 000000000000   4                                     6    2         7       7         7   0000000000000000009876678899aa0   6                                          ", "                          6   4   14  3  10                                                               7              4 4000000000000000a99999879a4 4                                                ", "                                      44     6                                            7                                  00020010000000aaa400a99a                         7                         ", "               4                      4                                                                        4                2  00000  0000   2aaa                                                   ", "                                                                                                                                  7  3 1 4  4 4  2                                                      ", "                                  6                                                                                      6           1424                                                               ", "                                                                                                                                     2 2                                                                ", "                                                                                                                                                                                                        ", "                                                                                                                                                                                                        ", "                                                                                                                                                                                                        "],CL=['g1','g2','g3','g4','g5','b1','f1','f2','f3','f4','f5'];
-/* flower colour families: each is five shades, f=theme default, a=amber, v=violet, p=rose (coral at sunset) */
-var FAM=[6,11,16,21];
-['a','v','p'].forEach(function(n){for(var i=1;i<=5;i++)CL.push(n+i)});
-/* phones get their own drawing: standing flowers with whole petals, stems and leaves.
-   Each flower is [x, y, radius, petals, foot x, leaves, turn]; y and radius are in rows.
-   Each leaf is [y, side, length]. */
-function bouquet(W,H,flowers){
-var T=[],C=[],head=[],x,y,R=1.75;
-for(y=0;y<H;y++){T[y]=[];C[y]=[];head[y]=[];for(x=0;x<W;x++){T[y][x]=' ';C[y][x]=' '}}
-function put(px,py,ch,k){px=Math.round(px);py=Math.round(py);if(py>=0&&py<H&&px>=0&&px<W){T[py][px]=ch;C[py][px]=k.toString(36)}}
-function glyph(s,px,py){return s.charAt((px*7+py*13)%s.length)}
-/* a leaf is a pointed oval from the stem, lighter towards its edge, with a dark vein */
-function leaf(sx,sy,dir,len){
-for(var ly=-5;ly<=2;ly++)for(var lx=0;lx<=len;lx++){
-var u=lx/len,wide=2.1*Math.sin(Math.PI*Math.pow(u,.8)),off=Math.abs(ly+u*len*.26);
-if(off>wide)continue;
-var edge=off/Math.max(wide,.01);
-put(sx+dir*lx,sy+ly,edge>.75?glyph('+:',lx,ly+9):glyph('ox%*',lx,ly+9),off<.45?0:edge>.75?3:2)}}
-flowers.forEach(function(f){
-var top=f[1]+f[2]*.4,lean=f[4]-f[0],drop=H-1-top;
-function stem(sy){return f[0]+lean*Math.pow((sy-top)/drop,2)}
-for(var s=top;s<H-1;s+=.5){
-var slope=2*lean*(s-top)/drop/drop,bar=slope>.45?'\\':slope<-.45?'/':'|';
-put(stem(s),s,bar,1);put(stem(s)+1,s,bar,0)}
-f[5].forEach(function(l){leaf(stem(l[0])+(l[1]>0?2:-1),l[0],l[1],l[2])})});
-flowers.forEach(function(f,id){
-for(var py=Math.floor(f[1]-f[2]);py<=f[1]+f[2];py++)for(var px=Math.floor(f[0]-f[2]*R);px<=f[0]+f[2]*R;px++){
-var dx=(px-f[0])/R,dy=py-f[1],d=Math.sqrt(dx*dx+dy*dy)/f[2];
-var petal=Math.abs(Math.cos(Math.atan2(dy,dx)*f[3]/2+f[6])),edge=.5+.5*Math.pow(petal,.6),q=d/edge;
-if(d<.13)put(px,py,'@',5);
-else if(d<.26){put(px,py,glyph('o*',px,py),6);head[py][px]=id}
-else if(d<=edge){
-/* a gap between petals keeps each one readable */
-if(petal<.3&&d>.36){put(px,py,' ',0);continue}
-put(px,py,q>.84?glyph('@#',px,py):q>.66?glyph('%#',px,py):q>.45?glyph('x%',px,py):'x',q>.84?10:q>.66?9:q>.45?8:7);
-head[py][px]=id}}});
-/* grass along the ground, then loose pollen in the air */
-for(x=1;x<W-1;x++){
-if((x*5)%7<4&&T[H-1][x]===' ')put(x,H-1,glyph(':+.+',x,1),x%3?1:2);
-if((x*11)%13<2&&T[H-2][x]===' ')put(x,H-2,x%2?'|':"'",2)}
-for(x=3;x<W;x+=11){y=(x*17)%(H-8);if(T[y][x]===' ')put(x,y,x%2?'.':'+',4)}
-return{W:W,H:H,T:T.map(function(r){return r.join('')}),C:C.map(function(r){return r.join('')}),head:head,stand:true}}
-/* adds what the animation needs: S marks loose specks that twinkle, head and hue give
-   every flower one colour, and flowers lists the real ones (not single specks) */
-function scene(d){
-var T=d.T,C=d.C,W=d.W,H=d.H,S=[],head=d.head||[],cells=[],x,y;
-function on(yy,xx){return yy>=0&&yy<H&&xx>=0&&xx<W&&T[yy].charAt(xx)!==' '}
-function petal(yy,xx){var n=parseInt(C[yy].charAt(xx),36);return on(yy,xx)&&n>=6&&n<=10}
-for(y=0;y<H;y++){S[y]=[];if(!d.head)head[y]=[];for(x=0;x<W;x++){
-var ch=T[y].charAt(x),k=C[y].charAt(x);
-S[y][x]=('.:+'.indexOf(ch)>-1&&(k==='6'||k==='7'||k==='4')&&!on(y-1,x)&&!on(y+1,x)&&!on(y,x-1)&&!on(y,x+1))}}
-for(x=0;x<W;x++)for(y=0;y<H;y++){
-if(d.head){var own=head[y][x];if(own!==undefined)(cells[own]=cells[own]||[]).push([x,y]);continue}
-/* the wide drawing has no flower list, so touching petal cells are grouped into one flower */
-if(!petal(y,x)||head[y][x]!==undefined)continue;
-var id=cells.length,q=[[y,x]];cells.push([]);head[y][x]=id;
-while(q.length){var c=q.pop();cells[id].push([c[1],c[0]]);
-for(var dy=-1;dy<=1;dy++)for(var dx=-2;dx<=2;dx++){var ny=c[0]+dy,nx=c[1]+dx;
-if(ny>=0&&ny<H&&nx>=0&&nx<W&&head[ny][nx]===undefined&&petal(ny,nx)){head[ny][nx]=id;q.push([ny,nx])}}}}
-d.S=S;d.head=head;d.cells=cells;d.turn=[];
-d.hue=cells.map(function(c,i){return i%4});
-d.mid=cells.map(function(c){var sx=0,sy=0;c.forEach(function(p){sx+=p[0];sy+=p[1]});return[sx/c.length,sy/c.length]});
-d.flowers=cells.map(function(c,i){return i}).filter(function(i){return cells[i].length>12});
-d.reach=d.stand?W*1.1:90;d.speed=d.stand?W*.5:45;
-return d}
-var narrow=matchMedia('(max-width:451px)'),phone=matchMedia('(max-width:639px)'),scenes={};
-function choose(){
-var key=narrow.matches?'three':phone.matches?'five':'wide';
-if(!scenes[key])scenes[key]=scene(
-key==='three'?bouquet(65,28,[[10,10,5.2,6,18,[[18.5,-1,11],[22,1,9]],0],[32,7,6.2,8,32,[[17,1,11],[20.5,-1,11]],0],[54,11,5.2,5,45,[[19,1,11],[22.5,-1,8]],.8]]):
-key==='five'?bouquet(109,28,[[10,11,5,6,19,[[18.5,-1,11],[22,1,10]],0],[31,7,6,8,34,[[16,-1,11],[19.5,1,11]],0],[54,11,5.4,5,54,[[19,1,11],[22,-1,11]],.8],[76,7,6,8,73,[[16,1,11],[19.5,-1,11]],0],[98,11,5,6,89,[[18.5,1,9],[22,-1,10]],0]]):
-{W:W,H:H,T:T,C:C});
-settle();hover=null;now=scenes[key];
-el.parentNode.style.setProperty('--cols',now.W)}
-var now,waves=[],hover=null,time=0,last=0,raf=0,seen=false;
-/* finish every ripple at once, so flowers waiting for one show their new colour */
-function settle(){waves.forEach(function(w){w.r=1e9});waves=[]}
-function moving(){return !mq.matches}
-/* rows are about 1.6 times taller than columns are wide */
-function dist(ax,ay,bx,by){var dx=ax-bx,dy=(ay-by)*1.6;return Math.sqrt(dx*dx+dy*dy)}
-function frame(t){
-var still=mq.matches,out='',g=now,W=g.W,H=g.H;
-for(var y=0;y<H;y++){
-/* standing flowers bend from the ground up; the wide garland drifts in a wave */
-var row='',cur=-1,bend=g.stand&&!still?Math.round(1.2*(1-y/H)*Math.sin(t*1.1+y*.06)):0;
-for(var x=0;x<W;x++){
-var xs=x-bend,ys=still||g.stand?y:y-Math.round(1.25*Math.sin(x*0.055-t*1.5)),ch=' ',k=-1;
-if(ys>=0&&ys<H&&xs>=0&&xs<W&&g.T[ys].charAt(xs)!==' '){
-ch=g.T[ys].charAt(xs);k=parseInt(g.C[ys].charAt(xs),36);
-var p=(xs*12.9898+ys*78.233)%6.283;
-if(!still&&g.S[ys][xs]&&Math.sin(t*2+p)<-0.35){ch=' ';k=-1}
-else{
-if(!still&&k===6&&(ch==='o'||ch==='*'))ch=Math.floor(t*1.6+p)%2===0?'o':'*';
-if(k>=6&&k<=10){
-/* each petal keeps its old colour until the ripple reaches it */
-var h=g.head[ys][xs],turn=g.turn[h],late=turn&&dist(x,y,turn.wave.x,turn.wave.y)>turn.wave.r;
-k=FAM[late?turn.from:g.hue[h]]+k-6}}}
-if(!still){
-if(hover&&k>=0&&k<6&&dist(x,y,hover[0],hover[1])<7){k=FAM[Math.abs(1+Math.floor(hover[0]/25))%4]+(x+y)%3+1;ch=(x+y)%2?'*':'o'}
-for(var i=0;i<waves.length;i++){
-/* a bright front that thins as it spreads, then a paler echo through the leaves */
-var w=waves[i],d=dist(x,y,w.x,w.y),gap=Math.abs(d-w.r),band=.8+2.6*(1-w.r/g.reach);
-if(gap<band){
-if(k>=0){if(k<5)ch=gap<1?'*':ch;k=FAM[w.fam]+Math.min(3,Math.floor(gap))}
-else if((x*7+y*13)%5===0){k=FAM[w.fam]+2;ch=w.r<g.reach/2?'+':'.'}}
-else if(k>=0&&k<5&&Math.abs(d-w.r+9)<1.5)k=4}}
-if(k!==cur){if(cur>=0)row+='</i>';if(k>=0)row+='<i class="'+CL[k]+'">';cur=k}
-row+=ch}
-if(cur>=0)row+='</i>';
-out+=row+(y<H-1?'\n':'')}
-return out}
-function render(){el.innerHTML=frame(time)}
-/* about 10 redraws a second at rest, about 30 while a ripple is moving */
-function draw(stamp){
-if(stamp-last>(waves.length?30:100)){time+=Math.min(stamp-last,200)/1000;last=stamp;
-waves=waves.filter(function(w){w.r=(time-w.t)*now.speed;if(w.r<now.reach)return true;w.r=1e9;return false});render()}
-raf=requestAnimationFrame(draw)}
-function sync(){
-var run=seen&&moving();
-if(run&&!raf){last=performance.now();raf=requestAnimationFrame(draw)}
-if(!run&&raf){cancelAnimationFrame(raf);raf=0}
-if(!moving()){settle();hover=null}
-render()}
-/* the ripple starts at one flower and moves every flower it reaches on to its next colour.
-   With reduced motion the new colours show at once. */
-function bloom(h){
-var g=now,x=g.mid[h][0],y=g.mid[h][1],wave={x:x,y:y,t:time,r:0,fam:(g.hue[h]+1)%4};
-g.mid.forEach(function(m,j){
-if(dist(m[0],m[1],x,y)>=g.reach)return;
-g.turn[j]=moving()?{from:g.hue[j],wave:wave}:null;
-g.hue[j]=(g.hue[j]+1)%4});
-if(moving())waves.push(wave);
-render()}
-function cell(e){var r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width*now.W,(e.clientY-r.top)/r.height*now.H]}
-var garden=el.closest('.garden'),box=garden.querySelector('.garland');
-box.addEventListener('click',function(e){
-var at=cell(e),best=-1,bd=1e9;
-now.flowers.forEach(function(h){now.cells[h].forEach(function(c){var d=dist(c[0],c[1],at[0],at[1]);if(d<bd){bd=d;best=h}})});
-if(best>-1)bloom(best)});
-[narrow,phone].forEach(function(q){q.addEventListener('change',function(){choose();render()})});
-choose();
-box.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&moving())hover=cell(e)});
-box.addEventListener('pointerleave',function(){hover=null});
-if(mq.addEventListener)mq.addEventListener('change',sync);
-garden.setAttribute('data-live','');
-if('IntersectionObserver' in window){
-new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;sync()}).observe(box)}
-else seen=true;
-sync();
-})();
-</script>
+<!-- Apps: these need JavaScript, so they stay hidden without it. -->
+<section class="win app" id="player" data-title="Music" aria-labelledby="t-player" tabindex="-1" style="--w:290px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close player"></button><h2 class="ttl" id="t-player">player</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll player up or down"></button></div>
+<div class="fold"><div class="body">
+<div class="track"><img src="images/music-sophia-stel.jpg" alt="" width="86" height="86"><div><div aria-live="polite"><p class="song">The Greatest Album of All Time</p><p class="by">Sophia Stel, 5/5</p></div><div class="btns"><button type="button" class="btn" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div></div></div>
+</div></div>
+</section>
+<section class="win app" id="terminal" data-title="Terminal" aria-labelledby="t-terminal" tabindex="-1" style="--w:360px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close terminal"></button><h2 class="ttl" id="t-terminal">terminal</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll terminal up or down"></button></div>
+<div class="fold"><div class="body">
+<div class="log" aria-live="polite"></div>
+<label class="prompt">irzi&gt;<input type="text" placeholder="type help" aria-label="Terminal command" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+</div></div>
+</section>
+<section class="win app" id="titration" data-title="Titration" aria-labelledby="t-titration" tabindex="-1" style="--w:470px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close titration"></button><h2 class="ttl" id="t-titration">titration</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll titration up or down"></button></div>
+<div class="fold"><div class="body">
+<div class="bench">
+<svg width="150" height="300" viewBox="0 0 150 300" role="img" aria-label="Burette above a flask"><path d="M20 6v288M8 294h100M20 40h50" stroke="#111" stroke-width="3" fill="none"/><rect id="lab-level" x="66" y="20" width="18" height="134" fill="#BFE6F0"/><path d="M66 8v140l6 12v14h6v-14l6-12V8" fill="none" stroke="#111" stroke-width="2.5"/><path d="M66 20h7M66 45h7M66 70h7M66 95h7M66 120h7M66 145h7" stroke="#111" stroke-width="1.5"/><path d="M62 164h26" stroke="#111" stroke-width="5"/><circle id="lab-drop" cx="75" cy="180" r="3.5" fill="#6FC6DC"/><path id="lab-flask" d="M52 262L34 284a5 5 0 004 8h74a5 5 0 004-8L98 262z" fill="#EAF6F8"/><path d="M64 212h22M67 212v26L34 284a5 5 0 004 8h74a5 5 0 004-8L83 238v-26" fill="none" stroke="#111" stroke-width="2.5"/></svg>
+<div class="notes"><p>Find the endpoint. Stop at the <b>first faint pink</b> that stays.</p><p class="vol"><span id="lab-vol">0.00</span> mL</p><p class="msg" id="lab-msg" aria-live="polite">The flask is clear.</p>
+<div class="btns"><button type="button" class="btn" data-pour="1">1 mL</button><button type="button" class="btn" data-pour="0.1">0.1 mL</button><button type="button" class="btn" data-pour="0.05">1 drop</button></div>
+<div class="btns"><button type="button" class="btn dark" data-act="judge">Record result</button><button type="button" class="btn" data-act="fresh">New sample</button></div>
+<p class="best" id="lab-best">No result yet.</p></div>
+</div>
+</div></div>
+</section>
+<section class="win app" id="radio" data-title="Terrace radio" aria-labelledby="t-radio" tabindex="-1" style="--w:310px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close terrace radio"></button><h2 class="ttl" id="t-radio">terrace radio</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll terrace radio up or down"></button></div>
+<div class="fold"><div class="body">
+<canvas id="bars" width="540" height="140" aria-hidden="true"></canvas>
+<p class="about-radio">Slow chords and rain, made live by this page. It never plays the same way twice.</p>
+<div class="btns"><button type="button" class="btn" data-act="play">Play</button><button type="button" class="btn" data-act="rain" data-label="rain">Add rain</button></div>
+<label class="volume">Volume<input type="range" id="vol" min="0" max="100" value="60"></label>
+</div></div>
+</section>
+<section class="win app" id="display" data-title="Display" aria-labelledby="t-display" tabindex="-1" style="--w:330px">
+<div class="bar"><button type="button" class="x" data-close aria-label="Close display"></button><h2 class="ttl" id="t-display">display</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll display up or down"></button></div>
+<div class="fold"><div class="body">
+<p>Wallpaper</p>
+<div class="walls"><button type="button" class="wall-0" data-wall="0" aria-label="Dots" aria-pressed="false"></button><button type="button" class="wall-1" data-wall="1" aria-label="Bondi" aria-pressed="false"></button><button type="button" class="wall-2" data-wall="2" aria-label="Lab notebook" aria-pressed="false"></button><button type="button" class="wall-3" data-wall="3" aria-label="Mountains" aria-pressed="false"></button></div>
+<button type="button" class="sw" role="switch" aria-checked="false" data-act="night" data-switch="night"><span>Night</span><span class="tog"><i></i></span></button>
+<button type="button" class="sw" role="switch" aria-checked="false" data-act="rain" data-switch="rain"><span>Rain</span><span class="tog"><i></i></span></button>
+<button type="button" class="sw" role="switch" aria-checked="false" data-act="crt" data-switch="crt"><span>Old screen lines</span><span class="tog"><i></i></span></button>
+<button type="button" class="sw" role="switch" aria-checked="false" data-act="sfx" data-switch="sfx"><span>Click sounds</span><span class="tog"><i></i></span></button>
+</div></div>
+</section>
+</main>
+<div class="toast" role="status" id="toast"></div>
+<div id="find" hidden>
+<div class="scrim" data-act="unfind"></div>
+<div class="finder" role="dialog" aria-modal="true" aria-label="Search"><input type="text" id="q" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="hits" aria-label="Search" placeholder="Search pages, films, books, commands" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="found"><div id="hits" role="listbox" aria-label="Results"></div><p id="nohits" role="status"></p></div></div>
+</div>
+<div class="boot" id="boot" aria-hidden="true">
+<svg width="90" height="90" viewBox="0 0 90 90" fill="none" stroke="#111" stroke-width="4"><rect x="12" y="6" width="66" height="78" rx="8"/><rect x="22" y="16" width="46" height="36" rx="3"/><path d="M35 28v5M55 28v5M36 40q9 8 18 0M50 68h18"/></svg>
+<span>welcome to irzi</span>
+<div class="loader"><i></i></div>
+</div>
+<div class="crt" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+</div>
 </body>
 </html>

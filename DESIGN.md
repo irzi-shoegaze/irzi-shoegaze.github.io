@@ -2,55 +2,51 @@
 
 Situs pribadi Irzi: tulisan, proyek, hal yang disukai, dan rekomendasi. Dibaca orang yang ingin mengenal Irzi, di HP dan desktop.
 
-Reading this as: situs pribadi untuk pengunjung yang ingin mengenal Irzi, dengan gaya taman dan langit digital dari karakter teks dan piksel, dial ENERGY 2 / RHYTHM 2 / MOTION 2.
+Reading this as: situs pribadi untuk pengunjung yang ingin mengenal Irzi, berupa komputer retro tembus pandang di meja teras setelah hujan. Layarnya desktop sungguhan, dan semua isi dibuka sebagai jendela.
 
-Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
+Dial: ENERGY 3 / RHYTHM 2 / MOTION 2
 
-- **ENERGY 2:** langit di atas halaman mencolok, sedangkan area baca di bawahnya tenang.
-- **RHYTHM 2:** home memakai kartu dengan lebar berbeda. Halaman section memakai satu kolom dengan isi yang berbeda: daftar, kartu, tab, atau tulisan.
-- **MOTION 2:** langit dan garland bergerak pelan, dan kontrol punya transisi pendek. Tidak ada efek scroll.
+- **ENERGY 3:** adegan teras dan komputernya mencolok, sedangkan isi jendela tenang dan mudah dibaca.
+- **RHYTHM 2:** semua jendela memakai bingkai yang sama. Lebar dan isinya mengikuti kebutuhan: daftar, tulisan, tab, atau aplikasi.
+- **MOTION 2:** uap kopi, hujan, dan jendela yang muncul. Tidak ada efek scroll.
 
 ## Ciri khas
 
-Langit piksel di atas dan garland ASCII di footer. Keduanya tersusun dari unit kecil dan berubah warna mengikuti day, sunset, dan night. Di HP, garland diganti bunga berdiri supaya kelopak, batang, dan daunnya tetap utuh.
+Komputer biru tembus pandang dengan desktop di dalamnya. Benda di mejanya juga berfungsi, jadi orang yang mencoba-coba selalu menemukan sesuatu.
 
-Tanda khasnya kurung siku ASCII, misalnya `[recs]`. Tanda ini muncul di menu dock yang aktif, dan saat dock atau tombol tema disorot atau ditekan.
+Karakternya santai, teliti, dan sedikit jahil. Titrasi, burette, dan "QC report" datang dari pekerjaan Irzi di quality control kimia.
 
-Karakternya botanis, teliti, dan sedikit jahil, seperti taman malam yang dicetak dengan mesin ketik.
+## Berkas
+
+- `index.html`: semua isi sebagai HTML biasa. Tanpa JavaScript, isinya tampil sebagai satu kolom.
+- `style.css`: tampilan. `script.js`: jendela, alamat, suara, dan permainan. Tanpa framework dan tanpa build step.
+- Musik, film, buku, barang, dan serial ditulis sekali di `index.html`. Pencarian dan pemutar musik membaca daftar itu.
+- `fonts/`: VT323 dan IBM Plex Sans, disimpan di repo beserta lisensinya.
+
+## Ukuran
+
+- Adegan digambar di koordinat 1920x1120, lalu diperkecil dengan `--k`. Layar komputer mulai di 599.7, 114.4 dengan skala 0.9007, dan ukurannya 800x560.
+- `--k` mengikuti tinggi jendela browser, dari 0.86 sampai 1.25. Batas bawah di sumber desain 0.7, tapi teksnya jadi sekitar 9 px di laptop 1366x768. Dengan 0.86, teks 15 px tampil sekitar 11.6 px. Akibatnya halaman bisa digulir sedikit dan tepi meja terpotong.
+- Sampai 900 px: desktop tampil penuh tanpa komputer. Sampai 700 px: jendela selebar layar dan ikon di baris bawah.
 
 ## Keputusan dan alasannya
 
-- **Font monospace:** garland tersusun dari karakter, jadi teks dan gambar memakai jenis huruf yang sama. Font diambil dari sistem, jadi tidak perlu diunduh.
-- **Warna:** hijau untuk teks, link, dan latar karena temanya taman. Hijau pada link juga jadi satu-satunya aksen. Warna langit (biru atau pink) hanya dekorasi. Warna bunga hanya dipakai di garland.
-- **Tiga tema:** day, sunset, dan night mengikuti jam pengunjung dan bisa dipilih sendiri, karena langit adalah gagasan utama situs ini.
-- **Dither field:** menjadi gradasi dua warna di belakang pemandangan ASCII. Pola kotaknya senada dengan garland. Langit memudar ke warna halaman sebelum teks isi, jadi teks tetap mudah dibaca.
-- **Pemandangan langit:** tiap tema punya isi sendiri supaya pergantian waktu terasa. Day berisi matahari, awan, dan burung. Sunset berisi matahari yang terbenam di balik bukit, awan senja, dan kawanan burung. Night berisi bulan, bintang, bintang jatuh, awan gelap, dan kelelawar. Semuanya digambar dari karakter di kotak yang sama, jadi satu gaya dengan garland.
-- **Mengikuti waktu:** matahari dan bulan bergerak sesuai jam pengunjung. Bulan menampilkan perkiraan fase malam ini. Kalau tema dipilih di luar jamnya, posisinya tetap. Sabit paling tipis dibatasi supaya bulan selalu terlihat.
-- **Fokus:** foto dan nama di home, dan judul halaman di section lain.
-- **Jarak:** langit memisahkan navigasi dari isi. Jarak di dalam isi umumnya 8, 12, 16, 20, 24, atau 32 px.
-- **Radius:** 4 px untuk kontrol kecil, 8 px untuk gambar dan kartu proyek, 16-18 px untuk kartu home dan dock. Tidak ada bentuk pil.
-- **Bayangan dan blur:** hanya dock yang memakai bayangan besar, karena posisinya di atas langit. Blur tidak dipakai karena berat di atas langit yang bergerak, dan dock sudah hampir solid. Pilihan tema memakai bayangan tipis untuk menandai pilihan aktif.
-- **Ikon:** Reicon gaya Filled, satu ikon untuk tiap tujuan di dock. Nama menu selalu terlihat.
-- **Titik status:** hanya untuk kegiatan yang sedang berjalan, tanpa denyut.
-- **Bento di home:** dipilih pemilik situs. Lebar kartu mengikuti isi. Recommendations selebar halaman karena berisi lima gambar, dan Elsewhere selebar halaman untuk sebaris link. Kartu teks pendek memakai sepertiga lebar supaya tidak menyisakan banyak ruang kosong. Di HP, semua kartu jadi satu kolom.
-- **Skills:** teks biasa, karena isinya daftar kemampuan dan bukan status.
-- **Rating:** hanya angka, karena nilainya berdekatan dan lebih jelas dibaca daripada bar.
-- **Link:** garis bawah menebal saat disorot, dan warnanya berubah saat ditekan. Di dock, latar tipis dan kurung siku muncul saat disorot, dan ikon mengecil saat ditekan. Link bergambar juga memakai garis bawah pada namanya.
-- **Gambar di Recs:** 1:1 untuk Music dan Stuff, 2:3 untuk Films, Books, dan Shows. Placeholder memakai bingkai yang sama. Gambar mengisi bingkai. Kalau bagian penting terpotong, pakai `class="fit"` supaya gambar tampil utuh di bingkai yang sama.
-- **Collage kategori di Home:** disusun seperti *contact sheet*, dengan satu gambar persegi besar di atas dua gambar kecil. Susunan ini pas membentuk bingkai 2:3, jadi semua kartu sama besar. Garis pemisahnya memakai `--line`. Kalau ada gambar keempat, baris bawah jadi tiga kolom. Semua gambar memenuhi kotaknya. Bagian yang terlihat diatur dengan `object-position`, dan `--z` dipakai kalau perlu zoom. Kalau gambar gagal dimuat, muncul simbol dalam kurung siku, misalnya `[◎]`. Saat disorot, difokus, atau ditekan, gambar besar bergeser ke atas, gambar kecil bergeser ke samping, dan bingkai warna tema muncul.
-- **Warna bunga:** tiap tema punya empat kelompok warna. Day: biru, kuning, ungu, dan merah muda. Sunset: pink, oranye, ungu, dan koral. Night: biru, emas pucat, ungu, dan merah muda.
-- **Panah `->` di Works:** hanya di kartu proyek, karena kartunya membuka situs lain. Seluruh kartu bisa diklik.
+- **Font:** VT323 untuk judul jendela, menu, dan label, karena bentuknya seperti layar lama. IBM Plex Sans untuk teks isi supaya nyaman dibaca.
+- **Warna:** kertas `#FBFBF6`, tinta `#111`, dan biru `#0095B6` dari badan komputer. Oranye `#FF8A00` hanya untuk fokus keyboard. Warna ikon hanya membedakan ikon.
+- **Garis dan radius:** garis 2 px di semua kontrol. Radius 6 px untuk tombol, 8 px untuk jendela, 10 px untuk pencarian.
+- **Bayangan:** keras tanpa blur, seperti antarmuka lama.
+- **Jendela aktif:** judulnya bergaris. Jendela lain polos dengan judul abu-abu.
+- **Menu atas:** hanya irzi, Blog, Recs, Search, Full screen, dan jam. Rain, Night, dan Clean up sengaja tidak ada di sana. Fungsinya ada di benda meja, pencarian, terminal, jendela display, dan bin.
+- **Malam:** mulai pukul 18.00 sampai 06.00 menurut jam pengunjung, dan bisa diganti lewat lampu gantung.
+- **Suara:** mati sampai pengunjung mengklik sesuatu.
+- **Kredit gambar:** di bagian bawah jendela recommendations. Foto Switch OLED (CC BY 4.0) dan Seiko 5 (CC BY-SA 2.0) wajib dikreditkan, jadi jangan dihapus.
+- **Alamat:** tiap jendela punya alamat `#`. Tombol Back mengembalikan susunan jendela sebelumnya. Link lama tetap berfungsi.
+- **Benda di meja yang terpotong:** disembunyikan dari keyboard kalau hampir seluruhnya di luar layar. Labelnya digeser supaya tetap terbaca.
+- **localStorage:** menyimpan wallpaper, garis layar, dan skor terbaik titrasi di kunci `irzi-os`. Situs tetap jalan kalau diblokir.
 
 ## Gerakan
 
-Semua transisi gerak memakai kurva `--ease` tanpa pantulan, kecuali respons ikon dock yang lebih cepat dan tetap tanpa pantulan.
-
-- **Langit dan garland:** memberi suasana. Tombol jeda dihapus atas permintaan pemilik situs. Animasi tetap berhenti kalau reduced motion aktif.
-- **Interaksi langit:** kejutan kecil untuk orang yang mencoba-coba. Klik atau tap awan memunculkan hujan, kelopak, atau serbuk bintang. Matahari memancarkan sinar, dan bulan berganti fase. Burung kabur saat diklik. Langit kosong melepas burung, lampion, atau bintang jatuh. Mouse juga mendorong awan, mengusir burung, dan menyambung bintang jadi rasi. Menggulir atau menyeret tidak memicu apa pun.
-- **Riak bunga:** muncul saat bunga diklik atau ditap. Riak menyebar ke bunga di sekitarnya, dan tiap bunga berganti warna saat dilewati.
-- **Pergantian halaman dan tab:** judul muncul dulu, lalu isinya berurutan dengan jeda 50 ms. Gerakannya hanya memudar dan naik 8 px.
-- **Kartu Recs:** gambar membesar 5% di dalam bingkai, lalu bingkai warna tema dan warna judul menandai kartunya. Di layar sentuh, efek ini muncul saat ditap. Zoom ini diminta pemilik situs.
-- **Music:** piringan masuk, berputar dua kali, lalu berhenti.
-- **Works:** garis atas dan panah bergerak untuk menunjukkan bahwa kartu bisa dibuka. Panah ini diminta pemilik situs.
-- **Dock, tema, dan tab:** ikon dock membesar sedikit di dekat mouse, dan penanda tema serta tab bergeser ke pilihan baru.
-- **Reduced motion:** tidak ada yang bergerak. Warna, bingkai, garis, dan kurung siku tetap merespons, dan warna bunga langsung berganti. Klik di langit hanya mengubah gambar diam, misalnya menambah burung, lampion, atau bintang.
+- **Layar awal:** "welcome to irzi" selama 1,5 detik.
+- **Jendela:** muncul dalam 0,16 detik.
+- **Adegan:** uap kopi, kedip "press start", hujan di luar komputer, dan pergantian siang ke malam selama 1,2 detik.
+- **Reduced motion:** layar awal dilewati, hujan jadi gambar diam, dan animasi lain berhenti. Semua fungsi tetap ada.
