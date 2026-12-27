@@ -26,7 +26,7 @@ Karakternya santai, teliti, dan sedikit jahil. Titrasi, burette, dan "QC report"
 ## Ukuran
 
 - Adegan digambar di koordinat 1920x1120, lalu diperkecil dengan `--k`. Layar komputer mulai di 599.7, 114.4 dengan skala 0.9007, dan ukurannya 800x560.
-- `--k` mengikuti tinggi jendela browser, dari 0.86 sampai 1.25. Batas bawah di sumber desain 0.7, tapi teksnya jadi sekitar 9 px di laptop 1366x768. Dengan 0.86, teks 15 px tampil sekitar 11.6 px. Akibatnya halaman bisa digulir sedikit dan tepi meja terpotong.
+- Halaman tidak bisa digulir. Adegan selalu memenuhi jendela browser, dan bagian bawah meja terpotong kalau tidak muat. `--k` mengikuti tinggi atau lebar jendela, mana yang lebih besar, dengan batas bawah 0.86 supaya teks 15 px tampil minimal sekitar 11.6 px. Di jendela yang sangat pendek, `--k` mengecil lagi supaya layar komputernya tetap terlihat utuh, dan sisi kiri kanannya diisi gambar buram.
 - Sampai 900 px: desktop tampil penuh tanpa komputer. Sampai 700 px: jendela selebar layar dan ikon di baris bawah.
 
 ## Keputusan dan alasannya

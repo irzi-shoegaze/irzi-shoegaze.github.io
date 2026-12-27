@@ -5,6 +5,7 @@
 :root{--k:.86;--paper:#FBFBF6;--ink:#111;--dim:#55554f;--pixel:VT323,monospace;
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.js{overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:#5B4238;color:var(--ink);font-family:"IBM Plex Sans",sans-serif}
 h1,h2,h3,h4,p,ul,figure,blockquote{margin:0}
 h1,h2,h3,h4{font-weight:600}
@@ -21,7 +22,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.body:focus-visible,.wi
 .gap{margin-top:10px}
 
 /* Scene: drawn at 1920x1120, then scaled by --k (set in script.js) */
-.scene{position:relative;height:calc(1120px*var(--k));min-height:100vh;overflow:hidden;overflow:clip;background:#5B4238}
+.scene{position:relative;height:100vh;height:100dvh;overflow:hidden;overflow:clip;background:#5B4238}
 .night .scene{background:#1A1626}
 .haze{position:absolute;top:0;left:-2%;width:104%;height:100%;filter:blur(18px)}
 .stage{position:absolute;top:0;left:50%;margin-left:-960px;width:1920px;height:1120px;transform:scale(var(--k));transform-origin:50% 0}
@@ -207,8 +208,7 @@ a:hover{color:#2743D6}
 }
 
 /* Full screen: the desktop without the computer */
-.full{--top:var(--st);--right:var(--sr);--left:var(--sl);overflow:hidden;overscroll-behavior:none}
-.full .scene{height:100vh;height:100dvh;min-height:0}
+.full{--top:var(--st);--right:var(--sr);--left:var(--sl)}
 .full .under{display:none}
 .full .stage,.full .monitor{transform:none}
 .full .screen{position:fixed;inset:0 0 auto;z-index:100;height:100vh;height:100dvh;border-radius:0}

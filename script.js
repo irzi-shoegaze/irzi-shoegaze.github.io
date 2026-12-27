@@ -24,8 +24,9 @@ const HELP = ['about blog likes recs works skills now links', 'lab radio music d
 const ALIAS = { 'bangunlah-sebab-diam-itu-ada-harganya': 'blog', atheras: 'works', laptops: 'works' };
 
 const SCREEN_SCALE = 0.9007;
-// Below 0.86 the 15px window text drops under about 11.5px, so short windows scroll a little instead.
-const MIN_SCALE = 0.86, MAX_SCALE = 1.25;
+// The page never scrolls. The scene covers the browser window and the bottom of the table is cropped when needed.
+// Below 0.86 the 15px window text drops under about 11.5px. COMPUTER is the height that must always stay visible.
+const MIN_SCALE = 0.86, COMPUTER = 740;
 
 /* ---------- State ---------- */
 
@@ -169,13 +170,14 @@ window.addEventListener('popstate', (e) => {
 /* ---------- Layout ---------- */
 
 function fit() {
-  state.k = Math.max(MIN_SCALE, Math.min(MAX_SCALE, window.innerHeight / 1120));
+  const width = root.clientWidth, height = window.innerHeight;
+  state.k = Math.min(height / COMPUTER, Math.max(height / 1120, width / 1920, MIN_SCALE));
   root.style.setProperty('--k', state.k);
   // Part of the 1920px scene that is on the page
-  const half = root.clientWidth / state.k / 2, from = Math.max(0, 960 - half), to = Math.min(1920, 960 + half);
+  const half = width / state.k / 2, bottom = height / state.k, from = Math.max(0, 960 - half), to = Math.min(1920, 960 + half);
   $$('.hot').forEach((h) => {
-    const x = parseFloat(h.style.left), w = parseFloat(h.style.width), a = Math.max(x, from), b = Math.min(x + w, to);
-    h.style.visibility = b - a < Math.min(w, 120) * 0.5 ? 'hidden' : '';
+    const x = parseFloat(h.style.left), w = parseFloat(h.style.width), y = parseFloat(h.style.top), tall = parseFloat(h.style.height), a = Math.max(x, from), b = Math.min(x + w, to);
+    h.style.visibility = b - a < Math.min(w, 120) * 0.5 || bottom - y < Math.min(tall, 120) * 0.5 ? 'hidden' : '';
     const label = h.firstElementChild.offsetWidth / 2 + 8;
     h.style.setProperty('--lx', Math.max(from + label, Math.min(to - label, x + w / 2)) - x + 'px');
   });
