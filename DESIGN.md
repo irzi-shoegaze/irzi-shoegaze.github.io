@@ -36,7 +36,7 @@ Karakternya santai, teliti, dan sedikit jahil. Titrasi, burette, dan "QC report"
 - **Garis dan radius:** garis 2 px di semua kontrol. Radius 6 px untuk tombol, 8 px untuk jendela, 10 px untuk pencarian.
 - **Bayangan:** keras tanpa blur, seperti antarmuka lama.
 - **Jendela aktif:** judulnya bergaris. Jendela lain polos dengan judul abu-abu.
-- **Menu atas:** hanya irzi, Blog, Recs, Search, Full screen, dan jam. Rain, Night, dan Clean up sengaja tidak ada di sana. Fungsinya ada di benda meja, pencarian, terminal, jendela display, dan bin.
+- **Menu atas:** hanya irzi, Blog, Recs, Search, Full screen, dan jam. Rain, Night, dan Clean up sengaja tidak ada di sana. Fungsinya ada di benda meja, pencarian, terminal, jendela display, dan ikon clean up di desktop.
 - **Malam:** mulai pukul 18.00 sampai 06.00 menurut jam pengunjung, dan bisa diganti lewat lampu gantung.
 - **Suara:** mati sampai pengunjung mengklik sesuatu.
 - **Kredit gambar:** di bagian bawah jendela recommendations. Foto Switch OLED (CC BY 4.0) dan Seiko 5 (CC BY-SA 2.0) wajib dikreditkan, jadi jangan dihapus.

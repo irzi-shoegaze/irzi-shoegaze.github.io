@@ -87,7 +87,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.body:focus-visible,.wi
 .icons{position:absolute;right:calc(6px + var(--right,0px));top:calc(42px + var(--top,0px));display:flex;flex-direction:column}
 .icon{width:76px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--pixel);font-size:18px;padding:4px}
 .icon svg{overflow:visible}
-.icon span{background:var(--paper);padding:0 4px}
+.icon span{background:var(--paper);padding:0 4px;white-space:nowrap}
 
 /* Windows */
 .desk{position:absolute;inset:var(--top,0px) var(--right,0px) 0 var(--left,0px);z-index:1;pointer-events:none}
@@ -226,6 +226,7 @@ a:hover{color:#2743D6}
 #clock{margin-left:auto}
 .icons{left:0;right:0;top:auto;bottom:0;flex-direction:row;justify-content:space-around;background:var(--paper);border-top:2px solid var(--ink);padding:4px 0 calc(8px + var(--sb));z-index:55}
 .icon{width:auto;flex:1 1 0;min-width:0;padding:4px 0;font-size:16px}
+.icon span{padding:0 1px}
 .full .body,.full #blog .body,.full #titration .body{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px - var(--st) - var(--sb))}
 .win .btn{min-height:44px}
 .row{min-height:40px;align-items:center}
@@ -234,7 +235,7 @@ a:hover{color:#2743D6}
 .prompt input{font-size:16px}
 }
 
-@media (max-width:360px){.icon{font-size:14px}}
+@media (max-width:360px){.icon{font-size:13px}}
 
 @keyframes load{from{width:8%}to{width:100%}}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
