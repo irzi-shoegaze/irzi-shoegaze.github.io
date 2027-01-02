@@ -1,40 +1,45 @@
-Taruh gambar di folder ini.
+Taruh gambar di folder ini. Nama file dipakai apa adanya, termasuk huruf besar dan kecil.
 
-Foto profil (bulat di bagian atas): pfp.jpg
-  Saran: persegi, sekitar 400 x 400 px. Foto yang tidak persegi akan dipotong otomatis di tengah.
+Foto profil (di bingkai foto di rak): pfp.jpg
+  Saran: persegi, sekitar 400 x 400 px.
 
-Gambar artikel: nama file = slug artikel + .jpg
+Gambar artikel (di kertas di rak dan di dalam artikel): nama file = slug artikel + .jpg
   Artikel pertama: bangunlah-sebab-diam-itu-ada-harganya.jpg
   Saran: lebar sekitar 1600 px dan ukuran file di bawah 400 KB.
 
+Gambar saat link situs dibagikan: og-shelf.jpg (1200 x 630)
+
 Cover musik (persegi, sekitar 600 x 600 px):
-  music-sophia-stel.jpg
-  music-plus-3.jpg
+  music-body-of-work.jpg
   music-bygdetrapen.jpg
+  music-careless-angels.jpg
+  music-engine-heartbreak.jpg
+  music-hang-in-there.jpg
+  music-inferno.jpg
+  music-peace-war.jpg
+  music-plus-3.jpg
+  music-rumspringa.jpg
+  music-sd-3.jpg
+  music-sophia-stel.jpg
+  music-trojan-horse.jpg
+  music-u.jpg
+  music-west-end-prep.jpg
+  Popstar, eye/spy/skinwalker, dan Rasa&Rasa memakai sampul tulisan, jadi tidak punya file.
 
-Foto barang di bagian Stuff (persegi, sekitar 600 x 600 px):
-  stuff-iem.jpg
-  stuff-switch-oled.jpg
-  stuff-seiko-5.jpg
+Cover buku (potret):
+  book-educated.jpg, book-little-prince.jpg, book-nice-guy.jpg, book-persuasion.jpg
+  The Way of the Superior Man dan Steve Jobs memakai sampul tulisan.
+  Fear and Trembling digambar langsung oleh kode.
 
-Poster film dan cover buku (potret):
-  film-the-platform.jpg, film-la-haine.jpg, film-hamnet.jpg
-  book-little-prince.jpg, book-nice-guy.jpg, book-educated.jpg
-
-Sumber gambar yang diunduh (diperkecil, maksimal lebar 600 px):
-  Cover musik: Deezer
-  Poster film: Wikipedia (gambar non-bebas, hak cipta pemilik masing-masing)
-  Cover buku: Open Library
-  IEM: foto produk Linsoul, https://www.linsoul.com/products/euiu-ui-05
-  Switch OLED: PantheraLeo1359531, CC BY 4.0, Wikimedia Commons
-  Seiko 5: Joe Haupt, CC BY-SA 2.0, Wikimedia Commons
-Kalau gambar diganti, perbarui width, height, alt dan baris kredit di index.html.
-
-Poster serial (potret), sumber TVmaze (https://www.tvmaze.com/):
+Poster film dan serial (potret):
+  film-hamnet.jpg, film-la-haine.jpg, film-the-platform.jpg
   show-breaking-bad.jpg, show-drugs-online.jpg, show-game-of-thrones.jpg
 
-Adegan teras (latar halaman utama):
-  terrace.webp dipakai browser modern, terrace.jpg cadangannya. Ukuran 3200 x 1400,
-  yaitu gambar asli 2400 x 1400 di tengah dengan sambungan 400 px di kiri dan kanan.
-  Kalau diganti, posisi layar dan benda di style.css serta index.html harus ikut disesuaikan.
-  og-terrace.jpg (1200 x 630): gambar yang muncul saat link situs dibagikan.
+Sumber gambar yang diunduh:
+  Cover musik: Deezer dan iTunes
+  Poster film: Wikipedia (gambar non-bebas, hak cipta pemilik masing-masing)
+  Poster serial: TVmaze (https://www.tvmaze.com/)
+  Cover buku: Open Library (https://openlibrary.org/)
+
+Untuk menambah atau mengganti gambar, isi data-img di index.html dengan nama file tanpa .jpg.
+Kalau sumbernya berbeda, perbarui juga baris kredit di index.html dan CREDITS.md.

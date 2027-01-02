@@ -2,291 +2,179 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>irzi</title>
-<meta name="description" content="Irzi’s personal site: writing, projects, things I like and recommendations.">
+<meta name="description" content="Irzi's personal site: music, films, books, writing, projects and gadgets, all on one shelf.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="irzi">
-<meta property="og:description" content="Irzi’s personal site: writing, projects, things I like and recommendations.">
+<meta property="og:description" content="Irzi's personal site: music, films, books, writing, projects and gadgets, all on one shelf.">
 <meta property="og:url" content="https://irzi-shoegaze.github.io/">
-<meta property="og:image" content="https://irzi-shoegaze.github.io/images/og-terrace.jpg">
+<meta property="og:image" content="https://irzi-shoegaze.github.io/images/og-shelf.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A see-through blue computer on a wooden terrace table after the rain">
+<meta property="og:image:alt" content="A red S-shaped shelf with records, books and a laptop in a blue living room, and a black and white cat on its bed">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBFBF6">
+<meta name="theme-color" content="#a8cdec">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className = matchMedia('(max-width: 900px)').matches ? 'js full' : 'js';</script>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer onerror="document.documentElement.className = ''"></script>
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.js">
+<style>
+.load{position:fixed;z-index:1;inset:0;display:grid;place-items:center;margin:0;font-weight:700;font-size:18px}[data-ready] .load,.list .load{display:none}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--bg:#a8cdec;--ink:#1d1013;--sheet:#fdfbf7;--sheetink:#1d1013;--soft:#5d4b4e;--red:#c8201a}
+:root.night{color-scheme:dark;--bg:#151016;--ink:#f6ece6;--sheet:#231a22;--sheetink:#f6ece6;--soft:#c2b0b3;--red:#ff6a5c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Schibsted,"Helvetica Neue",Arial,sans-serif;overflow:hidden;transition:background-color .6s}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+canvas{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.top{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:14px 20px;pointer-events:none}
+.top>*{pointer-events:auto}
+.top h1{margin:0 auto 0 0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.plain{min-height:44px;padding:0 12px;border:0;background:transparent;font-weight:600}
+.plain:hover{text-decoration:underline;text-decoration-thickness:2px}
+.tip{position:fixed;z-index:2;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .15s;text-align:center;line-height:1.25;font-weight:700;white-space:nowrap}
+.tip span{display:block;font-weight:500;font-size:14px;opacity:.8}
+.tip.on{opacity:1}
+.foot{position:fixed;z-index:3;left:20px;right:20px;bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:none}
+.foot>*{pointer-events:auto}.foot p{margin:0;font-weight:600}.foot p,.foot .plain{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:22px;background:var(--sheet);color:var(--sheetink)}.foot .plain{background:#c8201a;color:#fff}.foot .plain[hidden],.foot p:empty{display:none}.foot .plain:hover{background:#a51510;text-decoration:none}
+.sheet{opacity:.999;position:fixed;z-index:4;top:0;right:0;bottom:0;width:min(400px,100vw);overflow:auto;overscroll-behavior:contain;background:var(--sheet);color:var(--sheetink);padding:78px 32px 40px;transform:translateX(102%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}
+.sheet.wide{width:min(620px,100vw)}
+.sheet.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sheet:focus{outline:none}
+.back{position:absolute;top:18px;left:20px}
+.sheet h2{margin:0;font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+.sheet p{margin:0 0 14px}.sheet .by{margin:6px 0 18px;color:var(--soft);font-weight:500}
+.sheet .say{font-size:20px;line-height:1.4}
+.sheet h3{margin:26px 0 6px;font-size:20px;line-height:1.25}
+.sheet img{display:block;max-width:100%;height:auto}
+.sheet ul{margin:0 0 14px;padding:0;list-style:none}.sheet li{padding:6px 0}
+.sheet .note,.sheet .note p{font-size:14px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#c8201a;color:#fff;font-weight:700}
+.go:hover{background:#a51510}
+.read{font:19px/1.62 Newsreader,Georgia,serif}.read p{margin:0 0 1em}.read h3{font:800 21px/1.25 Schibsted,Arial,sans-serif;margin:1.7em 0 .5em}
+.read blockquote{margin:1.4em 0;font-size:25px;line-height:1.3;font-weight:600}.read figure{margin:0 -32px 1.2em}
+.hand{position:fixed;z-index:3;left:12px;right:12px;bottom:20px;display:flex;flex-direction:column;align-items:center;gap:10px}.hand[hidden],#pad[hidden],.foot[hidden]{display:none}
+.hand button{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#fdfbf7;color:#1d1013;font-weight:700;box-shadow:0 2px 10px #0003}.hand button:hover{background:#fff}.hand .main{background:#c8201a;color:#fff}.hand .main:hover{background:#a51510}.hand #drop{background:#1d1013;color:#fff}
+.song{min-height:3em;margin-top:16px!important}
+.keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.list canvas,.list .foot,.list .hand,.list .tip,.list .keys,.list .back{display:none!important}
+.list body{overflow:auto}
+.list .top{position:static}
+.list .sheet{position:static;transition:none;width:auto;max-width:680px;margin:0 auto;transform:none;visibility:visible;padding:10px 24px 80px;background:transparent;color:inherit}
+.list .sheet article{display:block!important;padding:34px 0;border-bottom:2px solid currentColor}.list .only3d{display:none}.list .read figure{margin:0 0 1.2em}
+@media(max-width:760px){.sheet,.sheet.wide{top:auto;left:0;width:100%;max-height:54dvh;padding:62px 22px 30px;transform:translateY(102%)}.sheet.on{transform:none}.sheet.wide{max-height:74dvh}.sheet h2{font-size:27px}.back{top:10px;left:10px}.read figure{margin:0 -22px 1.2em}.top{padding:8px 14px}.foot{left:16px;right:16px}}
+.full-on{position:absolute;top:18px;right:20px}.full-on[hidden]{display:none}
+.sheet.wide{transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}.sheet.wide.on{transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1)}
+.sheet.full{width:100vw;z-index:6;padding-top:110px;padding-bottom:110px}
+.sheet.full .back{position:fixed;top:18px;left:20px;background:var(--sheet);border-radius:22px}.sheet.full .full-on{position:fixed;top:18px;right:28px;background:var(--sheet);border-radius:22px}
+.sheet.full article{max-width:680px;margin:0 auto}.sheet.full h2{font-size:clamp(36px,5.2vw,62px);line-height:1.02}.sheet.full .by{font-size:18px;margin:14px 0 34px}.sheet.full .read{font-size:21px;line-height:1.66}.sheet.full .read blockquote{font-size:31px;margin:1.6em 0}.sheet.full .read figure{margin:0 -90px 1.5em}.sheet.full .read figure img{width:100%}
+@media(max-width:900px){.sheet.full .read figure{margin:0 0 1.3em}}
+@media(max-width:760px){.sheet.wide.full{max-height:none;height:100dvh;padding:84px 22px 60px}.sheet.full .back{top:10px;left:10px}.sheet.full .full-on{top:10px;right:10px}.full-on{top:10px;right:10px}.sheet.full .read{font-size:19px}.sheet.full .read figure{margin:0 -22px 1.2em}.sheet.full .read blockquote{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>.load,.foot,.hand,.keys,.back,.full-on{display:none!important}html,body{height:auto}body{overflow:auto}.sheet{position:static;transform:none;visibility:visible;width:auto;max-width:680px;margin:0 auto;padding:80px 24px}.sheet article[hidden]{display:block!important;padding:34px 0;border-bottom:2px solid}</style></noscript>
 </head>
 <body>
-<div class="scene">
-<picture class="under"><source media="(max-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="images/terrace.webp"><img class="haze" src="images/terrace.jpg" alt=""></picture>
-<div class="under fade haze-night"></div>
-<div class="stage">
-<div class="under art">
-<picture><source media="(max-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="images/terrace.webp"><img class="terrace" src="images/terrace.jpg" alt="Komputer tembus pandang, keyboard, mouse, dan secangkir kopi di meja kayu teras dengan gunung berkabut" lang="id" width="2560" height="1120"></picture>
-<div class="fade dusk"></div>
-<div class="fade glow"></div>
-<canvas id="rain" width="2560" height="736" aria-hidden="true"></canvas>
-</div>
-<div class="under steam" style="left:196px;top:652px"></div><div class="under steam" style="left:228px;top:640px;animation-delay:-1.7s"></div><div class="under steam" style="left:212px;top:646px;animation-delay:-3.3s"></div>
-<div class="under console" aria-hidden="true">TITRATION<span class="blink">press start</span></div>
-<div class="under hots" role="group" aria-label="Things on the table">
-<button type="button" class="hot" data-act="sip" aria-label="Take a sip" style="left:56px;top:752px;width:316px;height:212px"><span>Take a sip</span></button>
-<button type="button" class="hot" data-act="books" aria-label="Books I recommend" style="left:1456px;top:684px;width:376px;height:56px"><span>Books I recommend</span></button>
-<button type="button" class="hot" data-act="titrate" aria-label="Play titration" style="left:1552px;top:744px;width:288px;height:140px"><span>Play titration</span></button>
-<button type="button" class="hot" data-act="rain" aria-label="Rain on or off" style="left:1474px;top:356px;width:136px;height:318px"><span>Rain on or off</span></button>
-<button type="button" class="hot" data-act="night" aria-label="Lights, left string" style="left:0px;top:116px;width:496px;height:192px"><span>Lights</span></button>
-<button type="button" class="hot" data-act="night" aria-label="Lights, right string" style="left:1424px;top:116px;width:496px;height:192px"><span>Lights</span></button>
-<button type="button" class="hot" data-act="wall" aria-label="Wallpaper" style="left:1216px;top:680px;width:46px;height:46px"><span>Wallpaper</span></button>
-<button type="button" class="hot" data-act="tune" aria-label="Radio" style="left:1270px;top:680px;width:46px;height:46px"><span>Radio</span></button>
-</div>
-<div class="monitor">
-<div class="screen wall-0" id="screen">
-<header class="menubar">
-<button type="button" class="row" data-open="index"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5V3a2 2 0 10-2 2h8a2 2 0 10-2-2v8a2 2 0 102-2H3a2 2 0 102 2z"/></svg>irzi</button><button type="button" class="row wide" data-open="blog">Blog</button><button type="button" class="row wide" data-open="recs">Recs</button><button type="button" class="row" data-act="find" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">Search</button><button type="button" class="row wide" data-act="full" id="full">Full screen</button><span id="clock"></span>
-</header>
-<nav aria-label="Desktop icons" class="icons">
-<button type="button" class="icon" data-open="recs"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M2 6h13l4 5h19v21H2z" fill="#FFB067" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 14h36" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>recs</span></button>
-<button type="button" class="icon" data-open="player"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 4h32v26H4z" fill="#FF9CC2" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 23V11l10-2v12M13 23h3M23 21h3" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>music</span></button>
-<button type="button" class="icon" data-open="titration"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M15 3h10v9l10 16a3 3 0 01-3 4H8a3 3 0 01-3-4l10-16z" fill="#BDEFE6" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 21h20" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>lab</span></button>
-<button type="button" class="icon" data-open="radio"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M3 10h34v21H3z" fill="#FFE08A" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 10L28 2M9 17h12M9 22h12M29 21h.1" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>radio</span></button>
-<button type="button" class="icon" data-open="terminal"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M3 4h34v26H3z" fill="#9EF0C0" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 12l5 4-5 4M18 21h8" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>terminal</span></button>
-<button type="button" class="icon" data-open="display"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 4h32v21H4z" fill="#8FD8FF" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 31h12M20 25v6" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>display</span></button>
-<button type="button" class="icon" data-act="bin" aria-label="clean up, put windows back in place"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 9h24l-3 23H11z" fill="#D9DCE0" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 9h30M16 9V4h8v5M16 15l1 11M24 15l-1 11" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg><span>clean up</span></button>
-</nav>
-<main class="desk" id="desk">
-<section class="win" id="index" data-title="" aria-labelledby="t-index" tabindex="-1" style="--w:210px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close irzi"></button><h2 class="ttl" id="t-index">irzi</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll irzi up or down"></button></div>
-<div class="fold"><div class="body">
-<h1 class="name">Irzi</h1>
-<nav aria-label="Pages">
-<a class="row" href="#about"><span class="num" aria-hidden="true">i</span>about</a>
-<a class="row" href="#blog"><span class="num" aria-hidden="true">ii</span>blog</a>
-<a class="row" href="#likes"><span class="num" aria-hidden="true">iii</span>likes</a>
-<a class="row" href="#recs"><span class="num" aria-hidden="true">iv</span>recs</a>
-<a class="row" href="#works"><span class="num" aria-hidden="true">v</span>works</a>
-<a class="row" href="#skills"><span class="num" aria-hidden="true">vi</span>skills</a>
-<a class="row" href="#now"><span class="num" aria-hidden="true">vii</span>now</a>
-<a class="row" href="#elsewhere"><span class="num" aria-hidden="true">viii</span>elsewhere</a>
-</nav>
-</div></div>
-</section>
-<section class="win" id="about" data-title="About" aria-labelledby="t-about" tabindex="-1" style="--w:400px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close about.txt"></button><h2 class="ttl" id="t-about">about.txt</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll about.txt up or down"></button></div>
-<div class="fold"><div class="body">
-<div class="hello"><img src="images/pfp.jpg" alt="Irzi" width="92" height="92"><p>Hi, I’m Irzi. I work in chemical quality control in Indonesia. Off the clock I follow politics and the news, play games, mess with gadgets, read and watch films. I like learning how things work, and some of that ends up here.</p></div>
-<p class="dim gap">The site is still a work in progress, so expect things to move around.</p>
-</div></div>
-</section>
-<section class="win" id="blog" data-title="Blog" aria-labelledby="t-blog" tabindex="-1" style="--w:520px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close blog"></button><h2 class="ttl" id="t-blog">blog</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll blog up or down"></button></div>
-<div class="fold"><div class="body" tabindex="0" role="group" aria-label="Blog post">
-<div class="read" aria-hidden="true"><i></i></div>
-<article class="post" id="bangunlah-sebab-diam-itu-ada-harganya" lang="id">
-<h3>Bangunlah, Sebab Diam Itu Ada Harganya</h3>
-<p class="meta"><time datetime="2026-11-28" lang="en">Nov 28, 2026</time><span>5 menit baca</span><button type="button" class="btn" data-act="bigger">Perbesar teks</button></p>
-<p>Di sela obrolan santai warung kopi atau di kolom komentar media sosial, sering kali muncul sikap yang terdengar tenang, bahkan terasa bijak. Banyak orang memilih untuk tidak peduli pada politik. Bagi sebagian besar teman di sekitar kita, hidup sehari-hari sudah cukup melelahkan. Yang penting besok masih bisa makan, dan malam ini bisa rebahan dengan tenang.</p>
-<figure><img src='images/bangunlah-sebab-diam-itu-ada-harganya.jpg' alt='' width='1600' height='898' loading='lazy'></figure>
+<p class="load" role="status">Opening the shelf…</p>
+<header class="top"><h1>Irzi</h1></header>
+<nav class="keys" id="keys" aria-label="Things on the shelf"></nav>
+<div class="tip" id="tip" aria-hidden="true"></div>
+<div class="foot" id="foot" role="status"><p id="status">Pick anything up. The records play.</p><button type="button" class="plain" id="stop" hidden>Stop the record</button><button type="button" class="plain" id="tidy" hidden>Tidy up</button></div>
+
+<div class="hand" id="bar" hidden><div id="pad" class="keys" role="group" aria-label="Titration"><button type="button" data-key="1">Add 1 mL</button><button type="button" data-key="0.1">Add 0.1 mL</button><button type="button" data-key="0.05">Add 1 drop</button><button type="button" data-key="check">Check</button><button type="button" data-key="fresh">New sample</button></div><button type="button" id="drop">Put it back</button><p class="keys" id="said" role="status"></p></div>
+
+<main class="sheet" id="sheet" tabindex="-1" aria-label="What you picked up">
+<button type="button" class="plain back" id="back">Put it back</button><button type="button" class="plain full-on" id="full" aria-pressed="false" hidden>Full screen</button>
+
+<article id="about" data-kind="frame" data-sub="Who lives here" hidden><h2>Hi, I’m Irzi</h2><p class="by">Indonesia</p>
+<p>I work in chemical quality control in Indonesia. Off the clock I follow politics and the news, play games, mess with gadgets, read and watch films. I like learning how things work, and some of that ends up here.</p>
+<p>The site is still a work in progress, so expect things to move around.</p>
+<h3>Things I like</h3><p>Electronics, gadgets, and PC and handheld hardware. Games and books. IEMs and good audio, watches, films and shows. I also keep up with politics and the news, and I’m learning foreign languages.</p>
+<h3>Elsewhere</h3><ul><li><a href="https://irzikh.substack.com/">Substack</a></li><li><a href="https://www.pi.fyi/u/irzi">pi.fyi</a></li><li><a href="https://irzi.tumblr.com/">Tumblr</a></li><li><a href="https://x.com/irzi_kh">X</a></li><li><a href="https://www.instagram.com/irzi.kh/">Instagram</a></li></ul></article>
+
+<article id="blog" data-kind="paper" data-sub="Tulisan, 5 menit baca" data-wide hidden><div lang="id"><h2>Bangunlah, Sebab Diam Itu Ada Harganya</h2><p class="by">Nov 28, 2026, 5 menit baca</p><div class="read"><p>Di sela obrolan santai warung kopi atau di kolom komentar media sosial, sering kali muncul sikap yang terdengar tenang, bahkan terasa bijak. Banyak orang memilih untuk tidak peduli pada politik. Bagi sebagian besar teman di sekitar kita, hidup sehari-hari sudah cukup melelahkan. Yang penting besok masih bisa makan, dan malam ini bisa rebahan dengan tenang.</p>
+<figure><img src="images/bangunlah-sebab-diam-itu-ada-harganya.jpg" alt="" width="1600" height="898" loading="lazy"></figure>
 <p>Setiap kali percakapan menyerempet ke urusan kebijakan negara atau ketegangan dunia di luar sana, jawabannya nyaris seragam. “Ah, itu mah urusan pemerintah.” Atau, “Itu jauh di sana, nggak ada hubungannya sama kita.”</p>
 <p>Sikap cuek seperti itu memang terasa nyaman di awal. Masalahnya, di dunia yang serba terhubung hari ini, ketidakpedulian bukanlah ruang aman yang gratis. Diam itu selalu ada harganya.</p>
 <p>Dunia tidak pernah berjalan di ruang hampa. Apa yang diputuskan di ruang rapat parlemen negara besar, apa yang tersendat di jalur kapal dagang internasional, sampai apa yang terbakar di hutan-hutan kita sendiri, semuanya saling terhubung. Ketika kita memilih untuk tidak mau tahu sama sekali, sebenarnya kita sedang menyerahkan nasib kepada arus yang arahnya pun tidak kita pahami.</p>
 <p>Dalam sosiologi dan ilmu politik, sikap menarik diri semacam ini sering disebut sebagai apati politik. Kondisi ini terjadi ketika warga merasa berjarak dari sistem yang padahal mengatur napas hidup mereka sehari-hari. Negarawan Yunani Kuno, Perikles, pernah mengingatkan dengan kalimat yang masih relevan sampai hari ini.</p>
-<blockquote><p><em>“Hanya karena Anda tidak tertarik pada politik, bukan berarti politik tidak tertarik pada Anda.”</em></p></blockquote>
+<blockquote>“Hanya karena Anda tidak tertarik pada politik, bukan berarti politik tidak tertarik pada Anda.”</blockquote>
 <p>Melek situasi tentu tidak mewajibkan kita menjadi pengamat politik atau menghafal istilah-istilah hubungan internasional. Kita hanya perlu mau membaca, menyambungkan titik-titiknya, dan sadar bahwa urusan dunia yang terlihat jauh itu sebenarnya sedang mengetuk pintu rumah kita sendiri.</p>
-<h4>Dari Amerika sampai ke Isi Dompet Kita</h4>
+<h3>Dari Amerika sampai ke Isi Dompet Kita</h3>
 <p>Banyak orang mengira pemilu di Amerika Serikat cuma tontonan politik negeri orang. Padahal, siapa yang berkuasa di sana ikut menentukan arah ekonomi dunia, arus investasi, sampai aturan main teknologi yang kita pakai setiap hari. Ketika pemilu paruh waktu AS rampung awal bulan ini, perubahan peta kekuatan di Kongres langsung membawa dampak yang terasa lintas negara.</p>
 <p>Ambil contoh soal akal imitasi atau AI. Seberapa bebas AI boleh berkembang dan seberapa besar pengaruh tokoh seperti Elon Musk dalam mengarahkan industri teknologi sedang menjadi perdebatan panas di sana. Semua itu terjadi di tengah tarik-menarik antara Partai Republik, Partai Demokrat, dan kebijakan pemerintahan Donald Trump.</p>
 <p>Jika dorongan aturan yang lebih ketat terhadap perusahaan AI dan korporasi raksasa menguat di Kongres, dampaknya tidak akan berhenti di Washington. Arah aliran modal teknologi, aturan kerja digital, hingga kebutuhan tenaga kerja jarak jauh akan ikut bergeser. Buat kita di Indonesia yang sedang masuk ke era serba digital, keputusan politik di Amerika itu nyambung langsung ke peluang kerja dan cara industri kita bertahan.</p>
-<h4>Konflik yang Jauh, Dampaknya Dekat</h4>
+<h3>Konflik yang Jauh, Dampaknya Dekat</h3>
 <p>Geser pandangan sedikit ke peta konflik dunia. Perang antara Amerika Serikat dan Iran yang mengganggu keamanan Selat Hormuz, tragedi berkepanjangan di Palestina, krisis kemanusiaan di Sudan, perebutan sumber daya di Kongo, hingga nasib pengungsi Rohingya dari Myanmar. Di linimasa media sosial, semua kabar itu sering kali cuma lewat sebagai angka korban atau video singkat 15 detik yang cepat tertimbun konten hiburan.</p>
 <p>Padahal, di balik semua konflik itu ada jalur pengiriman energi, rantai pasok bahan baku, dan kepentingan negara-negara besar. Selat Hormuz, misalnya, adalah salah satu jalur utama kapal pengangkut minyak dunia. Begitu satu jalur pelayaran penting itu terganggu, efeknya langsung merembet ke mana-mana. Harga minyak mentah naik, ongkos kirim barang membengkak, nilai tukar mata uang ikut tertekan, dan ujung-ujungnya harga bahan pokok di pasar kita ikut goyang.</p>
 <p>Mengikuti berita luar negeri bukan berarti kita melupakan masalah di depan mata. Justru lewat kabar-kabar itu kita jadi bisa membaca arah angin. Kita jadi paham kenapa harga kebutuhan mendadak naik, kenapa nilai tukar melemah, dan kenapa ekonomi dunia sedang tidak baik-baik saja.</p>
-<h4>Balik ke Halaman Rumah Sendiri</h4>
+<h3>Balik ke Halaman Rumah Sendiri</h3>
 <p>Jika urusan di belahan bumi lain saja sudah cukup mengguncang dompet kita, alasan untuk peduli pada kondisi di dalam negeri tentu jauh lebih kuat. Indonesia punya banyak potensi, tapi daftar pekerjaan rumahnya juga menumpuk dan tidak boleh dibiarkan lewat tanpa kritik.</p>
 <p>Nilai tukar rupiah yang sudah bertengger di kisaran Rp18.000 per dolar AS bukan sekadar angka di layar berita ekonomi. Dampaknya langsung terasa pada daya beli yang menurun dan biaya produksi yang makin berat bagi usaha-usaha yang masih bergantung pada bahan baku impor. Belum lagi soal kebakaran hutan yang terus berulang setiap tahun dengan penanganan yang sering kali menyisakan tanda tanya.</p>
 <p>Begitu juga dengan program-program besar negara, seperti Makan Bergizi Gratis (MBG) dan arah kebijakan pemerintahan Presiden Prabowo Subianto. Kebijakan ini memakai anggaran negara dalam jumlah sangat besar dan menyentuh hajat hidup banyak orang.</p>
 <p>Mengkritik kebijakan pemerintah bukan berarti membenci negara secara membabi buta. Kritik adalah bentuk kepedulian paling dasar dari warga yang tidak mau diperlakukan sekadar sebagai penonton. Kalau masyarakat terbiasa diam dan menerima apa adanya, standar pertanggungjawaban kekuasaan akan ikut turun.</p>
-<h4>Semuanya Saling Terhubung</h4>
+<h3>Semuanya Saling Terhubung</h3>
 <p>Pada akhirnya, tidak ada peristiwa yang benar-benar berdiri sendiri. Keputusan politik di Amerika bisa mengarahkan teknologi dan modal global. Konflik di Timur Tengah, Afrika, atau Asia bisa mengguncang pasokan energi dan harga pasar. Sementara kebijakan di dalam negeri menentukan seberapa kuat kita menahan guncangan tersebut.</p>
-<p>Itulah mengapa label <mark>“apolitis”</mark> sebenarnya terasa agak ganjil. Seseorang bisa saja mengaku tidak peduli pada politik, tapi tiap hari ia tetap beli bensin, belanja kebutuhan dapur, cari kerja atau bekerja, bayar pajak, dan hidup di bawah aturan negara.</p>
+<p>Itulah mengapa label “apolitis” sebenarnya terasa agak ganjil. Seseorang bisa saja mengaku tidak peduli pada politik, tapi tiap hari ia tetap beli bensin, belanja kebutuhan dapur, cari kerja atau bekerja, bayar pajak, dan hidup di bawah aturan negara.</p>
 <p>Dampaknya tetap kena ke semua orang. Bedanya cuma satu. Mereka yang melek bisa membaca polanya dan bersiap lebih awal, sedangkan mereka yang memilih diam baru kaget ketika getahnya sudah mengenai diri sendiri.</p>
-<h4>Tidak Perlu Menunggu Menjadi Siapa-Siapa</h4>
+<h3>Tidak Perlu Menunggu Menjadi Siapa-Siapa</h3>
 <p>Peduli pada keadaan sekitar tidak mengharuskan kita punya gelar tinggi atau jabatan penting. Mau kamu masih sekolah, baru lulus kuliah, sedang merintis kerja, atau bekerja lepas, tidak pernah ada kata terlalu cepat untuk mulai melek situasi.</p>
-<p>Kita tidak perlu merasa harus langsung paling tahu. Cukup mulai dari kebiasaan kecil. Baca berita dari media yang jelas dan terpercaya, bandingkan lebih dari satu sudut pandang, catat apa yang sedang terjadi, lalu biasakan bertanya ke diri sendiri, <em><mark>“Ini ngaruhnya ke hidup kita di mana?”</mark></em></p>
+<p>Kita tidak perlu merasa harus langsung paling tahu. Cukup mulai dari kebiasaan kecil. Baca berita dari media yang jelas dan terpercaya, bandingkan lebih dari satu sudut pandang, catat apa yang sedang terjadi, lalu biasakan bertanya ke diri sendiri, “Ini ngaruhnya ke hidup kita di mana?”</p>
 <p>Dunia sudah cukup berisik. Jika orang-orang yang masih punya akal sehat dan kepedulian ikut memilih diam, jangan heran kalau keadaan makin berjalan ke arah yang keliru.</p>
-<p>Mulailah membaca. Mulailah menyambungkan titik-titik itu. Jangan sampai kita cuma menjadi penonton di dalam hidup kita sendiri.</p>
-<footer>
-<p class="dim">Catatan untuk kita yang masih mengira politik dan geopolitik bukan urusan meja makan.</p>
-<p><a href="https://irzikh.substack.com/p/bangunlah-sebab-diam-itu-ada-harganya" lang="en">Originally published on Substack</a></p>
-<p><a href="https://irzikh.substack.com/">Semua tulisan di Substack</a></p>
-</footer>
-</article>
-</div></div>
-</section>
-<section class="win" id="likes" data-title="Things I like" aria-labelledby="t-likes" tabindex="-1" style="--w:340px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close likes"></button><h2 class="ttl" id="t-likes">likes</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll likes up or down"></button></div>
-<div class="fold"><div class="body">
-<p>Electronics, gadgets, and PC and handheld hardware. Games and books. IEMs and good audio, watches, films and shows. I also keep up with politics and the news, and I’m learning foreign languages.</p>
-</div></div>
-</section>
-<section class="win" id="recs" data-title="Recommendations" aria-labelledby="t-recs" tabindex="-1" style="--w:440px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close recommendations"></button><h2 class="ttl" id="t-recs">recommendations</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll recommendations up or down"></button></div>
-<div class="fold"><div class="body">
-<div class="tabs" role="group" aria-label="Categories"><button type="button" data-tab="music" aria-pressed="true">Music</button><button type="button" data-tab="films" aria-pressed="false">Films</button><button type="button" data-tab="books" aria-pressed="false">Books</button><button type="button" data-tab="stuff" aria-pressed="false">Stuff</button><button type="button" data-tab="shows" aria-pressed="false">Shows</button></div>
-<!--
-HOW TO EDIT
-- Rating: change the number before "/5" in class="by".
-- Review: edit the text in class="why".
-- New item: copy one whole <li>…</li> block. Search and the music player read this list.
-- Pictures: put the file in images/ using the name in src and update width, height and alt.
--->
-<div class="panel" id="music">
-<h3 class="sr">Music</h3>
-<ul>
-<li><img src="images/music-sophia-stel.jpg" alt="Album cover of The Greatest Album of All Time by Sophia Stel" width="600" height="600" loading="lazy"><div><h4>The Greatest Album of All Time</h4><p class="by">Sophia Stel, 5/5</p><p class="why">Simple, catchy songwriting with great instrumentals.</p></div></li>
-<li><img src="images/music-plus-3.jpg" alt="Album cover of +3 by Samba Jean-Baptiste" width="600" height="600" loading="lazy"><div><h4>+3</h4><p class="by">Samba Jean Baptiste, 4.5/5</p><p class="why">Smooth, laid-back groove that fits easy listening.</p></div></li>
-<li><img src="images/music-bygdetrapen.jpg" alt="Album cover of Bygdetrapen by HC and Subaru" width="600" height="600" loading="lazy"><div><h4>Bygdetrapen</h4><p class="by">HC &amp; Subaru, 4/5</p><p class="why">Fun, distinct energy that stands out in a playlist.</p></div></li>
-</ul>
-</div>
-<div class="panel" id="films">
-<h3 class="sr">Films</h3>
-<ul>
-<li><img src="images/film-hamnet.jpg" alt="Poster of Hamnet" width="259" height="384" loading="lazy"><div><h4>Hamnet</h4><p class="by">5/5</p><p class="why">Quiet, deeply moving storytelling.</p></div></li>
-<li><img src="images/film-la-haine.jpg" alt="Poster of La Haine" width="220" height="297" loading="lazy"><div><h4>La Haine</h4><p class="by">4.5/5</p><p class="why">Raw look at social tension that still hits hard.</p></div></li>
-<li><img src="images/film-the-platform.jpg" alt="Poster of The Platform, titled El Hoyo" width="255" height="365" loading="lazy"><div><h4>The Platform</h4><p class="by">4/5</p><p class="why">Fresh, sharp premise that keeps you hooked.</p></div></li>
-</ul>
-</div>
-<div class="panel" id="books">
-<h3 class="sr">Books</h3>
-<ul>
-<li><img src="images/book-little-prince.jpg" alt="Book cover of The Little Prince by Antoine de Saint-Exupéry" width="383" height="475" loading="lazy"><div><h4>The Little Prince</h4><p class="by">Antoine de Saint-Exupéry, 4.5/5</p><p class="why">Short and simple, yet easy to relate to at any age.</p></div></li>
-<li><img src="images/book-educated.jpg" alt="Book cover of Educated by Tara Westover" width="329" height="500" loading="lazy"><div><h4>Educated</h4><p class="by">Tara Westover, 4.5/5</p><p class="why">Gripping story about growing up, family, and self-education.</p></div></li>
-<li><img src="images/book-nice-guy.jpg" alt="Book cover of No More Mr. Nice Guy by Robert Glover" width="317" height="475" loading="lazy"><div><h4>No More Mr. Nice Guy</h4><p class="by">Robert Glover, 4/5</p><p class="why">Direct, practical read that makes you rethink old habits.</p></div></li>
-</ul>
-</div>
-<div class="panel" id="stuff">
-<h3 class="sr">Stuff</h3>
-<ul>
-<li><img src="images/stuff-switch-oled.jpg" alt="White Nintendo Switch OLED console with its dock" width="600" height="549" loading="lazy"><div><h4>Nintendo Switch OLED</h4><p class="by">Handheld console, 4.5/5</p><p class="why">Great screen and solid Nintendo exclusives.</p></div></li>
-<li><img src="images/stuff-seiko-5.jpg" alt="Seiko 5 automatic wristwatch with a grey dial on a display cushion" width="600" height="816" loading="lazy"><div><h4>Seiko 5</h4><p class="by">Automatic watch, 4/5</p><p class="why">Classic everyday watch that just works.</p></div></li>
-<li><img src="images/stuff-iem.jpg" alt="EUIU UI-05 in-ear monitors in green, teal and purple" width="600" height="600" loading="lazy"><div><h4>EUIU UI 05</h4><p class="by">IEM, 4/5</p><p class="why">Neutral, clean all-rounder IEM for everyday listening.</p></div></li>
-</ul>
-</div>
-<div class="panel" id="shows">
-<h3 class="sr">Shows</h3>
-<ul>
-<li><img src="images/show-breaking-bad.jpg" alt="Poster of Breaking Bad" width="400" height="576" loading="lazy"><div><h4>Breaking Bad</h4><p class="by">5/5</p><p class="why">Just peak TV from start to finish.</p></div></li>
-<li><img src="images/show-game-of-thrones.jpg" alt="Poster of Game of Thrones" width="400" height="591" loading="lazy"><div><h4>Game of Thrones</h4><p class="by">5/5</p><p class="why">Huge scale, memorable characters, and real stakes.</p></div></li>
-<li><img src="images/show-drugs-online.jpg" alt="Poster of How to Sell Drugs Online (Fast)" width="400" height="500" loading="lazy"><div><h4>How to Sell Drugs Online</h4><p class="by">4/5</p><p class="why">Fast, entertaining, and easy to binge.</p></div></li>
-</ul>
-</div>
-<div class="credit"><p>Music, films, books, stuff and shows worth your time, each rated out of 5.</p><p>Images, resized: album covers via Deezer, film posters via Wikipedia, show posters via <a href="https://www.tvmaze.com/">TVmaze</a>, book covers via <a href="https://openlibrary.org/">Open Library</a>, IEM via <a href="https://www.linsoul.com/products/euiu-ui-05">Linsoul</a>. <a href="https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell,_Konsole_und_Dock_20230506.png">Switch OLED photo</a> by PantheraLeo1359531, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Vintage_Seiko_5_Men%27s_Automatic_(Self-Winding)_Wristwatch,_Day-Date,_Made_In_Japan_(15871131175).jpg">Seiko 5 photo</a> by Joe Haupt, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p></div>
-</div></div>
-</section>
-<section class="win" id="works" data-title="Works" aria-labelledby="t-works" tabindex="-1" style="--w:360px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close works"></button><h2 class="ttl" id="t-works">works</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll works up or down"></button></div>
-<div class="fold"><div class="body">
-<div class="work" id="atheras"><h3><a href="https://atheras67.my.id/">Atheras Website</a></h3><p>The official site for Atheras, Angkatan 67 (Ataradhea Adraswara). It keeps our class memories, stories and creative work in one place.</p><p class="dim">atheras67.my.id</p></div>
-<div class="work" id="laptops"><h3><a href="https://shoegaze-laptop.netlify.app/">Laptop List</a></h3><p>A hand-picked list of laptops for students and developers, with buying tips and a Windows setup guide. Written in Indonesian.</p><p class="dim">shoegaze-laptop.netlify.app</p></div>
-</div></div>
-</section>
-<section class="win" id="skills" data-title="Skills" aria-labelledby="t-skills" tabindex="-1" style="--w:360px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close skills"></button><h2 class="ttl" id="t-skills">skills</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll skills up or down"></button></div>
-<div class="fold"><div class="body">
-<p><b>Tech:</b> HTML, CSS, JavaScript, front-end basics, Linux basics</p>
-<p><b>Tools:</b> Command line, Git, VS Code, Claude Code, Netlify hosting</p>
-<p><b>Writing:</b> Clear, casual blog posts and tech notes, in Indonesian and English</p>
-<p><b>Hardware:</b> PC and laptop troubleshooting, IEMs and audio, watches and handheld tinkering</p>
-</div></div>
-</section>
-<section class="win" id="now" data-title="Now" aria-labelledby="t-now" tabindex="-1" style="--w:300px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close now"></button><h2 class="ttl" id="t-now">now</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll now up or down"></button></div>
-<div class="fold"><div class="body">
-<p>Reading Fear and Trembling by Søren Kierkegaard.</p>
-<p>Reading Fear and Trembling by Søren Kierkegaard.</p>
-<p>Studying foreign languages.</p>
-<p>Building this website.</p>
-</div></div>
-</section>
-<section class="win" id="elsewhere" data-title="Elsewhere" aria-labelledby="t-elsewhere" tabindex="-1" style="--w:240px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close elsewhere"></button><h2 class="ttl" id="t-elsewhere">elsewhere</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll elsewhere up or down"></button></div>
-<div class="fold"><div class="body">
-<p><a rel="me" href="https://www.pi.fyi/u/irzi">pi.fyi</a></p>
-<p><a rel="me" href="https://irzi.tumblr.com/">Tumblr</a></p>
-<p><a rel="me" href="https://x.com/irzi_kh">X</a></p>
-<p><a rel="me" href="https://www.instagram.com/irzi.kh/">Instagram</a></p>
-<p class="dim gap">© 2026 Irzi</p>
-</div></div>
-</section>
+<p>Mulailah membaca. Mulailah menyambungkan titik-titik itu. Jangan sampai kita cuma menjadi penonton di dalam hidup kita sendiri.</p></div><p><a href="https://irzikh.substack.com/p/bangunlah-sebab-diam-itu-ada-harganya">Baca di Substack</a></p><p><a href="https://irzikh.substack.com/">Semua tulisan</a></p></div></article>
 
-<!-- Apps: these need JavaScript, so they stay hidden without it. -->
-<section class="win app" id="player" data-title="Music" aria-labelledby="t-player" tabindex="-1" style="--w:290px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close player"></button><h2 class="ttl" id="t-player">player</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll player up or down"></button></div>
-<div class="fold"><div class="body">
-<div class="track"><img src="images/music-sophia-stel.jpg" alt="" width="86" height="86"><div><div aria-live="polite"><p class="song">The Greatest Album of All Time</p><p class="by">Sophia Stel, 5/5</p></div><div class="btns"><button type="button" class="btn" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div></div></div>
-</div></div>
-</section>
-<section class="win app" id="terminal" data-title="Terminal" aria-labelledby="t-terminal" tabindex="-1" style="--w:360px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close terminal"></button><h2 class="ttl" id="t-terminal">terminal</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll terminal up or down"></button></div>
-<div class="fold"><div class="body">
-<div class="log" aria-live="polite"></div>
-<label class="prompt">irzi&gt;<input type="text" placeholder="type help" aria-label="Terminal command" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
-</div></div>
-</section>
-<section class="win app" id="titration" data-title="Titration" aria-labelledby="t-titration" tabindex="-1" style="--w:470px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close titration"></button><h2 class="ttl" id="t-titration">titration</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll titration up or down"></button></div>
-<div class="fold"><div class="body">
-<div class="bench">
-<svg width="150" height="300" viewBox="0 0 150 300" role="img" aria-label="Burette above a flask"><path d="M20 6v288M8 294h100M20 40h50" stroke="#111" stroke-width="3" fill="none"/><rect id="lab-level" x="66" y="20" width="18" height="134" fill="#BFE6F0"/><path d="M66 8v140l6 12v14h6v-14l6-12V8" fill="none" stroke="#111" stroke-width="2.5"/><path d="M66 20h7M66 45h7M66 70h7M66 95h7M66 120h7M66 145h7" stroke="#111" stroke-width="1.5"/><path d="M62 164h26" stroke="#111" stroke-width="5"/><circle id="lab-drop" cx="75" cy="180" r="3.5" fill="#6FC6DC"/><path id="lab-flask" d="M52 262L34 284a5 5 0 004 8h74a5 5 0 004-8L98 262z" fill="#EAF6F8"/><path d="M64 212h22M67 212v26L34 284a5 5 0 004 8h74a5 5 0 004-8L83 238v-26" fill="none" stroke="#111" stroke-width="2.5"/></svg>
-<div class="notes"><p>Find the endpoint. Stop at the <b>first faint pink</b> that stays.</p><p class="vol"><span id="lab-vol">0.00</span> mL</p><p class="msg" id="lab-msg" aria-live="polite">The flask is clear.</p>
-<div class="btns"><button type="button" class="btn" data-pour="1">1 mL</button><button type="button" class="btn" data-pour="0.1">0.1 mL</button><button type="button" class="btn" data-pour="0.05">1 drop</button></div>
-<div class="btns"><button type="button" class="btn dark" data-act="judge">Record result</button><button type="button" class="btn" data-act="fresh">New sample</button></div>
-<p class="best" id="lab-best">No result yet.</p></div>
-</div>
-</div></div>
-</section>
-<section class="win app" id="radio" data-title="Terrace radio" aria-labelledby="t-radio" tabindex="-1" style="--w:310px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close terrace radio"></button><h2 class="ttl" id="t-radio">terrace radio</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll terrace radio up or down"></button></div>
-<div class="fold"><div class="body">
-<canvas id="bars" width="540" height="140" aria-hidden="true"></canvas>
-<p class="about-radio">Slow chords and rain, made live by this page. It never plays the same way twice.</p>
-<div class="btns"><button type="button" class="btn" data-act="play">Play</button><button type="button" class="btn" data-act="rain" data-label="rain">Add rain</button></div>
-<label class="volume">Volume<input type="range" id="vol" min="0" max="100" value="60"></label>
-</div></div>
-</section>
-<section class="win app" id="display" data-title="Display" aria-labelledby="t-display" tabindex="-1" style="--w:330px">
-<div class="bar"><button type="button" class="x" data-close aria-label="Close display"></button><h2 class="ttl" id="t-display">display</h2><button type="button" class="x rollb" data-roll aria-expanded="true" aria-label="Roll display up or down"></button></div>
-<div class="fold"><div class="body">
-<p>Wallpaper</p>
-<div class="walls"><button type="button" class="wall-0" data-wall="0" aria-label="Dots" aria-pressed="false"></button><button type="button" class="wall-1" data-wall="1" aria-label="Bondi" aria-pressed="false"></button><button type="button" class="wall-2" data-wall="2" aria-label="Lab notebook" aria-pressed="false"></button><button type="button" class="wall-3" data-wall="3" aria-label="Mountains" aria-pressed="false"></button></div>
-<button type="button" class="sw" role="switch" aria-checked="false" data-act="night" data-switch="night"><span>Night</span><span class="tog"><i></i></span></button>
-<button type="button" class="sw" role="switch" aria-checked="false" data-act="rain" data-switch="rain"><span>Rain</span><span class="tog"><i></i></span></button>
-<button type="button" class="sw" role="switch" aria-checked="false" data-act="crt" data-switch="crt"><span>Old screen lines</span><span class="tog"><i></i></span></button>
-<button type="button" class="sw" role="switch" aria-checked="false" data-act="sfx" data-switch="sfx"><span>Click sounds</span><span class="tog"><i></i></span></button>
-</div></div>
-</section>
+<article id="bygdetrapen" data-kind="record" data-img="music-bygdetrapen" data-sub="HC &amp; Subaru" hidden><h2>Bygdetrapen</h2><p class="by">HC &amp; Subaru, 4/5</p><p class="say">Fun, distinct energy that stands out in a playlist.</p></article>
+<article id="plus-3" data-kind="record" data-img="music-plus-3" data-itunes="1889073544" data-sub="Samba Jean-Baptiste" hidden><h2>+3</h2><p class="by">Samba Jean-Baptiste, 4.5/5</p><p class="say">Smooth, laid-back groove that fits easy listening.</p></article>
+<article id="greatest-album" data-kind="record" data-img="music-sophia-stel" data-itunes="6808639680" data-sub="Sophia Stel" hidden><h2>The Greatest Album of All Time</h2><p class="by">Sophia Stel, 5/5</p><p class="say">Simple, catchy songwriting with great instrumentals.</p></article>
+<article id="careless-angels" data-kind="record" data-img="music-careless-angels" data-itunes="1873365151" data-sub="Blaketheman1000" hidden><h2>City of Careless Angels</h2><p class="by">Blaketheman1000</p></article>
+<article id="body-of-work" data-kind="record" data-img="music-body-of-work" data-itunes="1895241162" data-sub="Edward Skeletrix" hidden><h2>Body of Work</h2><p class="by">Edward Skeletrix</p></article>
+<article id="peace-war" data-kind="record" data-img="music-peace-war" data-itunes="6823820911" data-sub="Bassvictim" hidden><h2>Peace + War</h2><p class="by">Bassvictim</p></article>
+<article id="popstar" data-kind="record" data-type="Pop|star" data-ink="#ff86bd,#1d1013" data-itunes="6789739137" data-sub="Tinashe" hidden><h2>Popstar</h2><p class="by">Tinashe</p></article>
+<article id="u" data-kind="record" data-img="music-u" data-itunes="1878382378" data-sub="underscores" hidden><h2>U</h2><p class="by">underscores</p></article>
+<article id="sd-3" data-kind="record" data-img="music-sd-3" data-itunes="1876897145" data-sub="Loukeman" hidden><h2>Sd-3</h2><p class="by">Loukeman</p></article>
+<article id="west-end-prep" data-kind="record" data-img="music-west-end-prep" data-itunes="6769277484" data-sub="tal castle" hidden><h2>Songs at West End Prep</h2><p class="by">tal castle</p></article>
+<article id="rumspringa" data-kind="record" data-img="music-rumspringa" data-itunes="6766858352" data-sub="ear" hidden><h2>Rumspringa</h2><p class="by">ear</p></article>
+<article id="engine-heartbreak" data-kind="record" data-img="music-engine-heartbreak" data-itunes="1896041159" data-sub="Rian Brazil" hidden><h2>engine heartbreak</h2><p class="by">Rian Brazil</p></article>
+<article id="eye-spy-skinwalker" data-kind="record" data-type="eye/|spy/|skin-|walker" data-ink="#d9d6cf,#1d1013" data-itunes="6826108945" data-sub="Junior Mesa" hidden><h2>eye/spy/skinwalker</h2><p class="by">Junior Mesa</p></article>
+<article id="inferno" data-kind="record" data-img="music-inferno" data-itunes="1890015523" data-sub="Boards of Canada" hidden><h2>Inferno</h2><p class="by">Boards of Canada</p></article>
+<article id="trojan-horse" data-kind="record" data-img="music-trojan-horse" data-itunes="6819779077" data-sub="matt proxy" hidden><h2>trojan horse</h2><p class="by">matt proxy</p></article>
+<article id="rasa-rasa" data-kind="record" data-type="Rasa&amp;|Rasa" data-ink="#a9bfe6,#1d1013" data-itunes="6767964824" data-sub="Jo Soegono" hidden><h2>Rasa&amp;Rasa</h2><p class="by">Jo Soegono</p></article>
+<article id="hang-in-there" data-kind="record" data-img="music-hang-in-there" data-itunes="6836806428" data-sub="MIKE" hidden><h2>hang in there, it gets worse</h2><p class="by">MIKE</p></article>
+
+<article id="little-prince" data-kind="book" data-img="book-little-prince" data-sub="Antoine de Saint-Exupéry" hidden><h2>The Little Prince</h2><p class="by">Antoine de Saint-Exupéry, 4.5/5</p><p class="say">Short and simple, yet easy to relate to at any age.</p></article>
+<article id="educated" data-kind="book" data-img="book-educated" data-sub="Tara Westover" hidden><h2>Educated</h2><p class="by">Tara Westover, 4.5/5</p><p class="say">Gripping story about growing up, family, and self-education.</p></article>
+<article id="nice-guy" data-kind="book" data-img="book-nice-guy" data-sub="Robert Glover" hidden><h2>No More Mr. Nice Guy</h2><p class="by">Robert Glover, 4/5</p><p class="say">Direct, practical read that makes you rethink old habits.</p></article>
+<article id="persuasion" data-kind="book" data-img="book-persuasion" data-sub="Jane Austen" hidden><h2>Persuasion</h2><p class="by">Jane Austen, 4/5</p><p class="say">A quiet story about second chances.</p></article>
+<article id="superior-man" data-kind="book" data-type="The Way|of the|Superior|Man" data-ink="#b4481f,#fff3e0" data-sub="David Deida" hidden><h2>The Way of the Superior Man</h2><p class="by">David Deida, 4/5</p><p class="say">Blunt advice on purpose, work and love.</p></article>
+<article id="steve-jobs" data-kind="book" data-type="Steve|Jobs" data-ink="#f4f4f2,#1d1d1f" data-sub="Walter Isaacson" hidden><h2>Steve Jobs</h2><p class="by">Walter Isaacson, 4/5</p><p class="say">The genius and the difficult man, side by side.</p></article>
+<article id="fear-and-trembling" data-kind="book" data-sub="Reading it now" hidden><h2>Fear and Trembling</h2><p class="by">Søren Kierkegaard</p><p class="say">Reading it now.</p></article>
+
+<article id="hamnet" data-kind="case" data-img="film-hamnet" data-sub="Film" hidden><h2>Hamnet</h2><p class="by">Film, 5/5</p><p class="say">Quiet, deeply moving storytelling.</p></article>
+<article id="la-haine" data-kind="case" data-img="film-la-haine" data-sub="Film" hidden><h2>La Haine</h2><p class="by">Film, 4.5/5</p><p class="say">Raw look at social tension that still hits hard.</p></article>
+<article id="the-platform" data-kind="case" data-img="film-the-platform" data-sub="Film" hidden><h2>The Platform</h2><p class="by">Film, 4/5</p><p class="say">Fresh, sharp premise that keeps you hooked.</p></article>
+<article id="breaking-bad" data-kind="case" data-img="show-breaking-bad" data-sub="Show" hidden><h2>Breaking Bad</h2><p class="by">Show, 5/5</p><p class="say">Just peak TV from start to finish.</p></article>
+<article id="game-of-thrones" data-kind="case" data-img="show-game-of-thrones" data-sub="Show" hidden><h2>Game of Thrones</h2><p class="by">Show, 5/5</p><p class="say">Huge scale, memorable characters, and real stakes.</p></article>
+<article id="drugs-online" data-kind="case" data-img="show-drugs-online" data-sub="Show" hidden><h2>How to Sell Drugs Online</h2><p class="by">Show, 4/5</p><p class="say">Fast, entertaining, and easy to binge.</p></article>
+
+<article id="works" data-kind="laptop" data-sub="Two websites" hidden><h2>Websites I made</h2><p class="by">Two so far</p>
+<h3><a href="https://atheras67.my.id/">Atheras Website</a></h3><p>The official site for Atheras, Angkatan 67 (Ataradhea Adraswara). It keeps our class memories, stories and creative work in one place.</p>
+<h3><a href="https://shoegaze-laptop.netlify.app/">Laptop List</a></h3><p>A hand-picked list of laptops for students and developers, with buying tips and a Windows setup guide. Written in Indonesian.</p></article>
+<article id="skills" data-kind="cup" data-sub="Pens and a screwdriver" hidden><h2>Things I can do</h2><p class="by">Skills</p><h3>Tech</h3><p>HTML, CSS, JavaScript, front-end basics, Linux basics</p><h3>Tools</h3><p>Command line, Git, VS Code, Claude Code, Netlify hosting</p><h3>Writing</h3><p>Clear, casual blog posts and tech notes, in Indonesian and English</p><h3>Hardware</h3><p>PC and laptop troubleshooting, IEMs and audio, watches and handheld tinkering</p></article>
+<article id="now" data-kind="card" data-sub="What I am up to" hidden><h2>Now</h2><p class="by">What I am up to</p><ul class="say"><li>Reading Fear and Trembling by Søren Kierkegaard.</li><li>Studying foreign languages.</li><li>Building this website.</li></ul></article>
+
+<article id="switch-oled" data-kind="handheld" data-sub="Play titration" hidden><h2>Nintendo Switch OLED</h2></article>
+<article id="seiko-5" data-kind="watch" data-sub="Automatic watch" hidden><h2>Seiko 5</h2></article>
+<article id="euiu" data-kind="buds" data-sub="In-ear monitors" hidden><h2>EUIU UI 05</h2></article>
+
+<div class="note" id="credits" hidden><p id="thanks">Song previews provided courtesy of iTunes.</p><p>Album covers via Deezer and iTunes, film posters via Wikipedia, show posters via <a href="https://www.tvmaze.com/">TVmaze</a>, book covers via <a href="https://openlibrary.org/">Open Library</a>.</p></div>
 </main>
-<div class="toast" role="status" id="toast"></div>
-<div id="find" hidden>
-<div class="scrim" data-act="unfind"></div>
-<div class="finder" role="dialog" aria-modal="true" aria-label="Search"><input type="text" id="q" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="hits" aria-label="Search" placeholder="Search pages, films, books, commands" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><div class="found"><div id="hits" role="listbox" aria-label="Results"></div><p id="nohits" role="status"></p></div></div>
-</div>
-<div class="boot" id="boot" aria-hidden="true">
-<svg width="90" height="90" viewBox="0 0 90 90" fill="none" stroke="#111" stroke-width="4"><rect x="12" y="6" width="66" height="78" rx="8"/><rect x="22" y="16" width="46" height="36" rx="3"/><path d="M35 28v5M55 28v5M36 40q9 8 18 0M50 68h18"/></svg>
-<span>welcome to irzi</span>
-<div class="loader"><i></i></div>
-</div>
-<div class="crt" aria-hidden="true"></div>
-</div>
-</div>
-</div>
-</div>
+<noscript><style>body{overflow:auto!important}.sheet{position:static!important;transform:none!important;visibility:visible!important;width:auto!important}.sheet [hidden]{display:block!important}</style></noscript>
+<script type="module" src="shelf.js"></script>
 </body>
 </html>
